@@ -98,6 +98,7 @@ The rules live in `src/proxy.ts` (which paths) and `src/lib/auth.ts` (the check)
 content/projects, content/writing   MDX content, one file each
 src/app                              pages, sitemap, robots, RSS, OG images
 src/components                       UI building blocks
+src/components/island                 the 3D home page: Island.tsx has the labels, scene.js builds the world
 src/lib/site.ts                      your details
 src/lib/schema.ts                    content frontmatter rules
 src/app/globals.css                  design tokens (palette, type, grain)

@@ -1,0 +1,64 @@
+.island { position: absolute; inset: 0; overflow: hidden; }
+.scene { position: absolute; inset: 0; }
+.scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  animation: appear 0.9s both;
+}
+.scene canvas:active { cursor: grabbing; }
+@keyframes appear { from { opacity: 0; } }
+
+/* Labels: small until the cursor (or a tap) is on them, when the scene adds "big" */
+.place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 7px 4px;
+  background: #fff;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s 0.7s, padding 0.18s;
+}
+.island[data-state="on"] .place { opacity: 1; }
+.place b { display: block; font-size: 12px; font-weight: 900; letter-spacing: -0.01em; transition: font-size 0.18s; }
+.place span { display: block; font-size: 0; transition: font-size 0.18s; }
+/* The post that ties a label to its place; the scene sets --x and --s */
+.place::after {
+  content: "";
+  position: absolute;
+  left: var(--x, 50%);
+  top: 100%;
+  width: 3px;
+  height: var(--s, 22px);
+  margin-left: -1.5px;
+  background: inherit;
+}
+.now { background: #ffc928; }
+.place:global(.big) { padding: 8px 12px 9px; }
+.place:global(.big) b { font-size: 18px; }
+.place:global(.big) span { font-size: 14px; }
+
+@media (max-aspect-ratio: 1/1) {
+  .place { padding: 2px 5px 3px; }
+  .place b { font-size: 10.5px; }
+  .place:global(.big) { padding: 5px 8px 6px; }
+  .place:global(.big) b { font-size: 14px; }
+  .place:global(.big) span { font-size: 11.5px; }
+}
+
+/* No WebGL: a still of the island, with the places as a plain list */
+.island[data-state="failed"] .scene { background: #a9e4fb url("/home/island.webp") center / cover no-repeat; }
+.island[data-state="failed"] .places { position: absolute; inset: auto 20px 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.island[data-state="failed"] .place { position: static; opacity: 1; }
+.island[data-state="failed"] .place span { font-size: 12px; }
+.island[data-state="failed"] .place::after { content: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene canvas { animation: none; }
+  .place, .place b, .place span { transition: none; }
+}

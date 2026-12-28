@@ -12,7 +12,7 @@
   /* Shared easing: a quick start that glides to a stop */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  /* Veins: three fine wavy strands (two ink, one rust) lifted from the home page's travertine,
+  /* Veins: three fine wavy strands (two ink, one rust),
      tiled along horizontal lines and drifting slowly (see .index-leader, .vein-rule) */
   --vein: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='12' viewBox='0 0 240 12'%3E%3Cpath d='M0 6 C 40 3, 80 9, 120 6 S 200 3, 240 6' fill='none' stroke='%23221e19' stroke-opacity='0.5' stroke-width='0.8'/%3E%3Cpath d='M0 4 C 50 7, 90 2, 140 5 S 210 8, 240 4' fill='none' stroke='%23221e19' stroke-opacity='0.22' stroke-width='0.7'/%3E%3Cpath d='M0 8 C 60 9, 100 5, 160 8 S 220 7, 240 8' fill='none' stroke='%239c4426' stroke-opacity='0.55' stroke-width='0.6'/%3E%3C/svg%3E");
   --vein-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='12' viewBox='0 0 240 12'%3E%3Cpath d='M0 6 C 40 3, 80 9, 120 6 S 200 3, 240 6' fill='none' stroke='%239c4426' stroke-opacity='0.9' stroke-width='0.9'/%3E%3Cpath d='M0 4 C 50 7, 90 2, 140 5 S 210 8, 240 4' fill='none' stroke='%239c4426' stroke-opacity='0.4' stroke-width='0.7'/%3E%3Cpath d='M0 8 C 60 9, 100 5, 160 8 S 220 7, 240 8' fill='none' stroke='%23221e19' stroke-opacity='0.35' stroke-width='0.6'/%3E%3C/svg%3E");
@@ -56,7 +56,7 @@ body {
   html { scroll-behavior: auto; }
 }
 
-/* A whisper of paper grain over everything, like the travertine it's named after */
+/* A whisper of paper grain over everything */
 body::after {
   content: "";
   position: fixed;
@@ -330,13 +330,24 @@ body::after {
 }
 .group:hover .roll-char, .group:focus-visible .roll-char { transform: translateY(-1.25em); }
 
-/* Generative stone canvas on the home page fades out at its top and bottom edges */
-.travertine {
-  height: 100%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 65%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 65%, transparent);
-  animation: page-enter 2s var(--ease-out) var(--enter) both;
+/* ---------- Home ----------
+   One full screen: the island (see components/island), with the name and menu over it.
+   The paper grain and the page-change curtain stay off here. */
+.home { position: relative; height: 100dvh; overflow: hidden; background: #a9e4fb; color: #14233a; line-height: 1.35; }
+.home-head { position: absolute; left: max(4vw, 20px); right: 20px; top: max(3.4vw, 24px); pointer-events: none; }
+.home-head h1 { font-size: clamp(50px, 7.2vw, 116px); font-weight: 900; line-height: 0.88; letter-spacing: -0.04em; }
+.home-head ul { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 22px; font-size: 19px; font-weight: 700; }
+.home-head a {
+  pointer-events: auto;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.15s;
 }
+.home-head a:hover { text-decoration-color: currentColor; }
+.home-head a:focus-visible { outline: 3px solid currentColor; }
+@media (max-aspect-ratio: 1/1) { .home-head ul { margin-top: 16px; gap: 6px 18px; font-size: 17px; } }
+body:has(.home) { background: #a9e4fb; }
+body:has(.home)::after, body:has(.home) .curtain { display: none; }
 
 /* ---------- Editorial type ---------- */
 
@@ -381,7 +392,7 @@ body::after {
   animation-delay: calc(var(--enter) + var(--start, 0.45s) + 0.3s + var(--i, 0) * 120ms), 0s;
   transition: opacity 0.4s;
 }
-/* Veins drift along their line, like the travertine on the home page */
+/* Veins drift along their line */
 @keyframes vein-flow { to { background-position-x: -240px; } }
 /* A text field written onto a line of veins (the password page), rust while it's active */
 .vein-field { position: relative; display: inline-block; }
@@ -532,7 +543,6 @@ body::after {
   .vein-field::after, .vein-rule::before, .now-playing, .eq span, .current-strand, .current-node, .typing span, .side-rail, .side-rail-section, .index > *, .index-leader { animation: none; }
   .index-link, .index-ghost { transition: none; }
   .curtain { display: none; }
-  .travertine { animation: none; }
   .roll-char { transition: none; }
   .page-enter, .header-in, .words .word > span, .full-stop, .rule-row, .rule-row::before,
   .rule-row:last-child::after, .rise-in, .painted, .sketch, .blot, .brush-fill, .breathe,

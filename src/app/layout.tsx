@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Motion } from "@/components/Motion";
 import { SideRail } from "@/components/SideRail";
+import { ExceptHome } from "@/components/ExceptHome";
 import { NowPlaying } from "@/components/NowPlaying";
 import "./globals.css";
 
@@ -59,10 +60,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
         <a href="#main" className="skip">Skip to content</a>
         <Motion>
-          <Header />
+          <ExceptHome><Header /></ExceptHome>
           <main id="main" className="flex-1">{children}</main>
-          <Footer />
-          <SideRail />
+          <ExceptHome>
+            <Footer />
+            <SideRail />
+          </ExceptHome>
           <NowPlaying />
         </Motion>
         <Analytics />
