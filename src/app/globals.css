@@ -147,6 +147,32 @@ a.sign { transition: background-color 0.15s, transform 0.2s var(--ease-out); }
 a.sign:hover { background: var(--now); transform: translateX(6px); }
 a.sign-now:hover { background: #ffd95e; }
 
+/* About's five signs, close enough together to fit a laptop screen */
+.signs-tight { gap: 16px; }
+.signs-tight .sign { padding: 9px 18px 11px; }
+.signs-tight .sign::after { height: 16px; }
+.signs-tight .sign-title { font-size: clamp(22px, 2.1vw, 30px); }
+.signs-tight .sign-note { margin-top: 1px; font-size: 15px; }
+
+/* Place views (see PlaceViews): the backdrop turns to the place whose sign you're on */
+.place-view { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s 0.12s; }
+.place-view img { animation: none; transform: scale(1.06); transition: transform 1.6s var(--ease-out); }
+/* Sky behind the title and menu, so they stay readable over buildings */
+.place-view::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse max(46vw, 420px) 36vh at 14% 6%, var(--bg) 45%, transparent); }
+.page:has([data-place="building"]:is(:hover, :focus)) [data-view="building"],
+.page:has([data-place="yale"]:is(:hover, :focus)) [data-view="yale"],
+.page:has([data-place="stanford"]:is(:hover, :focus)) [data-view="stanford"],
+.page:has([data-place="underwater"]:is(:hover, :focus)) [data-view="underwater"],
+.page:has([data-place="houston"]:is(:hover, :focus)) [data-view="houston"] { opacity: 1; transition-delay: 0s; }
+.page:has([data-place="building"]:is(:hover, :focus)) [data-view="building"] img,
+.page:has([data-place="yale"]:is(:hover, :focus)) [data-view="yale"] img,
+.page:has([data-place="stanford"]:is(:hover, :focus)) [data-view="stanford"] img,
+.page:has([data-place="underwater"]:is(:hover, :focus)) [data-view="underwater"] img,
+.page:has([data-place="houston"]:is(:hover, :focus)) [data-view="houston"] img { transform: none; }
+.sign[data-place] { cursor: pointer; transition: background-color 0.15s, transform 0.2s var(--ease-out); }
+.sign[data-place]:is(:hover, :focus) { background: var(--now); transform: translateX(6px); }
+.sign[data-place]:focus:not(:focus-visible) { outline: none; }
+
 /* Long reads and tables sit on one white sheet */
 .sheet { width: 100%; max-width: 72rem; padding: clamp(24px, 4.5vw, 64px); background: var(--sheet); }
 
@@ -189,6 +215,6 @@ a.sign-now:hover { background: #ffd95e; }
 
 @media (prefers-reduced-motion: reduce) {
   .page-body, .backdrop img, .typing span, .eq span { animation: none !important; }
-  a.sign, .link { transition: none; }
-  a.sign:hover { transform: none; }
+  .sign, .sign[data-place], .link, .place-view, .place-view img { transition: none; }
+  a.sign:hover, .sign[data-place]:is(:hover, :focus), .place-view img { transform: none; }
 }

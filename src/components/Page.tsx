@@ -21,18 +21,22 @@ export function Page({
   title,
   current,
   titleAs,
+  views,
   children,
 }: {
   scene: Scene;
   title: string;
   current?: string;
   titleAs?: "h1" | "p";
+  /** More pictures laid over the backdrop, see PlaceViews. */
+  views?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <div className="page">
       <div className="backdrop" aria-hidden="true">
         <Image src={scenes[scene].src} alt="" fill priority sizes="(max-aspect-ratio: 1/1) 160vh, 100vw" style={{ objectPosition: scenes[scene].keep }} />
+        {views}
       </div>
       <Masthead title={title} current={current} titleAs={titleAs} />
       <div className="page-body">{children}</div>
