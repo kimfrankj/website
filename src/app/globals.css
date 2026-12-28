@@ -147,15 +147,6 @@ a.sign { transition: background-color 0.15s, transform 0.2s var(--ease-out); }
 a.sign:hover { background: var(--now); transform: translateX(6px); }
 a.sign-now:hover { background: #ffd95e; }
 
-/* About: the signs, with the portrait as a framed board beside them */
-.about { display: grid; gap: 40px; align-items: start; }
-.portrait { padding: 10px; background: var(--sheet); max-width: 22rem; }
-.portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 38%; background: var(--bg); }
-@media (min-width: 768px) {
-  .about { grid-template-columns: auto auto; justify-content: start; gap: clamp(40px, 7vw, 120px); }
-  .portrait { width: min(26vw, 48vh, 24rem); max-width: none; }
-}
-
 /* Long reads and tables sit on one white sheet */
 .sheet { width: 100%; max-width: 72rem; padding: clamp(24px, 4.5vw, 64px); background: var(--sheet); }
 

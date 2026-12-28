@@ -25,7 +25,6 @@ const personJsonLd = {
   name: site.name,
   alternateName: ["Francis Kim"],
   url: site.url,
-  image: `${site.url}/about/portrait-wall.png`,
   jobTitle: "JD Candidate, Yale Law School",
   affiliation: { "@type": "CollegeOrUniversity", name: "Yale Law School" },
   alumniOf: [
