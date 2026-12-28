@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Entry } from "@/lib/content";
 import type { ProjectMeta } from "@/lib/schema";
 import { isPlaceholder } from "@/lib/site";
+import { Page } from "./Page";
 import { ImageFrame } from "./ImageFrame";
 import { Prose } from "./Prose";
 
@@ -9,9 +10,10 @@ import { Prose } from "./Prose";
 export function ProjectArticle({ project, children }: { project: Entry<ProjectMeta>; children?: React.ReactNode }) {
   const links = project.links.filter((l) => !isPlaceholder(l.url));
   return (
-    <article className="wrap pt-16 md:pt-28">
+    <Page scene="projects" title="Projects" current="/projects" titleAs="p">
+    <article className="sheet">
       <Link href="/projects" className="label link">← Projects</Link>
-      <h1 className="display text-title mt-8">{project.title}</h1>
+      <h1 className="display text-title mt-6">{project.title}</h1>
 
       <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-line pt-6 md:grid-cols-4">
         <div><dt className="label">Status</dt><dd className="capitalize">{project.status}</dd></div>
@@ -36,5 +38,6 @@ export function ProjectArticle({ project, children }: { project: Entry<ProjectMe
 
       {children}
     </article>
+    </Page>
   );
 }

@@ -374,21 +374,18 @@ const sub=grp(sc),SB='#34425f',S2='#26324b';sub.rotation.order='YXZ';B(sub,0,1.7
 {const gl=new T.Mesh(cube,new T.MeshBasicMaterial({color:'#dff6ff',transparent:true,opacity:.16,depthWrite:false}));gl.scale.set(9.8,2.9,3.3);sub.add(gl)}
 const crew=[[-2.35,{top:'#22304c',hat:'#fff',skin:SK[2]}],[2.7,{top:'#22304c',hat:'#fff',skin:SK[0],hair:HR[2]}]].map(([x,o])=>{const p=person(o);p.position.set(x,-1.45,0);p.scale.setScalar(.95);sub.add(p);return p}),prop=grp(sub,-9.1,.1,0);B(prop,0,0,0,.2,3,.5,'#ffc928');B(prop,0,0,0,.2,.5,3,'#ffc928');fuse(prop);
 
-/* now and then the submarine runs a torpedo at a practice raft, then sends up a pair of Tomahawks that fly off over the horizon */
-{const CY=38,TX=-42,TZ=103,HIT=4.4,at0=t=>{const[a,q]=sp(t);return[Math.cos(a)*q,Math.sin(a)*q]};
+/* now and then the submarine runs a torpedo at a practice raft */
+{const CY=26,TX=-42,TZ=103,HIT=4.4,at0=t=>{const[a,q]=sp(t);return[Math.cos(a)*q,Math.sin(a)*q]};
  const raft=grp(sc,TX,0,TZ);B(raft,0,.2,0,6,.6,6,'#c98f57');for(const x of[-2.2,2.2])for(const z of[-2.2,2.2])B(raft,x,0,z,1.3,1,1.3,'#ff8a3d');B(raft,0,3.6,-.2,.4,6.4,.4,'#6d4527');for(const[q,h,d]of[[5,'#ffffff',.3],[3.7,'#e8322b',.42],[2.4,'#ffffff',.54],[1.1,'#e8322b',.66]])B(raft,0,4.6,0,q,q,d,h);fuse(raft);raft.rotation.y=.5;
  const tp=grp(sc);B(tp,0,0,0,.95,.95,5,'#2f8a57');B(tp,0,0,2.8,.8,.8,.8,'#ffc928');B(tp,0,0,-2.4,1.9,.18,.8,'#1d2230');B(tp,0,0,-2.4,.18,1.9,.8,'#1d2230');fuse(tp);
  const bits=[];for(let i=0;i<14;i++){const m=B(sc,0,-50,0,.7+H(i,91)*1.2,.4,.7+H(i,92)*1.4,['#c98f57','#ffffff','#e8322b','#ff8a3d'][i%4]);bits.push(m)}
  const col=[];for(let i=0;i<9;i++){const m=B(sc,0,-50,0,1,1,1,i%3?'#ffffff':'#dff4ff',1);col.push(m)}
- const ms=[0,1].map(()=>{const g=grp(sc);g.rotation.order='YXZ';B(g,0,0,0,.8,.8,4.6,'#eef2f6');B(g,0,0,2.6,.6,.6,.8,'#e8322b');B(g,0,0,.2,4,.14,.9,'#aab4c2');B(g,0,0,-2,1.9,.14,.7,'#aab4c2');B(g,0,.5,-2,.14,1,.7,'#aab4c2');fuse(g);g.f=B(g,0,0,-3.3,.6,.6,2,'#ffb02e',1);g.scale.setScalar(1.35);return g});
  tick((t,dt)=>{const u=((t-5)%CY+CY)%CY,t0=t-u,go=dt&&smoke;
   tp.visible=u<HIT;if(tp.visible){const[x0,z0]=at0(t0),P=k=>{const a=(1-k)*(1-k),b=2*k*(1-k),c=k*k;return[a*x0+b*2+c*TX,a*z0+b*106+c*TZ]},k=Math.pow(u/HIT,1.35),[x,z]=P(k),[x2,z2]=P(Math.min(1.02,k+.02));tp.position.set(x,.15,z);tp.rotation.y=Math.atan2(x2-x,z2-z);if(go)for(let i=0;i<2;i++)if(Math.random()<dt*42)smoke(x+R0(.7),.25,z+R0(.7),R0(.7),.25,R0(.7),.55+Math.random()*.4,'#ffffff',1.7)}
   const v=u-HIT;raft.visible=v<0||v>9;raft.position.y=(v>9?Math.min(0,(v-9)*1.6-4):0)+Math.sin(t*1.2)*.15;raft.rotation.z=Math.sin(t*.9)*.05;
   bits.forEach((m,i)=>{const a=i*2.4,s=4+H(i,93)*8,y=(13+H(i,94)*11)*v-14*v*v;m.visible=v>0&&y>-1.5;m.position.set(TX+Math.cos(a)*s*v,y,TZ+Math.sin(a)*s*v);m.rotation.set(v*5+i,v*4,i)});
   col.forEach((m,i)=>{const w=v-(i?.05:0),a=i*.785,q=i?2.2:0,h=w>0&&w<1.7?Math.sin(Math.min(1,w/1.7)*Math.PI)*(i?7+H(i,95)*6:17):0;m.visible=h>.05;m.scale.set(i?2:3,Math.max(.1,h),i?2:3);m.position.set(TX+Math.cos(a)*q*(1+w*.8),h/2-.2,TZ+Math.sin(a)*q*(1+w*.8))});
-  if(go&&v>0&&v<.5)for(let i=0;i<3;i++)smoke(TX+R0(3),1,TZ+R0(3),R0(9),5+Math.random()*8,R0(9),.7+Math.random()*.7,pick(['#ffffff','#dff4ff','#ffb02e'],pn),1.2);
-  ms.forEach((g,j)=>{const w=u-18-j*1.5;g.visible=w>0&&w<8;if(!g.visible)return;const[x0,z0]=at0(t0+18+j*1.5),Yp=w=>w<1.2?14*w*w-1:19.2+15*(1-Math.exp(-(w-1.2)*2.24)),Hp=w=>{const q=Math.max(0,w-1);return q<1.6?11*q*q:28.2+35.2*(q-1.6)},x=x0-Hp(w)*.78,y=Yp(w),z=z0+Hp(w)*.62+j*3,e=.03,hv=Hp(w+e)-Hp(w),vv=Yp(w+e)-Yp(w);g.position.set(x,y,z);g.rotation.set(-Math.atan2(vv,hv),Math.atan2(-.78,.62),0);g.scale.setScalar(1.35*Math.min(1,(8-w)));g.f.scale.z=1.6+Math.random()*1.2;
-   if(go){if(w<.5)for(let i=0;i<2;i++)smoke(x0+R0(1.5),.4,z0+R0(1.5),R0(4),2+Math.random()*4,R0(4),.8,'#ffffff',1.1);if(Math.random()<dt*46)smoke(x+(w>1.3?4:0),y-(w<1.6?3.5:0),z,R0(.5),R0(.4),R0(.5),.75+Math.random()*.5,'#ffffff',1.9)}})})}
+  if(go&&v>0&&v<.5)for(let i=0;i<3;i++)smoke(TX+R0(3),1,TZ+R0(3),R0(9),5+Math.random()*8,R0(9),.7+Math.random()*.7,pick(['#ffffff','#dff4ff','#ffb02e'],pn),1.2);})}
 /* what Frank is building: a courthouse around a glowing core, laid block by block, over and over */
 {const Q=[],W0='#fffdf7',W1='#e9e4d8',BL='#4cc3ff',q=(x,y,z,c)=>Q.push([x,y,z,c]),lay=(x0,x1,z0,z1,y,c)=>{const l=[];for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++)l.push([x,y,z,typeof c==='function'?c(x,z):c]);l.sort((a,b)=>H(a[0],a[2],y)*3+a[2]*.6-H(b[0],b[2],y)*3-b[2]*.6);Q.push(...l)};
  lay(-6,4,-4,4,1,W1);lay(-5,3,-3,3,2,(x,z)=>x===-1||z===0||(Math.abs(x+1)===3&&Math.abs(z)<3)?BL:W0);

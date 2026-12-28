@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site, isPlaceholder } from "@/lib/site";
-import { PageTitle } from "@/components/PageTitle";
-import { Current } from "@/components/Current";
+import { Page } from "@/components/Page";
+import { Sign } from "@/components/Sign";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -16,22 +16,11 @@ export default function Contact() {
     ["X", site.links.x],
   ];
 
-  const rows = all.filter(([, href]) => !isPlaceholder(href));
-
   return (
-    <div className="wrap relative isolate pt-[5vh] md:pt-[7vh]">
-      <Current />
-      <PageTitle text="Contact" />
-      <ul className="index mt-[6vh]">
-        {rows.map(([text, href], i) => (
-          <li key={href} style={{ "--i": i } as React.CSSProperties}>
-            <a data-node href={href} rel="noopener" className="index-link group">
-              <span className="index-word display text-[length:clamp(1.5rem,min(3.4vw,5vh),3rem)]">{text}</span>
-              <span aria-hidden="true" className="index-leader" />
-            </a>
-          </li>
-        ))}
+    <Page scene="contact" title="Contact" current="/contact">
+      <ul className="signs">
+        {all.filter(([, href]) => !isPlaceholder(href)).map(([text, href]) => <Sign key={href} title={text} href={href} />)}
       </ul>
-    </div>
+    </Page>
   );
 }

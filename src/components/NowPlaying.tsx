@@ -93,8 +93,8 @@ export function NowPlaying() {
           <span /><span /><span /><span />
         </span>
         <span className="flex items-baseline gap-2 whitespace-nowrap">
-          <span className="display hidden text-base italic leading-none sm:inline">{TRACK.title}</span>
-          <span className="label font-sans leading-none">{TRACK.artist}</span>
+          <span className="hidden text-base font-bold leading-none sm:inline">{TRACK.title}</span>
+          <span className="label leading-none">{TRACK.artist}</span>
         </span>
       </button>
     </div>

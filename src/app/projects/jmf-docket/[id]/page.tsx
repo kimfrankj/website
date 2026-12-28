@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Page } from "@/components/Page";
 import { getJmfDocket, getJmfEntries, getJmfParties, getJmfPosture } from "@/lib/jmfDocket";
 
 type Props = { params: Promise<{ id: string }> };
@@ -51,7 +52,8 @@ export default async function CasePage({ params }: Props) {
   ];
 
   return (
-    <article className="wrap pt-16 md:pt-28">
+    <Page scene="projects" title="Projects" current="/projects" titleAs="p">
+    <article className="sheet">
       <Link href="/projects/jmf-docket" className="label link">← JMF Docket</Link>
       <h1 className="display mt-8 max-w-4xl text-[length:var(--text-lead)] leading-tight md:text-4xl">{c.caseName}</h1>
       <p className="mt-3 text-sm text-muted">
@@ -149,5 +151,6 @@ export default async function CasePage({ params }: Props) {
         )}
       </section>
     </article>
+    </Page>
   );
 }

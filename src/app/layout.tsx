@@ -1,23 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Geist } from "next/font/google";
+import { Rubik } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/site";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { Motion } from "@/components/Motion";
-import { SideRail } from "@/components/SideRail";
-import { ExceptHome } from "@/components/ExceptHome";
 import { NowPlaying } from "@/components/NowPlaying";
 import "./globals.css";
 
-const display = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik", display: "swap" });
 
 const defaultTitle = `${site.name} · Yale Law, Stanford GSB`;
 
@@ -49,25 +37,18 @@ const personJsonLd = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4efe6",
+  themeColor: "#a9e4fb",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={rubik.variable}>
       <body className="flex min-h-dvh flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
         <a href="#main" className="skip">Skip to content</a>
-        <Motion>
-          <ExceptHome><Header /></ExceptHome>
-          <main id="main" className="flex-1">{children}</main>
-          <ExceptHome>
-            <Footer />
-            <SideRail />
-          </ExceptHome>
-          <NowPlaying />
-        </Motion>
+        <main id="main" className="flex flex-1 flex-col">{children}</main>
+        <NowPlaying />
         <Analytics />
       </body>
     </html>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getPost, getPosts } from "@/lib/content";
 import { site } from "@/lib/site";
+import { Page } from "@/components/Page";
 import { Prose } from "@/components/Prose";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,10 +44,11 @@ export default async function PostPage({ params }: Props) {
   };
 
   return (
-    <article className="wrap pt-16 md:pt-28">
+    <Page scene="writing" title="Writing" current="/writing" titleAs="p">
+    <article className="sheet">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Link href="/writing" className="label link">← Writing</Link>
-      <h1 className="display text-title mt-8 max-w-3xl">{post.title}</h1>
+      <h1 className="display text-title mt-6 max-w-3xl">{post.title}</h1>
       <p className="label mt-8 flex flex-wrap gap-x-6">
         <time dateTime={post.date.toISOString()}>{formatDate(post.date)}</time>
         <span>{post.readingMinutes} min read</span>
@@ -54,5 +56,6 @@ export default async function PostPage({ params }: Props) {
       </p>
       <div className="mx-auto mt-16 max-w-2xl"><Prose source={post.body} /></div>
     </article>
+    </Page>
   );
 }
