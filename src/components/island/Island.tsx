@@ -8,14 +8,13 @@ import styles from "./Island.module.css";
 const places: { id: PlaceId; name: string; note: string }[] = [
   { id: "bld", name: "Building now", note: "LegalTech startup" },
   { id: "yale", name: "Yale Law School", note: "New Haven" },
-  { id: "ny", name: "New York", note: "Currently" },
   { id: "stan", name: "Stanford GSB", note: "Palo Alto" },
   { id: "nav", name: "Naval Academy", note: "Annapolis" },
   { id: "hou", name: "Houston", note: "Born here" },
 ];
 
 const description =
-  "A small blocky island seen from above: a city, three campuses, a tall domed tower behind one of them, a courthouse, a data center, a submarine base, a tennis court, a snowy ski mountain with a chairlift and an après-ski deck, a mountain range with two hikers and a camper on the Pacific Crest Trail, a rave on its own white-washed island, a dive boat with divers and sea animals, a rocket pad beside a longhorn ranch, an office under construction and a container port, with a submarine cruising offshore.";
+  "A small blocky island seen from above: New York with the Empire State Building, the Chrysler Building, One World Trade Center and the Flatiron, three campuses, a tall domed tower behind one of them, a courthouse, a data center, a submarine base, a tennis court, a snowy ski mountain with a chairlift and an après-ski deck, a mountain range with two hikers and a camper on the Pacific Crest Trail, a rave on its own white-washed island, a dive boat with divers and sea animals, a rocket pad beside a longhorn ranch, a startup yard with a garage, a pitch board and a giant light bulb in front of a courthouse going up, and a port crane. On the east shore is a beach like Newport's, with a pier, a Ferris wheel, cottages and surfers. The Golden Gate Bridge runs out from the west shore, Oahu sits offshore with Diamond Head and Waikiki, and a submarine cruises past.";
 
 /**
  * The living island. The 3D code is loaded after the page, so the name and menu show straight away.
