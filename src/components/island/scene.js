@@ -544,12 +544,34 @@ fadeOut.forEach(([x,parts],i)=>{const g=grp(sc,-69.5+x,0,-18.5),mats={};for(cons
  const vx=-2,vz=5.2;for(const s of[-1,1])B(g,vx,2.4,vz+s*2.1,.15,2.9,.15,'#4b515c');B(g,vx,3.2,vz,.06,.9,4.2,'#ffffff');const vb=B(g,0,0,0,.55,.55,.55,'#ffef7a',1),vp=[-1,1].map((s,i)=>{const p=person({skin:SK[i+2],hair:HR[i],top:i?'#ff5a8a':'#19b38a',leg:SK[i+2],long:i});p.position.set(vx+s*2.1,1,vz);p.rotation.y=-s*Math.PI/2;g.add(p);return p});tick(t=>{const n=Math.floor(t/1.5),u=t/1.5-n,d=n%2?1:-1;vb.position.set(vx-d*1.8+d*3.6*u,3+Math.sin(u*Math.PI)*2.6,vz);vp.forEach((p,i)=>{const h=(n%2===1)===(i===0)?Math.max(0,1-u*4):Math.max(0,(u-.75)*4);p.A[0].rotation.x=p.A[1].rotation.x=-.6-h*2.1;p.position.y=1+h*.5})});
  walk(g,[[-12,-2.6],[8,-2.6]],{bag:1});walk(g,[[8,-2.6],[-12,-2.6]],{},1.3,9);idle(g,-5.5,3.05,6.1,{top:'#e2392f',hat:'#ffffff',wave:1});for(const[o,c]of[[0,'#ff8a3d'],[21,'#2f7dff']]){const rt1=route([[11,4.7],[29,4.7],[29,3.7],[11,3.7]]);add(g,0,2.7,0,{top:c},(p,t,i)=>{const[x,z,a]=rt1(t*1.5+o);p.position.x=x;p.position.z=z;p.rotation.y=turn(p.rotation.y,a,.15);pose(p,t*6+i,.6)})}
  surf(NX+3,NZ+23,-.25,-1,11,.1,{top:'#22304c',skin:SK[0],hair:HR[2],board:'#ffffff'});surf(NX+12,NZ+22,-.35,-1,11,.6,{top:'#ff5a8a',skin:SK[1],hair:HR[0],long:1,board:'#ff8a3d'})}
-/* ---- Oahu: Waikiki's hotels under Diamond Head, the Koolau range behind, a canoe and a rainbow ---- */
-{const o=grp(sc,OX,0,OZ),g=grp(o,13.2,0,6),D=grp(g),PK='#f59bb0',PD='#e47f98';
- /* the pink hotel */
- B(D,-6.5,3,3.6,6,4,2.4,PK);for(const s of[-1,1]){B(D,-6.5+s*2.7,3.4,4.4,1.8,4.8,3,PK);B(D,-6.5+s*2.7,6,4.4,2,.4,3.2,'#fff')}B(D,-6.5,5.8,3.6,1.8,2,1.8,PK);B(D,-6.5,7,3.6,2.1,.4,2.1,PD);B(D,-6.5,7.5,3.6,1.1,.7,1.1,PD);for(let k=0;k<3;k++)for(const x of[-8.2,-7.35,-6.5,-5.65,-4.8])B(D,x,1.9+k*1.15,4.84,.42,.66,.08,k?'#ffffff':'#7a3b4b');for(let k=0;k<3;k++)for(const s of[-1,1])for(const q of[-.45,.45])B(D,-6.5+s*2.7+q,2+k*1.25,5.93,.4,.7,.08,'#ffffff');
- /* white hotels with balconies */
- for(const[x,z,w,h,c]of[[-12.2,2.6,2.6,9,'#ffffff'],[-1.6,2.2,2.8,11.5,'#fbf3e4'],[-9.6,.6,2.6,12.5,'#f2f6fa']]){B(D,x,1+h/2,z,w,h,2.2,c);for(let y=2;y<h;y+=1.1){B(D,x,y,z+1.12,w-.5,.6,.08,'#5b89a8');B(D,x,y-.42,z+1.25,w,.16,.5,c)}B(D,x,1.2+h,z,w*.6,.6,1.4,dark(c,.9))}
+/* ---- Oahu: two Kakaako condo towers and a house up on the ridge, the Koolau range behind, a canoe and a rainbow ---- */
+{const o=grp(sc,OX,0,OZ),g=grp(o,13.2,0,6),D=grp(g);
+ /* Hokua: a broad slab of sea-green glass bent slightly in the middle, white balcony lines on every floor, and a crown that rises to one end */
+ {const K=grp(o,5.5,0,10.3),GR=['#6fb7b4','#63aaa9'],WH='#fbf8f0';B(K,0,1.7,.3,6,1.8,4.2,'#e9dcc4');B(K,0,1.7,2.42,5.2,1,.1,'#4f8f96');B(K,0,2.7,.3,6.3,.3,4.5,WH);for(const x of[-2.4,2.4])B(K,x,3.1,1.8,1,.5,.9,'#4fae4c');
+  for(const s of[-1,1]){const w=grp(K,s*1.2,0,0);w.rotation.y=s*.3;const h=s<0?14.5:16;B(w,0,2.8+h/2,0,2.6,h,2.4,GR[0]);B(w,s*.55,2.8+h/2,.02,.9,h,2.42,GR[1]);for(let y=3.7;y<2.6+h;y+=1.15){B(w,0,y,.12,2.75,.24,2.65,WH)}B(w,s*1.32,2.8+h/2,-.1,.22,h,2.3,WH);B(w,0,3+h,0,2.9,.4,2.7,WH);B(w,s*.3,3.6+h,-.1,1.7,.9,1.6,s<0?'#dfe7e6':GR[0]);if(s>0)B(w,.3,4.2+h,-.1,2,.3,1.9,WH)}fuse(K)}
+ /* Waihonua: slimmer and a little taller, blue glass between white piers that run the full height, with balconies at the corners */
+ {const K=grp(o,10.4,0,11.4),h=18,BL='#4f86ad',WH='#f7f6f2';B(K,0,1.6,.2,4,1.6,3.8,'#d9d2c4');B(K,0,1.5,2.12,3,.9,.1,'#3d6584');B(K,0,2.5,.2,4.2,.25,4,WH);B(K,0,2.6+h/2,0,2.8,h,2.6,BL);
+  for(const x of[-.62,.62])for(const z of[-1.36,1.36])B(K,x,2.6+h/2,z,.3,h+.6,.24,WH);for(const x of[-1.46,1.46])B(K,x,2.6+h/2,0,.24,h+.6,.7,WH);
+  for(let y=3.6;y<2.4+h;y+=1.15)for(const x of[-1.2,1.2])for(const z of[-1.1,1.1]){B(K,x,y,z,.95,.24,.95,WH);B(K,x*1.32,y+.35,z*1.32,.1,.4,.1,'#cfe3ee')}B(K,0,2.8+h,0,3.3,.4,3.1,WH);B(K,0,3.5+h,0,1.9,1,1.7,'#dfe3e6');B(K,0,4.1+h,0,2.2,.25,2,WH);fuse(K)}
+ /* a house on the ridge above town: a blue-grey gabled room out on tall braced posts, racing canoes stored underneath, and a low wing on a lava-rock wall with a hibiscus in front */
+ {const K=grp(o,15.6,5.4,10.4),W='#8fa3ad',WD='#7d919c',TR='#eef1ee',PO='#a9adb8',RK=['#5a4a45','#6b5550','#4d423f','#77655c'];K.rotation.y=.12;
+  /* the rock wall, and the wing on top */
+  B(K,-2.4,-.4,-.7,3.8,6.6,3,RK[0]);for(let q=0;q<7;q++)for(let i=0;i<6;i++)B(K,-3.95+i*.62+(q&1)*.1,-2.9+q*.85,.84,.56,.74,.1,RK[(i*3+q*5)%4]);B(K,-2.4,2.98,-.6,3.9,.2,3.1,'#cfd3d0');
+  B(K,-2.4,4,-.7,3.8,1.9,2.9,W);B(K,-2.4,5.05,-.6,4.2,.24,3.6,WD);B(K,-2.4,5.2,-.6,4.2,.1,3.6,TR);B(K,-1.5,4.35,.78,1.5,.55,.08,TR);for(const x of[-1.84,-1.16])B(K,x,4.35,.83,.58,.36,.06,'#1f2a38');B(K,-3.4,4.2,.78,.7,.8,.08,'#2a3646');
+  /* the gabled room */
+  B(K,1.7,-.4,-1.5,4.2,6.6,1.4,RK[0]);B(K,1.7,3.3,.5,4.6,.3,4.2,'#5d6068');for(let i=0;i<7;i++)B(K,-.4+i*.7,3.62,2.66,.14,.3,.5,WD);
+  B(K,1.7,4.75,.5,4.6,2.6,4.1,W);for(const x of[.6,2.8]){B(K,x,5.2,2.57,2,1.15,.08,TR);B(K,x,5.2,2.62,1.8,.98,.06,'#1c2a42')}for(let i=0;i<6;i++){const w=grp(K,-.13+i*.73,4.4,2.62);w.rotation.x=-.28;B(w,0,-.22,0,.66,.5,.08,TR);B(w,0,-.22,.05,.5,.34,.04,'#5f8fa8')}
+  for(let i=0;i<4;i++)B(K,1.7,6.15+i*.2,.45,4.6-i*1.15,.22,4,i&1?WD:W);
+  for(const s of[-1,1]){const r=B(K,1.7+s*1.55,6.62,.7,3.35,.2,5.3,'#5b6670');r.rotation.z=-s*.24;const e=B(K,1.7+s*1.55,6.68,3.34,3.35,.26,.12,TR);e.rotation.z=-s*.24}
+  /* posts and their cross braces */
+  for(const z of[2.3])for(const x of[-.4,1,2.4,3.8])B(K,x,.6,z,.2,5.4,.2,PO);B(K,1.7,2.5,2.3,4.4,.12,.12,PO);for(let i=0;i<3;i++)for(const s of[-1,1]){const b=B(K,.3+i*1.4,1.1,2.3,.07,3.1,.07,PO);b.rotation.z=s*.46}
+  /* the canoes: one white, one grey with orange and black stripes, one white and red */
+  const boat=(x,y,z,l,c)=>{B(K,x,y,z,l,.34,.5,c);for(const s of[-1,1]){B(K,x+s*(l/2+.3),y+.08,z,.6,.24,.34,c);B(K,x+s*(l/2+.75),y+.16,z,.4,.14,.2,c)}};boat(1.8,2.05,1.5,4,'#fbfaf5');boat(1.6,.95,1.6,4.6,'#aab6c4');for(let i=0;i<11;i++)B(K,-.7+i*.46,.86,1.88,.23,.16,.06,i&1?'#20222a':'#ff7a1e');boat(2,.3,1.7,4,'#fbfaf5');B(K,2,.22,1.97,4,.12,.06,'#d8352a');
+  /* a blue bin, the hibiscus and a yucca */
+  B(K,1.5,-.9,2.9,.8,1.2,.7,'#2456d8');B(K,1.5,-.25,2.9,.95,.16,.85,'#1c46b4');
+  B(K,-3.2,-.6,2.2,.3,4.6,.3,'#9a8a78');for(const[x,y,z,w]of[[-3.2,2.1,2.2,2.2],[-3.9,1.5,2.4,1.3],[-2.5,1.7,2.4,1.3],[-3.2,2.9,2.1,1.3]])B(K,x,y,z,w,1,w*.85,y>2?'#3f7d3c':'#356e35');for(const[x,y,z]of[[-3.8,2.3,3.2],[-2.6,2.5,3.2],[-3.2,1.8,3.2],[-4,1.6,3],[-2.4,1.4,3],[-3,3.2,2.75]])B(K,x,y,z,.26,.26,.16,'#ff4a2e');
+  B(K,3.6,-.2,3.1,.24,1.8,.24,'#7a5a3c');for(let i=0;i<8;i++){const l=B(K,3.6+Math.cos(i*.785)*.5,.9,3.1+Math.sin(i*.785)*.5,.16,1.3,.16,'#5f9a4a');l.rotation.set(Math.sin(i*.785)*.9,0,-Math.cos(i*.785)*.9)}
+  fuse(K)}
  /* parasols, boards in a rack, tiki torches */
  for(const[x,z,c]of[[-11.5,6.4,'#ff5a4e'],[-7,8.3,'#ffc928'],[-3.6,7.4,'#ffffff']]){B(D,x,2,z,.13,2.2,.13,'#b98d56');B(D,x,3,z,2.2,.25,2.2,c);B(D,x,3.2,z,1.2,.2,1.2,'#ffffff')}for(let i=0;i<4;i++)B(D,-.8+i*.55,2.1,7.6,.42,2.4,.14,['#ffc928','#ff5a8a','#19b38a','#ffffff'][i]);for(const x of[-9.4,-5]){B(D,x,2,9.2,.16,2.2,.16,'#6d4527');const f=B(g,x,3.4,9.2,.34,.6,.34,'#ffb02e',1);tick(t=>{f.scale.y=.6+Math.sin(t*11+x)*.16})}fuse(D);
  idle(g,-8.4,1,9,{top:'#ff5a8a',skin:SK[2],hair:HR[1],long:1,leg:'#4fae4c',wave:1},.2);idle(g,-6.4,1,9.3,{top:'#ffc928',skin:SK[2],hair:HR[1],leg:SK[2],wave:1},.2);
