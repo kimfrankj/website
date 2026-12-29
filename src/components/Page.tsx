@@ -1,30 +1,30 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { Footer } from "@/components/Footer";
+import { SetView } from "@/components/island/SetView";
+import type { Scene } from "@/components/island/shots";
 import { Masthead } from "@/components/Masthead";
-import about from "./scenes/about.webp";
-import contact from "./scenes/contact.webp";
-import projects from "./scenes/projects.webp";
-import writing from "./scenes/writing.webp";
+import sea from "./scenes/sea.webp";
+import tour from "./scenes/tour.webp";
 
-/** Stills of the home page's island, one corner per section (./scenes). `keep` is the part kept in view on tall screens. */
-const scenes = {
-  about: { src: about, keep: "56% 50%" },
-  projects: { src: projects, keep: "72% 50%" },
-  writing: { src: writing, keep: "58% 50%" },
-  contact: { src: contact, keep: "24% 50%" },
+/**
+ * Shown until the moving island behind the page is ready, and kept where 3D can't run. `keep` is the part kept
+ * in view on tall screens.
+ */
+const stills: Record<Scene, { src: StaticImageData; keep: string }> = {
+  tour: { src: tour, keep: "62% 50%" },
+  sea: { src: sea, keep: "24% 50%" },
 };
-export type Scene = keyof typeof scenes;
 
-/** Every page except the home page: a corner of the island fixed behind it, the masthead, the content, the footer. */
+/** Every page except the home page: an aerial tour of the island behind it, the masthead, the content, the footer. */
 export function Page({
-  scene,
+  scene = "tour",
   title,
   current,
   titleAs,
   views,
   children,
 }: {
-  scene: Scene;
+  scene?: Scene;
   title: string;
   current?: string;
   titleAs?: "h1" | "p";
@@ -34,8 +34,9 @@ export function Page({
 }) {
   return (
     <div className="page">
+      <SetView view={scene} />
       <div className="backdrop" aria-hidden="true">
-        <Image src={scenes[scene].src} alt="" fill priority sizes="(max-aspect-ratio: 1/1) 160vh, 100vw" style={{ objectPosition: scenes[scene].keep }} />
+        <Image src={stills[scene].src} alt="" fill priority sizes="(max-aspect-ratio: 1/1) 160vh, 100vw" style={{ objectPosition: stills[scene].keep }} />
         {views}
       </div>
       <Masthead title={title} current={current} titleAs={titleAs} />

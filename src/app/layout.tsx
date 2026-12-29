@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Rubik } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/site";
+import { Island } from "@/components/island/Island";
 import { NowPlaying } from "@/components/NowPlaying";
 import "./globals.css";
 
@@ -46,7 +47,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-dvh flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
         <a href="#main" className="skip">Skip to content</a>
-        <main id="main" className="flex flex-1 flex-col">{children}</main>
+        <Island />
+        <main id="main" className="relative z-[1] flex flex-1 flex-col">{children}</main>
         <NowPlaying />
         <Analytics />
       </body>

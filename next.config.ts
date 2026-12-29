@@ -8,13 +8,15 @@ const PRODUCTION_ALIASES = ["website-zrug.vercel.app", "website-dun-nu-47.vercel
 const config: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return PRODUCTION_ALIASES.map((host) => ({
+    const aliases = PRODUCTION_ALIASES.map((host) => ({
       source: "/:path*",
       // `value` is matched as a regex, so escape the dots
       has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
       destination: "https://www.frankjkim.com/:path*",
       permanent: true,
     }));
+    // The Contact page is gone; its links are in the footer of every page.
+    return [...aliases, { source: "/contact", destination: "/about", permanent: false }];
   },
 };
 

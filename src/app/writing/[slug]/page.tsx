@@ -44,7 +44,7 @@ export default async function PostPage({ params }: Props) {
   };
 
   return (
-    <Page scene="writing" title="Writing" current="/writing" titleAs="p">
+    <Page title="Writing" current="/writing" titleAs="p">
     <article className="sheet">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Link href="/writing" className="label link">← Writing</Link>

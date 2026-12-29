@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Place } from "./PlaceViews";
+import type { Place } from "./island/shots";
 
 type Props = {
   title: React.ReactNode;
@@ -11,7 +11,7 @@ type Props = {
   /** Yellow, like "Building now" on the island. */
   now?: boolean;
   titleAs?: "h2" | "p";
-  /** Hovering, focusing or tapping the sign turns the page's backdrop to this place (see PlaceViews). */
+  /** Hovering, focusing or tapping the sign turns the page's backdrop to this place (see island/SetView). */
   place?: Place;
 };
 

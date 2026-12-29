@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <Page scene="about" title="About" current="/about" views={<PlaceViews />}>
+    <Page title="About" current="/about" views={<PlaceViews />}>
       <ul className="signs signs-tight">
         <Sign now place="building" title="Building in LegalTech" note="Building the AI operating platform for America’s judicial system" />
         <Sign kicker="Currently" place="yale" title="Yale Law School" note="New Haven & New York" />

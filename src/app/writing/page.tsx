@@ -13,7 +13,7 @@ export default function Writing() {
   const posts = getPosts();
 
   return (
-    <Page scene="writing" title="Writing" current="/writing">
+    <Page title="Writing" current="/writing">
       <ul className="signs">
         {posts.length === 0 ? <Sign title="Coming soon" /> : posts.map((p) => <PostRow key={p.slug} post={p} />)}
       </ul>

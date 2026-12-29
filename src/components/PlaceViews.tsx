@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import type { Place } from "./island/shots";
 import building from "./scenes/place-building.webp";
 import houston from "./scenes/place-houston.webp";
 import stanford from "./scenes/place-stanford.webp";
@@ -12,10 +13,9 @@ const views = {
   stanford: [stanford, "66% 50%"],
   underwater: [underwater, "72% 50%"],
   houston: [houston, "68% 50%"],
-} satisfies Record<string, [StaticImageData, string]>;
-export type Place = keyof typeof views;
+} satisfies Record<Place, [StaticImageData, string]>;
 
-/** Hidden until the sign with the same `place` is hovered, focused or tapped (see "Place views" in globals.css). */
+/** Stand-ins for the moving island where it isn't running. Hidden until the sign with the same `place` is hovered, focused or tapped (see "Place views" in globals.css). */
 export function PlaceViews() {
   return Object.entries(views).map(([place, [src, keep]]) => (
     <div key={place} className="place-view" data-view={place}>

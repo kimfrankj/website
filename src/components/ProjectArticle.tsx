@@ -10,7 +10,7 @@ import { Prose } from "./Prose";
 export function ProjectArticle({ project, children }: { project: Entry<ProjectMeta>; children?: React.ReactNode }) {
   const links = project.links.filter((l) => !isPlaceholder(l.url));
   return (
-    <Page scene="projects" title="Projects" current="/projects" titleAs="p">
+    <Page title="Projects" current="/projects" titleAs="p">
     <article className="sheet">
       <Link href="/projects" className="label link">← Projects</Link>
       <h1 className="display text-title mt-6">{project.title}</h1>

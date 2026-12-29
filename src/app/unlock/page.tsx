@@ -16,7 +16,7 @@ export default async function Unlock({ searchParams }: { searchParams: Promise<{
   const writing = title === "Writing";
 
   return (
-    <Page scene={writing ? "writing" : "projects"} title={title} current={title === "Private" ? undefined : writing ? "/writing" : "/projects"}>
+    <Page title={title} current={title === "Private" ? undefined : writing ? "/writing" : "/projects"}>
       <form action="/api/unlock" method="post" className="unlock">
         <input type="hidden" name="next" value={target} />
         <label htmlFor="password">Password</label>

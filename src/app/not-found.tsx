@@ -3,7 +3,7 @@ import { Sign } from "@/components/Sign";
 
 export default function NotFound() {
   return (
-    <Page scene="contact" title="Lost at sea">
+    <Page scene="sea" title="Lost at sea">
       <ul className="signs"><Sign title="This page doesn’t exist" note="Back to the island" href="/" /></ul>
     </Page>
   );

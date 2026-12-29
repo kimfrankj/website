@@ -1,4 +1,8 @@
-.island { position: absolute; inset: 0; overflow: hidden; }
+/* Fixed behind every page. As tall as the screen with the browser's bars hidden, so scrolling on a phone never resizes it. */
+.island { position: fixed; inset: 0 0 auto; z-index: 0; height: 100lvh; overflow: hidden; }
+.island:not([data-home]) { pointer-events: none; }
+.places { opacity: 0; transition: opacity 0.25s; }
+.island[data-home] .places { opacity: 1; transition: opacity 0.5s 1.4s; }
 .scene { position: absolute; inset: 0; }
 .scene canvas {
   display: block;
@@ -60,5 +64,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scene canvas { animation: none; }
-  .place, .place b, .place span { transition: none; }
+  .places, .place, .place b, .place span { transition: none !important; }
 }

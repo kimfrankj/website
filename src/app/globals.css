@@ -124,6 +124,8 @@ body {
 /* ---------- Home ----------
    One full screen: the island (see components/island) with the masthead over it. */
 .home { position: relative; height: 100dvh; overflow: hidden; line-height: 1.35; }
+/* The island behind takes the pointer, so it can be dragged and its labels opened */
+main:has(> .home) { pointer-events: none; }
 .home .masthead { position: absolute; inset: 0 0 auto; pointer-events: none; }
 .home .masthead a { pointer-events: auto; }
 
@@ -134,6 +136,13 @@ body {
 .page-body { flex: 1; padding: clamp(28px, 5vh, 56px) max(4vw, 20px) 56px; animation: arrive 0.6s var(--ease-out) both; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+
+/* Once the moving island is running it takes over from the still pictures */
+.backdrop { transition: opacity 0.7s; }
+[data-island="on"] .backdrop { opacity: 0; visibility: hidden; transition: opacity 0.7s, visibility 0s 0.7s; }
+[data-island="on"] .place-view { display: none; }
+/* Sky behind the title and menu, so they stay readable whatever passes behind them */
+.page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse max(46vw, 420px) 36vh at 14% 6%, var(--bg) 45%, transparent); }
 
 /* Signs on posts, like the place names on the island (see Sign) */
 .signs { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
@@ -157,8 +166,6 @@ a.sign-now:hover { background: #ffd95e; }
 /* Place views (see PlaceViews): the backdrop turns to the place whose sign you're on */
 .place-view { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s 0.12s; }
 .place-view img { animation: none; transform: scale(1.06); transition: transform 1.6s var(--ease-out); }
-/* Sky behind the title and menu, so they stay readable over buildings */
-.place-view::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse max(46vw, 420px) 36vh at 14% 6%, var(--bg) 45%, transparent); }
 .page:has([data-place="building"]:is(:hover, :focus)) [data-view="building"],
 .page:has([data-place="yale"]:is(:hover, :focus)) [data-view="yale"],
 .page:has([data-place="stanford"]:is(:hover, :focus)) [data-view="stanford"],

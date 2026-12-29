@@ -4,10 +4,11 @@ import * as T from "three";
  * The island on the home page: a block world built from code (no image or model files), drawn with three.js.
  * The land and buildings are one voxel grid turned into a mesh; the people, boats, rockets and animals are
  * small groups of boxes moved every frame by the functions in `ticks`.
- * mountIsland builds it inside `host`, keeps the `labels` pinned to their places, and returns a clean-up function.
+ * mountIsland builds it inside `host`, keeps the `labels` pinned to their places, and returns { show, unmount }.
+ * show(shot) flies the camera to a fixed spot or starts the aerial tour (see shots.ts); show(null) flies it back to the wandering home view.
  * Visitors who prefer reduced motion get one still frame. Throws if the browser has no WebGL.
  */
-export function mountIsland(host, labels) {
+export function mountIsland(host, labels, shot = null) {
 const N=280,O=140,Y=62,OY=16,vox=new Uint8Array(N*N*Y),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pal=[0],pi={},col=h=>pi[h]??(pi[h]=pal.push(new T.Color(h))-1);
 const id=(x,y,z)=>x+O+N*(z+O+N*(y+OY)),inb=(x,y,z)=>x>=-O&&x<O&&z>=-O&&z<O&&y>=-OY&&y<Y-OY,get=(x,y,z)=>inb(x,y,z)?vox[id(x,y,z)]:0;
@@ -504,7 +505,13 @@ smoke=puff;
 const tags=[['bld',()=>[14.5,16,31]],['hou',()=>[-17,24,30]],['nav',()=>[49,19,11]],['yale',()=>[33.5,24.5,-34]],['stan',()=>[-45,15,4]]].map(([q,f])=>({e:labels[q],f,v:new T.Vector3()}));
 /* a slow, wandering camera. Drag turns the island; the page still scrolls. */
 let W=1,Hh=1,narrow=false,turnBy=0,turnV=0,drag=null,time=0,T0=0,mx=0,my=0,sx=0,sy=0,seen=true,raf=0;
-const size=()=>{W=host.clientWidth||1;Hh=host.clientHeight||1;narrow=W/Hh<1;re.setPixelRatio(Math.min(devicePixelRatio||1,narrow?1.75:2));re.setSize(W,Hh,false);cam.aspect=W/Hh;cam.fov=narrow?46:36;if(narrow)cam.setViewOffset(W,Hh,0,-Hh*.1,W,Hh);else cam.setViewOffset(W,Hh,0,-Hh*.045,W,Hh);cam.updateProjectionMatrix();if(still)draw(0)};
+const size=()=>{W=host.clientWidth||1;Hh=host.clientHeight||1;narrow=W/Hh<1;re.setPixelRatio(Math.min(devicePixelRatio||1,narrow?1.75:2));re.setSize(W,Hh,false);cam.aspect=W/Hh;if(still)draw(0)};
+/* where the camera is, and where it's going: p position, l the point it looks at, f field of view, x and y picture offsets */
+let now=null,from=null,fly=1,flyFor=1;const mix=(a,b,k)=>({p:a.p.map((v,i)=>v+(b.p[i]-v)*k),l:a.l.map((v,i)=>v+(b.l[i]-v)*k),f:a.f+(b.f-a.f)*k,x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,n:a.n+(b.n-a.n)*k}),gap=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+/* the aerial tour: about two and a half minutes a lap around the island, swooping lower and closer on the way. On wide screens the island sits right of centre, clear of the words. */
+const tour=t=>{const a=.95+t*.042,r=122+Math.sin(a*2+.6)*20,k=W/Hh<1?1.22:1;return{p:[-6+Math.sin(a)*r*k,(54+Math.sin(a*3)*13)*k,8+Math.cos(a)*r*k],l:[-6+Math.sin(a+2.2)*14,9,10+Math.cos(a+2.2)*14],f:48,x:-Math.max(0,W-Hh)*.18,y:-Hh*.045,n:230}};
+/* a fixed spot, with a slow sway so it feels alive. On screens narrower than 16:10 it slides sideways to keep the subject in view. */
+const spot=(s,t)=>{if(s.tour)return tour(t);const o=s.follow?[sub.position.x,0,sub.position.z]:[0,0,0],w=[Math.sin(t*.21)*1.1,Math.sin(t*.27+1)*.5,Math.cos(t*.17)*1.1];return{p:s.p.map((v,i)=>v+o[i]+w[i]),l:s.l.map((v,i)=>v+o[i]),f:s.f||48,x:((s.keep??.5)-.5)*Math.max(0,1.6*Hh-W),y:-Hh*.045,n:230}};
 /* labels stay small; the one under the cursor (or the place it points at) opens up. On touch, a tap does it. */
 let hx=-1,hy=-1,open=null;for(const k of['pointermove','pointerdown'])on(window,k,e=>{hx=e.clientX;hy=e.clientY;if(still)draw(0)});on(document.documentElement,'pointerleave',e=>{if(e.pointerType==='mouse'){hx=hy=-1;if(still)draw(0)}});
 on(cv,'pointerdown',e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});on(cv,'pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/Hh-.5}if(drag!==null){turnV=(drag-e.clientX)*.004;turnBy+=turnV;drag=e.clientX;if(still)draw(0)}});for(const k of['pointerup','pointercancel'])on(cv,k,()=>drag=null);
@@ -516,9 +523,11 @@ function draw(dt){time+=dt;const t=still?14:time;
  for(let i=0;i<PN;i++){const p=ps[i];if(p.l>0){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;po.position.set(p.x,p.y,p.z);po.rotation.set(p.l*3,p.l*2,0);po.scale.setScalar(p.s*Math.min(1,Math.max(0,p.l*2)))}else po.scale.setScalar(0);po.updateMatrix();pool.setMatrixAt(i,po.matrix)}pool.instanceMatrix.needsUpdate=true;
  {const b=sg.attributes.position;for(let i=0;i<b.count;i++)b.array[i*3+1]=Math.sin(s0[i*3]*.35+t*1.3)*.2+Math.cos(s0[i*3+2]*.4+t)*.18;b.needsUpdate=true}
  if(drag===null){turnV*=.94;turnBy+=turnV}sx+=(mx-sx)*.04;sy+=(my-sy)*.04;
- const yaw=.43+Math.sin(t*.045)*.19+turnBy-sx*.12,pit=.56+Math.sin(t*.033+1)*.05+sy*.06,d=(narrow?Math.max(230,117/(Math.tan(cam.fov*Math.PI/360)*cam.aspect)):Math.max(280,137/(Math.tan(cam.fov*Math.PI/360)*cam.aspect)))+Math.sin(t*.05)*6;
- cam.position.set(Math.sin(yaw)*Math.cos(pit)*d,Math.sin(pit)*d,6+Math.cos(yaw)*Math.cos(pit)*d);if(narrow){cam.position.x-=4;cam.position.z+=3}cam.lookAt(narrow?-4:0,4,narrow?9:6);cam.updateMatrixWorld();
- const st=narrow?14:22,box=[];sc.fog.near=narrow?cam.position.length()+60:230;sc.fog.far=sc.fog.near+330;
+ const yaw=.43+Math.sin(t*.045)*.19+turnBy-sx*.12,pit=.56+Math.sin(t*.033+1)*.05+sy*.06,d=(narrow?Math.max(230,117/(Math.tan(23*Math.PI/180)*cam.aspect)):Math.max(280,137/(Math.tan(18*Math.PI/180)*cam.aspect)))+Math.sin(t*.05)*6;
+ const hp=[Math.sin(yaw)*Math.cos(pit)*d-(narrow?4:0),Math.sin(pit)*d,6+Math.cos(yaw)*Math.cos(pit)*d+(narrow?3:0)],to=shot?spot(shot,t):{p:hp,l:[narrow?-4:0,4,narrow?9:6],f:narrow?46:36,x:0,y:-Hh*(narrow?.1:.045),n:narrow?Math.hypot(...hp)+60:230};
+ if(fly<1&&from){fly=Math.min(1,fly+dt/flyFor);const e=fly*fly*fly*(fly*(fly*6-15)+10);now=mix(from,to,e);now.p[1]+=Math.sin(e*Math.PI)*gap(from.p,to.p)*.14}else now=to;
+ cam.fov=now.f;cam.setViewOffset(W,Hh,now.x,now.y,W,Hh);cam.position.set(...now.p);cam.lookAt(...now.l);cam.updateMatrixWorld();sc.fog.near=now.n;sc.fog.far=now.n+330;if(shot){re.render(sc,cam);return}
+ const st=narrow?14:22,box=[];
  {const inn=(g,m)=>g.bx&&hx>g.bx.x-g.bx.w/2-m&&hx<g.bx.x+g.bx.w/2+m&&hy>g.bx.y-g.bx.h-m&&hy<g.bx.y+m,near=g=>g.bx?Math.hypot(hx-g.px,hy-g.py):1e9;let n=null;if(hx>=0&&drag===null||narrow){n=open&&inn(open,8)?open:tags.find(g=>inn(g,3));if(!n){n=tags.reduce((a,b)=>near(b)<near(a)?b:a);if(near(n)>(n===open?46:34))n=null}}
   if(n!==open){for(const g of[open,n])if(g)g.until=performance.now()+400;open?.e.classList.remove('big');n?.e.classList.add('big');open=n}}
  for(const g of tags){if(!g.w||g.W!==W||g.until>performance.now()){g.w=g.e.offsetWidth;g.h=g.e.offsetHeight;g.W=W}g.v.set(...g.f()).project(cam);const px=(g.v.x+1)/2*W;let y=(1-g.v.y)/2*Hh-st,x=Math.max(g.w/2+8,Math.min(W-g.w/2-8,px));const y0=y;for(const b of box)if(Math.abs(b.x-x)<(b.w+g.w)/2+6&&y>b.y-b.h-6&&y-g.h<b.y+6)y=b.y-b.h-8;
@@ -528,5 +537,6 @@ sky.set('#a9e4fb');sc.fog.color.copy(sky);sc.fog.near=230;sc.fog.far=560;sun.pos
 const loop=ms=>{const dt=Math.max(0,Math.min(.05,(ms-T0)/1e3));T0=ms;draw(dt);raf=requestAnimationFrame(loop)};
 on(window,'resize',size);size();draw(0);host.prepend(cv);
 if(!still)raf=requestAnimationFrame(ms=>{T0=ms;loop(ms)});
-return()=>{cancelAnimationFrame(raf);ac.abort();re.dispose();re.forceContextLoss();cv.remove()};
+const show=s=>{if(s===shot)return;shot=s;drag=null;open?.e.classList.remove('big');open=null;for(const g of tags)g.p=undefined;from=now;fly=still?1:0;if(from){const q=s?spot(s,time).p:[100,150,210];flyFor=Math.max(1.1,Math.min(2.4,.9+gap(from.p,q)/150))}if(still)draw(0)};
+return{show,unmount(){cancelAnimationFrame(raf);ac.abort();re.dispose();re.forceContextLoss();cv.remove()}};
 }

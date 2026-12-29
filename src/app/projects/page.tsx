@@ -13,7 +13,7 @@ export default function Projects() {
   const projects = getProjects();
 
   return (
-    <Page scene="projects" title="Projects" current="/projects">
+    <Page title="Projects" current="/projects">
       <ul className="signs">
         {projects.length === 0 ? <Sign title="Coming soon" /> : projects.map((p) => <ProjectRow key={p.slug} project={p} />)}
       </ul>

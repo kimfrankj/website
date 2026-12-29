@@ -52,7 +52,7 @@ export default async function CasePage({ params }: Props) {
   ];
 
   return (
-    <Page scene="projects" title="Projects" current="/projects" titleAs="p">
+    <Page title="Projects" current="/projects" titleAs="p">
     <article className="sheet">
       <Link href="/projects/jmf-docket" className="label link">← JMF Docket</Link>
       <h1 className="display mt-8 max-w-4xl text-[length:var(--text-lead)] leading-tight md:text-4xl">{c.caseName}</h1>

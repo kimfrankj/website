@@ -20,7 +20,6 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/writing", label: "Writing" },
-  { href: "/contact", label: "Contact" },
 ] as const;
 
 /** True while a value is still an unfilled [PLACEHOLDER]. */
