@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/site";
 import { Island } from "@/components/island/Island";
 import { IslandLinks } from "@/components/island/IslandLinks";
+import { ScrollPages } from "@/components/ScrollPages";
 import "./globals.css";
 
 const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik", display: "swap" });
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Island />
         <main id="main" className="relative z-[1] flex flex-1 flex-col">{children}
 <IslandLinks /></main>
+        <ScrollPages />
         <Analytics />
       </body>
     </html>
