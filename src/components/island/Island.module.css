@@ -70,6 +70,14 @@
 }
 .thing:global(.on) { opacity: 1; }
 .thing::after { content: ""; position: absolute; left: var(--x, 50%); top: 100%; width: 3px; height: 14px; margin-left: -1.5px; background: inherit; }
+/* The rave's label, dressed as a Spotify link: the mark, then the song and who it's by */
+.spotify { display: flex; align-items: center; gap: 12px; max-width: min(330px, calc(100vw - 16px)); padding: 10px 16px 10px 12px; border-radius: 8px; background: #121212; color: #fff; }
+.spotify svg { flex: none; width: 36px; height: 36px; fill: #1ed760; }
+.spotify > span { min-width: 0; }
+.spotify :is(small, b, span span) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spotify small { color: #1ed760; font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.spotify b { margin: 1px 0; font-weight: 900; }
+.spotify span span { color: #b3b3b3; font-size: 13px; font-weight: 500; letter-spacing: 0; }
 @media (pointer: coarse) {
   .thing:global(.on) { pointer-events: auto; }
 }
