@@ -56,9 +56,7 @@ export function Island() {
       })
       .catch((error) => {
         console.error("The island could not be drawn", error);
-        if (gone) return;
-        root.dataset.island = "failed";
-        setState("failed");
+        if (!gone) setState("failed");
       });
     return () => {
       gone = true;
