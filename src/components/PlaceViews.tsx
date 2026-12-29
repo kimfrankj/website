@@ -8,11 +8,11 @@ import yale from "./scenes/place-yale.webp";
 
 /** The island seen up close at each place, with the part to keep in view on tall screens. */
 const views = {
-  building: [building, "68% 50%"],
-  yale: [yale, "74% 50%"],
-  stanford: [stanford, "66% 50%"],
-  underwater: [underwater, "66% 50%"],
-  houston: [houston, "68% 50%"],
+  building: [building, "61% 50%"],
+  yale: [yale, "61% 50%"],
+  stanford: [stanford, "61% 50%"],
+  underwater: [underwater, "61% 50%"],
+  houston: [houston, "61% 50%"],
 } satisfies Record<Place, [StaticImageData, string]>;
 
 /** Stand-ins for the moving island where it isn't running. Hidden until the sign with the same `place` is hovered, focused or tapped (see "Place views" in globals.css). */

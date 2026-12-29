@@ -22,12 +22,12 @@ export const sceneShots = {
 } satisfies Record<string, Shot | Tour>;
 export type Scene = keyof typeof sceneShots;
 
-/** The places on the About page's signs. */
+/** The places on the About page's signs, seen from the street at about eye level. */
 export const placeShots = {
-  building: { p: [21, 21, 82], l: [7, 7.5, 44], keep: 0.68 },
-  yale: { p: [44, 32, 2], l: [21.5, 13, -32], f: 46, keep: 0.74 },
-  stanford: { p: [-30, 30, 46], l: [-66, 13, 4], keep: 0.66 },
-  underwater: { p: [0, 9, 26], l: [-6, 4, 0], keep: 0.66, follow: "submarine" },
-  houston: { p: [6, 22, 76], l: [-28, 11, 36], keep: 0.68 },
+  building: { p: [13.4, 4.6, 64], l: [13.2, 6.8, 42], f: 56, keep: 0.6 },
+  yale: { p: [27, 4.4, -19.4], l: [30, 9.6, -37], f: 64, keep: 0.62 },
+  stanford: { p: [-19, 4.4, 3.4], l: [-46, 8.6, 11.5], f: 52, keep: 0.6 },
+  underwater: { p: [2, -3.4, 16], l: [-5, -1.2, 0], f: 55, keep: 0.62, follow: "submarine" },
+  houston: { p: [-4.5, 4.4, 67], l: [-17.4, 8.4, 47], f: 55, keep: 0.6 },
 } satisfies Record<string, Shot>;
 export type Place = keyof typeof placeShots;
