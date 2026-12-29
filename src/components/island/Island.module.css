@@ -15,22 +15,21 @@
 .scene canvas:active { cursor: grabbing; }
 @keyframes appear { from { opacity: 0; } }
 
-/* Labels: small until the cursor (or a tap) is on them, when the scene adds "big" */
+/* Labels: hidden until the cursor (or a tap) is on the place, when the scene adds "big" */
 .place {
   position: absolute;
   left: 0;
   top: 0;
-  padding: 3px 7px 4px;
+  padding: 8px 12px 9px;
   background: #fff;
   line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.6s 0.7s, padding 0.18s;
 }
-.island[data-state="on"] .place { opacity: 1; }
-.place b { display: block; font-size: 12px; font-weight: 900; letter-spacing: -0.01em; transition: font-size 0.18s; }
-.place span { display: block; font-size: 0; transition: font-size 0.18s; }
+.place:global(.big) { opacity: 1; }
+.place b { display: block; font-size: 18px; font-weight: 900; letter-spacing: -0.01em; }
+.place span { display: block; font-size: 14px; }
 /* The post that ties a label to its place; the scene sets --x and --s */
 .place::after {
   content: "";
@@ -43,16 +42,35 @@
   background: inherit;
 }
 .now { background: #ffc928; }
-.place:global(.big) { padding: 8px 12px 9px; }
-.place:global(.big) b { font-size: 18px; }
-.place:global(.big) span { font-size: 14px; }
 
 @media (max-aspect-ratio: 1/1) {
-  .place { padding: 2px 5px 3px; }
-  .place b { font-size: 10.5px; }
-  .place:global(.big) { padding: 5px 8px 6px; }
-  .place:global(.big) b { font-size: 14px; }
-  .place:global(.big) span { font-size: 11.5px; }
+  .place { padding: 5px 8px 6px; }
+  .place b { font-size: 14px; }
+  .place span { font-size: 11.5px; }
+}
+
+/* Wikipedia links: one shows at a time, over the thing under the cursor, the last tap or the Tab key */
+.links { position: fixed; inset: 0 0 auto; z-index: 1; height: 100lvh; overflow: hidden; pointer-events: none; visibility: hidden; }
+:global([data-island="on"]) .links[data-home] { visibility: visible; }
+.thing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 7px 11px 8px;
+  background: #fff;
+  color: inherit;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  opacity: 0;
+}
+.thing:global(.on) { opacity: 1; }
+.thing::after { content: ""; position: absolute; left: var(--x, 50%); top: 100%; width: 3px; height: 14px; margin-left: -1.5px; background: inherit; }
+@media (pointer: coarse) {
+  .thing:global(.on) { pointer-events: auto; }
 }
 
 /* No WebGL: a still of the island, with the places as a plain list */
@@ -64,5 +82,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scene canvas { animation: none; }
-  .places, .place, .place b, .place span { transition: none !important; }
+  .places { transition: none !important; }
 }

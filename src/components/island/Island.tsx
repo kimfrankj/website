@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { PlaceId } from "./scene";
 import { currentShot, onViewChange } from "./view";
+import type { ThingId } from "./wiki";
 import styles from "./Island.module.css";
 
 /** The only labelled spots: places Frank has lived in or been at, and what's being built now. */
@@ -16,7 +17,7 @@ const places: { id: PlaceId; name: string; note: string }[] = [
 ];
 
 const description =
-  "A small blocky island seen from above: New York with the Empire State Building, the Chrysler Building, One World Trade Center and the Flatiron, three campuses, a tall domed tower behind one of them, a courthouse, a data center, a submarine base, a tennis court, a snowy ski mountain with a chairlift and an après-ski deck, a mountain range with two hikers and a camper on the Pacific Crest Trail, a rave on its own white-washed island, a dive boat with divers and sea animals, a rocket pad beside a longhorn ranch, a startup yard with a garage, a pitch board and a giant light bulb in front of a courthouse going up, and a port crane. On the east shore is a beach like Newport's, with a pier, a Ferris wheel, cottages and surfers. The Golden Gate Bridge runs out from the west shore, Oahu sits offshore with Diamond Head and Waikiki, and a submarine cruises past.";
+  "A small blocky island seen from above: New York with the Empire State Building, the Chrysler Building, One World Trade Center and the Flatiron, three campuses, a tall domed tower behind one of them, a courthouse, a data center, a submarine base, a tennis court, a snowy ski mountain with a chairlift and an après-ski deck, a mountain range with two hikers and a camper on the Pacific Crest Trail, a rave on its own white-washed island, a dive boat with divers and sea animals, a rocket pad beside a longhorn ranch, a startup yard with a garage, a pitch board and a giant light bulb in front of a courthouse going up, a derrick, a Korean garden with a ginkgo tree and a hanok, a nuclear power plant, and a port crane. On the east shore is a beach like Newport's, with a pier, a Ferris wheel, cottages and surfers. The Golden Gate Bridge runs out from the west shore, Oahu sits offshore with Diamond Head and Waikiki, and a submarine cruises past.";
 
 /**
  * The living island, once for the whole site: it stays put behind every page while the camera flies from one
@@ -37,11 +38,13 @@ export function Island() {
     import("./scene")
       .then(({ mountIsland }) => {
         if (gone || !host.current) return;
+        const links: Partial<Record<ThingId, HTMLAnchorElement>> = {};
+        for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-thing]")) links[a.dataset.thing as ThingId] = a;
         const shot = () => {
           const s = currentShot();
           return s === "home" ? null : s;
         };
-        const island = mountIsland(host.current, labels.current as Record<PlaceId, HTMLElement>, shot());
+        const island = mountIsland(host.current, labels.current as Record<PlaceId, HTMLElement>, shot(), links);
         const off = onViewChange(() => island.show(shot()));
         stop = () => {
           off();
