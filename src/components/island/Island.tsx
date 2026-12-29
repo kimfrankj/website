@@ -28,6 +28,7 @@ const description =
 export function Island() {
   const host = useRef<HTMLDivElement>(null);
   const labels = useRef<Partial<Record<PlaceId, HTMLElement>>>({});
+  const zoom = useRef<(by: number) => void>(undefined);
   const [state, setState] = useState<"loading" | "on" | "failed">("loading");
   const home = usePathname() === "/";
 
@@ -45,6 +46,7 @@ export function Island() {
           return s === "home" ? null : s;
         };
         const island = mountIsland(host.current, labels.current as Record<PlaceId, HTMLElement>, shot(), links);
+        zoom.current = island.zoom;
         const off = onViewChange(() => island.show(shot()));
         stop = () => {
           off();
@@ -81,6 +83,12 @@ export function Island() {
           </li>
         ))}
       </ul>
+      {home && state === "on" && (
+        <div role="group" aria-label="Zoom the island" className={styles.zoom}>
+          <button type="button" aria-label="Zoom in" onClick={() => zoom.current?.(1.9)}>+</button>
+          <button type="button" aria-label="Zoom out" className={styles.out} onClick={() => zoom.current?.(1 / 1.9)}>−</button>
+        </div>
+      )}
     </div>
   );
 }

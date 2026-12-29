@@ -79,6 +79,13 @@ export function ScrollPages() {
     };
     window.addEventListener("wheel", (e) => {
       if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      // While the island is zoomed in, scrolling zooms it (see scene.js)
+      if ("wheel" in document.documentElement.dataset) {
+        last = e.timeStamp;
+        recent = [];
+        armed = false;
+        return;
+      }
       const at = e.timeStamp;
       const by = Math.abs(e.deltaMode ? e.deltaY * 20 : e.deltaY);
       const down = e.deltaY > 0;
@@ -117,9 +124,10 @@ export function ScrollPages() {
     let start: { x: number; y: number; top: boolean; bottom: boolean } | null = null;
     window.addEventListener("touchstart", (e) => {
       const { clientX: x, clientY: y } = e.touches[0];
-      start = e.touches.length > 1 ? null : { x, y, top: atEnd(false), bottom: atEnd(true) };
+      start = e.touches.length > 1 || "zoomed" in document.documentElement.dataset ? null : { x, y, top: atEnd(false), bottom: atEnd(true) };
     }, options);
     window.addEventListener("touchend", (e) => {
+      if ("zoomed" in document.documentElement.dataset) start = null;
       if (!start) return;
       const { x, y, top, bottom } = start;
       start = null;

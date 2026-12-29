@@ -12,8 +12,17 @@
   touch-action: pan-y;
   animation: appear 0.9s both;
 }
+/* On the home page the fingers belong to the map: pinch, move, twist */
+.island[data-home] .scene canvas { touch-action: none; }
 .scene canvas:active { cursor: grabbing; }
 @keyframes appear { from { opacity: 0; } }
+
+/* Zoom buttons, stacked over Email and LinkedIn */
+.zoom { position: absolute; right: max(2.6vw, 20px); top: calc(100dvh - max(2.6vw, 20px, env(safe-area-inset-bottom)) - 152px); display: grid; gap: 2px; }
+.zoom button { width: 44px; height: 44px; background: #fff; color: inherit; font-size: 24px; font-weight: 900; line-height: 1; cursor: pointer; touch-action: manipulation; transition: background-color 0.15s, color 0.15s; }
+.zoom button:is(:hover, :focus-visible) { background: var(--ink); color: var(--sheet); }
+/* Nothing to zoom out of yet */
+:global(html:not([data-zoomed])) .out { visibility: hidden; }
 
 /* Labels: hidden until the cursor (or a tap) is on the place, when the scene adds "big" */
 .place {

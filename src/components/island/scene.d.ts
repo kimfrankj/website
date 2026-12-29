@@ -8,4 +8,4 @@ export function mountIsland(
   labels: Record<PlaceId, HTMLElement>,
   shot?: Shot | Tour | null,
   links?: Partial<Record<ThingId, HTMLAnchorElement>>,
-): { show: (shot: Shot | Tour | null) => void; unmount: () => void };
+): { show: (shot: Shot | Tour | null) => void; /** Zooms the home view; above 1 is closer. */ zoom: (by: number) => void; unmount: () => void };
