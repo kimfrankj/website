@@ -25,7 +25,7 @@ export type Scene = keyof typeof sceneShots;
 /** The places on the About page's signs, seen from the street at about eye level. */
 export const placeShots = {
   building: { p: [13.4, 4.6, 64], l: [13.2, 6.8, 42], f: 56, keep: 0.6 },
-  yale: { p: [27, 4.4, -19.4], l: [30, 9.6, -37], f: 64, keep: 0.62 },
+  yale: { p: [25.6, 4.6, -19.2], l: [31.2, 10.4, -37], f: 68, keep: 0.62 },
   stanford: { p: [-20.4, 5, 5], l: [-46, 7.4, 8.4], f: 62, keep: 0.6 },
   underwater: { p: [2, -3.4, 16], l: [-5, -1.2, 0], f: 55, keep: 0.62, follow: "submarine" },
   academy: { p: [54.4, 4.6, 30.6], l: [46.4, 8.4, 12], f: 58, keep: 0.6 },

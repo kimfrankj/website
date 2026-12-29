@@ -136,13 +136,23 @@ fill(-3,6,-14,6,8,1,'#fffdf7');fill(-2,6,-14,4,7,1,(x,y)=>x===-2||x===1||y===9||
 /* ---- yale ---- */
 const yale=dist(33,-36);const GO=(x,y,z)=>pick(['#c7b79a','#bcab8c','#d1c2a6'],x,y,z);
 flat(-15,-10,30,25,(x,y,z)=>Math.abs(x)<2||z<0||H(x,z,3)>.86?(z<0?'#a8703f':Math.abs(x)<2?WALK:pick(AU,x,z)):pick(G,x,z));flat(-15,5,12,3,WALK);
-/* Yale Law School: a tall brick hall with one great arched window between pairs of turrets, low battlemented stone wings, a double-arched door */
+/* Yale Law School, after the Sterling Law Building: weathered brick with limestone trim, a tall hall with one great traceried window between turrets, three-storey wings with gabled bays, steep slate roofs and high chimneys */
 const BK=(x,y,z)=>pick(['#a9553f','#b05c45','#9f4d39'],x,y,z),ST=(x,y,z)=>pick(['#dccdb0','#d1c1a2','#e4d7bd'],x,y,z),SL=(x,y,z)=>pick(['#59657a','#525d72'],x,y,z);
-fill(-4,1,-10,9,14,10,(x,y,z)=>(x===-4||x===4)?((z&1)?ST(x,y,z):y>4&&y<12?'#ffdf95':BK(x,y,z)):y>12?ST(x,y,z):BK(x,y,z));for(let k=0;k<4;k++)fill(-3+k,15+k,-9,7-2*k,1,8,SL);
-for(let k=0;k<3;k++)fill(-3+k,15+k,-1,7-2*k,1,1,(x,y,z)=>x===-3+k||x===3-k?'#efe4cc':BK(x,y,z));fill(-4,6,-1,9,9,1,(x,y,z)=>Math.abs(x)===4?ST(x,y,z):BK(x,y,z));for(let x=-3;x<4;x++){const h=13-Math.floor(Math.abs(x)*Math.abs(x)*.32);for(let y=6;y<=h;y++)set(x,y,-1,Math.abs(x)===3||y===h?'#f1e7d2':Math.abs(x)===1&&y<11||y===8?'#8c7a5c':'#ffd76e')}
-for(const x of[-5,5])for(const z of[-1,-3]){fill(x,1,z,1,20,1,(a,y)=>y>15&&y%2?'#ffdf95':ST(a,y,z));fill(x,21,z,1,2,1,'#e9dcc2')}for(const x of[-5,5]){fill(x,1,-2,1,17,1,ST);fill(x,1,-10,1,16,1,ST);fill(x,17,-10,1,1,1,'#e9dcc2')}
-fill(-4,1,0,9,5,2,ST);for(let x=-4;x<5;x+=2)set(x,6,1,ST(x,6,1));for(const x of[-3,1]){fill(x,1,1,3,2,1,'#3a2618');set(x+1,3,1,'#3a2618')}set(0,3,1,'#ffdf95');
-for(const s of[-14,6]){fill(s,1,-8,9,6,8,(x,y,z)=>(x-s)%3===1&&y%3!==1?'#ffdf95':ST(x,y,z));for(let x=0;x<9;x+=2)set(s+x,7,-1,ST(x,7,s));for(let k=0;k<4;k++)fill(s,7+k,-8+k,9,1,Math.max(1,7-2*k),SL);for(const x of[s+2,s+6]){fill(x,7,-3,2,2,1,ST);set(x,8,-3,'#ffdf95')}fill(s+(s<0?1:7),7,-6,1,7,2,BK);fill(s+(s<0?1:7),14,-6,1,1,2,'#e9dcc2')}
+{const YB=(x,y,z)=>pick(['#9c5f4a','#a3664f','#965a46'],x,y,z),LS=(x,y,z)=>pick(['#e6dcc4','#ddd1b6','#ece3ce'],x,y,z),GLS=(x,y,z)=>pick(['#ffdf95','#ffdf95','#a9c4cf'],x>>1,y>>1,z>>1),CAP='#efe6d2',MU='#cfc3a8';
+/* the hall: buttressed sides, a steep roof, a stone-edged gable */
+fill(-4,1,-10,9,15,10,(x,y,z)=>Math.abs(x)===4?((z&1)?LS(x,y,z):y>5&&y<13?GLS(x,y,z):YB(x,y,z)):y===15?LS(x,y,z):YB(x,y,z));
+for(let k=0;k<5;k++)fill(-4+k,16+k*2,-9,9-2*k,2,8,SL);for(const z of[-1,-10])for(let k=0;k<5;k++)fill(-4+k,16+k*2,z,9-2*k,2,1,(x,y,q)=>(x===-4+k||x===4-k)&&y===17+k*2?CAP:YB(x,y,q));fill(0,26,-1,1,2,1,CAP);
+fill(-1,18,-1,3,3,1,(x,y)=>x===0&&y<20?'#6f7f88':CAP);
+/* its window: five tall lights under a pointed arch */
+for(let x=-3;x<4;x++){const h=[15,14,13,11][Math.abs(x)];for(let y=6;y<=h;y++)set(x,y,-1,Math.abs(x)===3||y===h||y===6?CAP:Math.abs(x)===1||y===10?MU:GLS(x,y,-1))}
+for(const s of[-1,1]){const x=s<0?-6:5;fill(x,1,-2,2,20,2,(a,y,z)=>y===1||y===9||y>17?LS(a,y,z):YB(a,y,z));fill(x,21,-2,2,1,2,CAP);for(const a of[0,1])for(const z of[-2,-1])if((a+z)&1)set(x+a,22,z,CAP);fill(x,1,-10,1,18,1,LS)}
+/* the porch: battlements over two arched doors */
+fill(-4,1,0,9,5,2,LS);for(let x=-4;x<5;x+=2)set(x,6,1,LS(x,6,1));for(const x of[-3,1]){fill(x,1,1,3,2,1,'#3a2618');set(x+1,3,1,'#3a2618')}set(0,3,1,'#ffdf95');
+/* the wings */
+for(const s of[-14,6]){const E=s+8;fill(s,1,-8,9,9,8,(x,y,z)=>{const end=x===s||x===E,n=end?-z:x-s,c=end&&(z===-1||z===-8);return y===1?LS(x,y,z):!c&&y%3!==1&&n%3===(end?0:1)?GLS(x,y,z):!c&&y%3===1&&n%3===(end?0:1)?CAP:YB(x,y,z)});
+ fill(s,10,-8,9,1,8,LS);for(let k=0,y=11;k<4;k++){const h=k<2?2:1;fill(s,y,-8+k,9,h,8-2*k,(x,q,z)=>x===s||x===E?CAP:SL(x,q,z));y+=h}
+ const b=s+2;fill(b,1,0,5,10,1,(x,y,z)=>{const n=x-b;return n===0||n===4?YB(x,y,z):y===1||y===4||y===7||y===10?CAP:n===2?MU:GLS(x,y,z)});for(let k=0;k<3;k++)fill(b+k,11+k,-3,5-2*k,1,4,(x,y,z)=>x===b+k||x===b+4-k||k===2?CAP:z===0?YB(x,y,z):SL(x,y,z));
+ for(const x of[s+1,s+7]){fill(x,11,-5,1,9,2,YB);fill(x,20,-5,1,1,2,CAP)}}}
 [[-13,5,5],[13,6,5]].forEach(([x,z,h])=>tree(x,z,h,AU,2));
 /* hedges and lanterns by the walk, and at the back a tall window over the garden */
 for(const s of[-14,3])for(let x=0;x<11;x++)if(x%4!==3)fill(s+x,1,2,1,1,1,x%2?'#3f8f4a':'#4a9c54');for(const x of[-10,10])for(const z of[6]){fill(x,1,z,1,3,1,'#2c3444');set(x,4,z,'#ffe9a0')}
@@ -309,7 +319,7 @@ walk(port,RC(-19,57,-5,58),{hat:'#ffc928',top:'#ff8a3d'});walk(port,RC(4.7,42,24
 const GL={A:'.#.#.####.##.#',B:'##.#.###.#.###.',C:'.###..#..#...##',D:'##.#.##.##.###.',E:'####..##.#..###',F:'####..##.#..#..',G:'.###..#.##.#.##',H:'#.##.####.##.#',L:'#..#..#..#..###',N:'#..###.##.###..##..#',O:'####.##.##.####',R:'##.#.###.#.##.#',S:'####..###..####',T:'###.#..#..#..#.',U:'#.##.##.##.####',W:'#...##...##.#.###.###...#',Y:'#.##.#.#..#..#.',B2:''};GL.A='.#.#.#####.##.#';GL.H='#.##.#####.##.#';
 const word=(g,text,x,y,z,q,c,d=.16)=>{const L=[...text].map(k=>GL[k]||''),W1=L.map(k=>k?k.length/5:1.5),tot=W1.reduce((a,b)=>a+b+1,-1);let u=x-tot*q/2;L.forEach((k,i)=>{const w=W1[i];for(let j=0;j<k.length;j++)if(k[j]==='#')B(g,u+(j%w+.5)*q,y+(4.5-Math.floor(j/w))*q,z,q*1.02,q*1.02,d,c);u+=(w+1)*q})};
 {const g=grp(stan);word(g,'STANFORD GSB',5,1.13,11.06,.15,'#8c1515',.12);fuse(g)}
-{const g=grp(yale),BLU='#1f4e9e';/* the name over the door, banners on the turrets, a bench */word(g,'YALE LAW',.5,4.62,2.1,.15,BLU,.14);for(const s of[-1,1]){B(g,s*5+.5,10.6,.1,1.5,6,.12,BLU);word(g,'Y',s*5+.5,11.4,.2,.3,'#ffffff',.08);B(g,s*5+.5,13.7,.1,1.8,.22,.3,'#c9a24a')}
+{const g=grp(yale),BLU='#1f4e9e';/* the blue Yale sign on the lawn, and a bench */const sg=grp(yale,3.6,1,6.6);sg.rotation.y=-.6;sg.scale.setScalar(.75);for(const x of[-2.2,2.2])B(sg,x,1.7,0,.22,3.4,.22,'#2c3444');B(sg,0,2.35,0,5.2,2.5,.22,'#00356b');word(sg,'YALE',0,2.35,.14,.19,'#ffffff',.08);word(sg,'LAW SCHOOL',0,1.45,.14,.105,'#ffffff',.08);fuse(sg);
  B(g,-7,1.6,7.4,3.4,.2,1,'#8b5a34');B(g,-7,2.2,6.95,3.4,.8,.16,'#8b5a34');for(const x of[-8.3,-5.7])B(g,x,1.3,7.4,.2,.6,.9,'#2c3444');fuse(g);idle(yale,-9.4,1,6.4,{top:BLU,bag:1},.4);idle(yale,12.6,1,9.6,{top:'#5b4a6b',wave:1,bag:1},-.6);idle(yale,4,1,3.4,{robe:1},-.4)}
 /* a crew in Yale blue rowing past the north shore */
 {const b=grp(sc);b.rotation.order='YXZ';B(b,0,.3,0,1,.5,15,'#f4f1ea');B(b,0,.3,8,.5,.4,2,'#f4f1ea');B(b,0,.3,-8,.5,.4,2,'#f4f1ea');fuse(b);const cr=[-5.4,-3.6,-1.8,0,1.8,3.6].map((z,i)=>{const p=person({skin:SK[i%5],hair:HR[i%5],top:'#1f4e9e'});p.position.set(0,.1,z);p.rotation.y=Math.PI;p.L.forEach(l=>l.rotation.x=-1.4);b.add(p);const o=grp(b,0,1,z);B(o,(i%2?1:-1)*2.6,-.3,0,4.4,.1,.12,'#c98f57');B(o,(i%2?1:-1)*4.8,-.4,0,1,.12,.45,'#ffffff');fuse(o);return[p,o]});tick(t=>{const u=t*.05,a=-1.78+Math.sin(u)*.3,d=Math.cos(u)>0?1:-1,x=Math.cos(a)*92,z=Math.sin(a)*92;b.position.set(x,Math.sin(t*1.2)*.1,z);b.rotation.y=turn(b.rotation.y,Math.atan2(-Math.sin(a)*d,Math.cos(a)*d),.03);const k=Math.sin(t*2.6);cr.forEach(([p,o])=>{p.rotation.x=k*.25;p.A.forEach(q=>q.rotation.x=-1.3+k*.4);o.rotation.y=k*.4;o.rotation.z=Math.cos(t*2.6)*.06})})}
@@ -601,10 +611,10 @@ live.push({id:'diver',o:grp(sc,DVX,1,DVZ),at:[-6,0,6],r:6},{id:'oahu',o:grp(sc,-
 live.push({id:'gate',o:grp(sc,-70,0,-18.5),at:[-2,-9,-16,-23,-30,-37,-44,-50].map(x=>[x,x<-46||x>-6?9:14,0]),r:8},{id:'hou',o:grp(sc,-27.5,0,27.5),at:[5,10,15].map(y=>[0,y,0]),r:4});
 live.push({id:'submarine',o:sub,at:[-7,-3,1,5],r:2.6});
 /* signs: only places Frank has lived in or been at */
-const tags=[['bld',()=>[14.5,16,31]],['hou',()=>[-17,24,30]],['nav',()=>[49,19,11]],['yale',()=>[33.5,24.5,-39]],['stan',()=>[-45,15,4]]].map(([q,f])=>({q,e:labels[q],f,v:new T.Vector3()}));
+const tags=[['bld',()=>[14.5,16,31]],['hou',()=>[-17,24,30]],['nav',()=>[49,19,11]],['yale',()=>[33.5,29,-39]],['stan',()=>[-45,15,4]]].map(([q,f])=>({q,e:labels[q],f,v:new T.Vector3()}));
 /* things that can be hovered: each one's whole area, grounds included, as boxes of blocks [id, x0, y0, z0, x1, y1, z1] looked up in order, and where its label stands */
 const spots=[['ibiza',-104,-2,25,-57,30,76],['korea',-58,0,23,-33,30,38],['hou',-52,0,38,-4,14,49],['hou',-34,0,49,-4,14,60],['hou',-34,0,22,-5,40,38],['bld',4,0,24,26,34,60],['wtc',16,1,-22,24,60,-13],['court',-18,0,-62,18,30,-24],['yale',17,0,-48,50,30,-18],['nav',41,0,6,58,28,22],['stan',-71,0,-13,-31,46,24],['empire',-20,0,-30,26,60,24],['base',26,-16,20,52,22,55],['gate',-126,-1,-27,-68,34,-11],['newport',82,0,-7,140,20,21],['diver',46,-10,20,90,0,62],['oahu',-64,-1,78,-6,26,132]],
- stand={ibiza:[-79,15,42],korea:[-41,19,31],hou:[-13,9,47],empire:[10.5,53,-16.5],wtc:[20.5,51,-17.5],court:[0,24,-46],nav:[49,21,11],yale:[33.5,23,-37],stan:[-45,9,4],base:[38,13,30],gate:[-97,30,-19],newport:[97,10,4],diver:[68,8,38],oahu:[-36,14,102]},_v=new T.Vector3(),ray=new T.Raycaster(),ndc=new T.Vector2();
+ stand={ibiza:[-79,15,42],korea:[-41,19,31],hou:[-13,9,47],empire:[10.5,53,-16.5],wtc:[20.5,51,-17.5],court:[0,24,-46],nav:[49,21,11],yale:[33.5,27,-37],stan:[-45,9,4],base:[38,13,30],gate:[-97,30,-19],newport:[97,10,4],diver:[68,8,38],oahu:[-36,14,102]},_v=new T.Vector3(),ray=new T.Raycaster(),ndc=new T.Vector2();
 /* follow the line of sight through the blocks to the first one it meets; animals and boats on the way count too */
 const look=(px,py)=>{ray.setFromCamera(ndc.set(px/W*2-1,1-py/Hh*2),cam);const{origin:o,direction:d}=ray.ray;let far=700,hit=null;for(let t=Math.max(0,(o.y-(Y-OY))/-d.y);t<700;t+=.4){const x=Math.floor(o.x+d.x*t),y=Math.floor(o.y+d.y*t),z=Math.floor(o.z+d.z*t);if(y<-OY)break;if(get(x,y,z)){far=t;hit=[x,y,z];break}}
  let best=null,bt=far+3;for(const m of live)for(const s of m.at){_v.set(s[0]??s,s[1]??1,s[2]??0).applyMatrix4(m.o.matrixWorld);const t=_v.sub(o).dot(d);if(t>0&&t<bt&&_v.addScaledVector(d,-t).length()<m.r){bt=t;best=m}}if(best)return best;
