@@ -16,7 +16,7 @@ export default function About() {
         <Sign kicker="Currently" place="yale" title="Yale Law School" note="New Haven & New York" />
         <Sign kicker="Previously" place="stanford" title="Stanford GSB" note="Palo Alto" />
         <Sign kicker="Previously" place="underwater" title="Underwater" note="Pacific Ocean" />
-        <Sign kicker="Hometown" place="houston" title="Houston" note="Texas" />
+        <Sign kicker="Born" place="houston" title="Houston" note="Texas" />
       </ul>
     </Page>
   );
