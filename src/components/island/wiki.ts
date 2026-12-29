@@ -1,4 +1,4 @@
-/** The things on the island that open a Wikipedia article. The ids match `spots` in scene.js. */
+/** The things on the island that open a Wikipedia article: only ones from Frank's own life. The ids match `spots` in scene.js. */
 export const things = [
   { id: "yale", name: "Yale Law School", article: "Yale_Law_School" },
   { id: "stan", name: "Stanford GSB", article: "Stanford_Graduate_School_of_Business" },
@@ -6,25 +6,14 @@ export const things = [
   { id: "hou", name: "Houston", article: "Houston" },
   { id: "empire", name: "New York City", article: "New_York_City" },
   { id: "wtc", name: "New York City", article: "New_York_City" },
-  { id: "chrysler", name: "Chrysler Building", article: "Chrysler_Building" },
-  { id: "flatiron", name: "Flatiron Building", article: "Flatiron_Building" },
   { id: "court", name: "US District Court, SDNY", article: "United_States_District_Court_for_the_Southern_District_of_New_York" },
-  { id: "hoover", name: "Hoover Tower", article: "Hoover_Tower" },
   { id: "gate", name: "San Francisco", article: "San_Francisco" },
-  { id: "pct", name: "Pacific Crest Trail", article: "Pacific_Crest_Trail" },
   { id: "newport", name: "Irvine", article: "Irvine,_California" },
-  { id: "nuclear", name: "Nuclear power plant", article: "Nuclear_power_plant" },
-  { id: "rocket", name: "Johnson Space Center", article: "Johnson_Space_Center" },
-  { id: "derrick", name: "Spindletop", article: "Spindletop" },
-  { id: "longhorn", name: "Texas Longhorn", article: "Texas_Longhorn" },
-  { id: "ginkgo", name: "Ginkgo tree", article: "Ginkgo_biloba" },
-  { id: "hanok", name: "Hanok", article: "Hanok" },
   { id: "base", name: "Pearl Harbor", article: "Pearl_Harbor" },
   { id: "submarine", name: "Los Angeles-class submarine", article: "Los_Angeles-class_submarine" },
   { id: "diver", name: "Navy diver", article: "Navy_diver_(United_States_Navy)" },
-  { id: "ibiza", name: "Ibiza", article: "Ibiza" },
+  { id: "korea", name: "Korea", article: "South_Korea" },
   { id: "oahu", name: "Oahu", article: "Oahu" },
-  { id: "honu", name: "Honu", article: "Green_sea_turtle" },
 ] as const;
 
 export type ThingId = (typeof things)[number]["id"];
