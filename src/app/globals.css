@@ -148,9 +148,9 @@ a.sign:hover { background: var(--now); transform: translateX(6px); }
 a.sign-now:hover { background: #ffd95e; }
 
 /* About's five signs, close enough together to fit a laptop screen */
-.signs-tight { gap: 16px; }
-.signs-tight .sign { padding: 9px 18px 11px; }
-.signs-tight .sign::after { height: 16px; }
+.signs-tight { gap: 14px; }
+.signs-tight .sign { padding: 7px 16px 9px; }
+.signs-tight .sign::after { height: 14px; }
 .signs-tight .sign-title { font-size: clamp(22px, 2.1vw, 30px); }
 .signs-tight .sign-note { margin-top: 1px; font-size: 15px; }
 
@@ -203,18 +203,8 @@ a.sign-now:hover { background: #ffd95e; }
 .eq[data-playing] span:nth-child(4) { animation-duration: 0.8s; animation-delay: -0.2s; }
 @keyframes eq { from { height: 20%; } to { height: 100%; } }
 
-/* An ellipsis that types itself out, pauses, and starts again */
-.typing span { animation: typing 2.6s 0.6s infinite both; }
-.typing span:nth-child(2) { animation-delay: 0.9s; }
-.typing span:nth-child(3) { animation-delay: 1.2s; }
-@keyframes typing {
-  0%, 12% { opacity: 0; }
-  22%, 82% { opacity: 1; }
-  92%, 100% { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .page-body, .backdrop img, .typing span, .eq span { animation: none !important; }
+  .page-body, .backdrop img, .eq span { animation: none !important; }
   .sign, .sign[data-place], .link, .place-view, .place-view img { transition: none; }
   a.sign:hover, .sign[data-place]:is(:hover, :focus), .place-view img { transform: none; }
 }
