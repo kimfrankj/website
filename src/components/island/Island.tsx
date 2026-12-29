@@ -8,12 +8,12 @@ import type { ThingId } from "./wiki";
 import styles from "./Island.module.css";
 
 /** The only labelled spots: places Frank has lived in or been at, and what's being built now. */
-const places: { id: PlaceId; name: string; note: string }[] = [
+const places: { id: PlaceId; name: string; note?: string }[] = [
   { id: "bld", name: "Building now", note: "LegalTech startup" },
   { id: "yale", name: "Yale Law School", note: "New Haven" },
   { id: "stan", name: "Stanford GSB", note: "Palo Alto" },
   { id: "nav", name: "Naval Academy", note: "Annapolis" },
-  { id: "hou", name: "Houston", note: "Born here" },
+  { id: "hou", name: "Houston" },
 ];
 
 const description =
@@ -56,7 +56,9 @@ export function Island() {
       })
       .catch((error) => {
         console.error("The island could not be drawn", error);
-        if (!gone) setState("failed");
+        if (gone) return;
+        root.dataset.island = "failed";
+        setState("failed");
       });
     return () => {
       gone = true;
@@ -77,7 +79,7 @@ export function Island() {
             className={`${styles.place} ${id === "bld" ? styles.now : ""}`}
           >
             <b>{name}</b>
-            <span>{note}</span>
+            {note && <span>{note}</span>}
           </li>
         ))}
       </ul>

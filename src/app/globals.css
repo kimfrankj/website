@@ -199,6 +199,9 @@ a.sign-now:hover { background: #ffd95e; }
 
 /* Now playing (see NowPlaying): a sign in the bottom-right corner that plays and pauses the song */
 .now-playing { position: fixed; right: 20px; bottom: 20px; z-index: 40; }
+/* Kept back until the island is on screen (or has failed), so it doesn't pop up by itself while the page loads */
+html:not([data-island]) .now-playing { opacity: 0; visibility: hidden; }
+html[data-island] .now-playing { transition: opacity 0.6s 0.6s, visibility 0s 0.6s; }
 .now-playing-pill { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.9rem; background: var(--sheet); cursor: pointer; transition: background-color 0.15s; }
 .now-playing-pill:hover { background: var(--now); }
 /* Equalizer: four bars that dance only while the song plays */
