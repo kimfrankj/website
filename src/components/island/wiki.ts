@@ -16,4 +16,5 @@ export const things = [
   { id: "oahu", name: "Oahu", article: "Oahu" },
 ] as const;
 
-export type ThingId = (typeof things)[number]["id"];
+/** "ibiza" is the rave, which links to what Frank is playing on Spotify. */
+export type ThingId = (typeof things)[number]["id"] | "ibiza";
