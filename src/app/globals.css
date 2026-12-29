@@ -156,11 +156,11 @@ a.sign { transition: background-color 0.15s, transform 0.2s var(--ease-out); }
 a.sign:hover { background: var(--now); transform: translateX(6px); }
 a.sign-now:hover { background: #ffd95e; }
 
-/* About's five signs, close enough together to fit a laptop screen */
-.signs-tight { gap: 14px; }
-.signs-tight .sign { padding: 7px 16px 9px; }
-.signs-tight .sign::after { height: 14px; }
-.signs-tight .sign-title { font-size: clamp(22px, 2.1vw, 30px); }
+/* About's six signs, close enough together to fit a laptop screen */
+.signs-tight { gap: 10px; }
+.signs-tight .sign { padding: 4px 15px 6px; }
+.signs-tight .sign::after { height: 10px; }
+.signs-tight .sign-title { font-size: clamp(22px, 1.8vw, 28px); }
 .signs-tight .sign-note { margin-top: 1px; font-size: 15px; }
 
 /* Place views (see PlaceViews): the backdrop turns to the place whose sign you're on */
@@ -170,11 +170,13 @@ a.sign-now:hover { background: #ffd95e; }
 .page:has([data-place="yale"]:is(:hover, :focus)) [data-view="yale"],
 .page:has([data-place="stanford"]:is(:hover, :focus)) [data-view="stanford"],
 .page:has([data-place="underwater"]:is(:hover, :focus)) [data-view="underwater"],
+.page:has([data-place="academy"]:is(:hover, :focus)) [data-view="academy"],
 .page:has([data-place="houston"]:is(:hover, :focus)) [data-view="houston"] { opacity: 1; transition-delay: 0s; }
 .page:has([data-place="building"]:is(:hover, :focus)) [data-view="building"] img,
 .page:has([data-place="yale"]:is(:hover, :focus)) [data-view="yale"] img,
 .page:has([data-place="stanford"]:is(:hover, :focus)) [data-view="stanford"] img,
 .page:has([data-place="underwater"]:is(:hover, :focus)) [data-view="underwater"] img,
+.page:has([data-place="academy"]:is(:hover, :focus)) [data-view="academy"] img,
 .page:has([data-place="houston"]:is(:hover, :focus)) [data-view="houston"] img { transform: none; }
 .sign[data-place] { cursor: pointer; transition: background-color 0.15s, transform 0.2s var(--ease-out); }
 .sign[data-place]:is(:hover, :focus) { background: var(--now); transform: translateX(6px); }

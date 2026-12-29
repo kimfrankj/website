@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import type { Place } from "./island/shots";
+import academy from "./scenes/place-academy.webp";
 import building from "./scenes/place-building.webp";
 import houston from "./scenes/place-houston.webp";
 import stanford from "./scenes/place-stanford.webp";
@@ -12,6 +13,7 @@ const views = {
   yale: [yale, "61% 50%"],
   stanford: [stanford, "61% 50%"],
   underwater: [underwater, "61% 50%"],
+  academy: [academy, "61% 50%"],
   houston: [houston, "61% 50%"],
 } satisfies Record<Place, [StaticImageData, string]>;
 

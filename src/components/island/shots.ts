@@ -26,8 +26,9 @@ export type Scene = keyof typeof sceneShots;
 export const placeShots = {
   building: { p: [13.4, 4.6, 64], l: [13.2, 6.8, 42], f: 56, keep: 0.6 },
   yale: { p: [27, 4.4, -19.4], l: [30, 9.6, -37], f: 64, keep: 0.62 },
-  stanford: { p: [-19, 4.4, 3.4], l: [-46, 8.6, 11.5], f: 52, keep: 0.6 },
+  stanford: { p: [-20.4, 5, 5], l: [-46, 7.4, 8.4], f: 62, keep: 0.6 },
   underwater: { p: [2, -3.4, 16], l: [-5, -1.2, 0], f: 55, keep: 0.62, follow: "submarine" },
+  academy: { p: [54.4, 4.6, 30.6], l: [46.4, 8.4, 12], f: 58, keep: 0.6 },
   houston: { p: [-4.5, 4.4, 67], l: [-17.4, 8.4, 47], f: 55, keep: 0.6 },
 } satisfies Record<string, Shot>;
 export type Place = keyof typeof placeShots;
