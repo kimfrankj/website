@@ -151,7 +151,9 @@ flat(-17,6,34,12,'#ded8cb');for(let s=0;s<5;s++)fill(-14+(s>3?1:0),1+s,-15,28-(s
 fill(-12,6,-14,24,11,16,'#efeae0');fill(-11,6,-13,22,10,14,0);fill(-3,6,1,6,8,1,0);fill(-3,5,-13,6,1,18,'#c0392f');for(let i=0;i<6;i++){const x=-12+i*4+(i>2?2:0);fill(x,6,3,2,10,2,'#fffdf7')}fill(-13,16,-15,26,2,21,'#fffdf7');for(let k=0;k<6;k++)fill(-12+k*2,18+k,-15,24-k*4,1,20,k?'#f7f4ec':'#ece8de');fill(-1,18,5,2,2,1,'#ffc928');
 fill(-5,6,-11,10,1,4,'#6d4527');fill(-4,7,-9,8,2,1,'#8b5a34');fill(-4,9,-9,8,1,1,'#a86c40');for(const z of[-4,-2])for(const x of[-9,4])fill(x,6,z,5,1,1,'#a86c40');fill(-10,6,-11,1,1,6,'#a86c40');for(const x of[-11,10])for(const z of[-10,-6,-2])fill(x,9,z,1,4,2,'#bfe6ff');for(const x of[-12,11])for(const z of[-10,-6,-2])fill(x,9,z,1,4,2,'#bfe6ff');
 /* red earth for Oahu's pineapple field */
-dist(OX,OZ);for(let x=-9;x<2;x++)for(let z=-3;z<7;z++)if(oahu(OX+x,OZ+z)<-2&&get(OX+x,0,OZ+z)&&!get(OX+x,1,OZ+z)&&!get(OX+x,2,OZ+z))set(x,0,z,z&1?'#8f4527':'#a9552f');dist(0,-42);
+dist(OX,OZ);for(let x=-9;x<2;x++)for(let z=-3;z<7;z++)if(oahu(OX+x,OZ+z)<-2&&get(OX+x,0,OZ+z)&&!get(OX+x,1,OZ+z)&&!get(OX+x,2,OZ+z))set(x,0,z,z&1?'#8f4527':'#a9552f');
+/* a level shelf cut into the ridge for the house's parking and its ramp */
+for(let x=12;x<21;x++)for(let z=9;z<16;z++)for(let y=z===15?4:z>12?3:x<16&&z>10?(x<14?3:4):5;y<14;y++)set(x,y,z,0);dist(0,-42);
 /* the back of the courthouse: its own steps, columns, gable and garden door, and pilasters down the sides */
 fill(-14,1,-17,28,5,2,'#ece8de');for(let s=0;s<5;s++)fill(-8,1+s,-20+s,16,1,5-s,s%2?'#f7f4ec':'#ece8de');for(let i=0;i<6;i++)fill(-12+i*4+(i>2?2:0),6,-17,2,10,2,(x,y)=>y===6||y===15?'#ffffff':x&1?'#fffdf7':'#e3dccb');fill(-12,6,-14,24,10,1,'#c9c0ac');fill(-13,16,-18,26,2,3,'#fffdf7');for(let k=0;k<6;k++)fill(-12+k*2,18+k,-17,24-k*4,1,2,k?'#f7f4ec':'#ece8de');fill(-1,18,-18,2,2,1,'#ffc928');
 fill(-3,6,-14,6,8,1,'#fffdf7');fill(-2,6,-14,4,7,1,(x,y)=>x===-2||x===1||y===9||y===12?'#6d4527':'#8b5a34');for(const x of[-10,-6,4,8])fill(x,8,-14,2,6,1,(a,y)=>y===11?'#fffdf7':'#7fb4d8');for(const x of[-13,12])for(const z of[-12,-8,-4,0])fill(x,6,z,1,10,1,'#fffdf7');for(const s of[-1,1])for(let k=0;k<4;k++)fill(s<0?-13:10,1,-23+k*1,3,k?2:1,1,'#3f8f4a');
@@ -547,16 +549,16 @@ fadeOut.forEach(([x,parts],i)=>{const g=grp(sc,-69.5+x,0,-18.5),mats={};for(cons
 /* ---- Oahu: two Kakaako condo towers and a house up on the ridge, the Koolau range behind, a canoe and a rainbow ---- */
 {const o=grp(sc,OX,0,OZ),g=grp(o,13.2,0,6),D=grp(g);
  /* Hokua: a broad slab of sea-green glass bent slightly in the middle, white balcony lines on every floor, and a crown that rises to one end */
- {const K=grp(o,5.5,0,10.3),GR=['#6fb7b4','#63aaa9'],WH='#fbf8f0';B(K,0,1.7,.3,6,1.8,4.2,'#e9dcc4');B(K,0,1.7,2.42,5.2,1,.1,'#4f8f96');B(K,0,2.7,.3,6.3,.3,4.5,WH);for(const x of[-2.4,2.4])B(K,x,3.1,1.8,1,.5,.9,'#4fae4c');
+ {const K=grp(o,5.5,0,10.3),GR=['#6fb7b4','#63aaa9'],WH='#fbf8f0';B(K,-.2,1.7,.3,5.4,1.8,4.2,'#e9dcc4');B(K,0,1.7,2.42,5.2,1,.1,'#4f8f96');B(K,-.2,2.7,.3,5.6,.3,4.5,WH);for(const x of[-2.4,2.4])B(K,x,3.1,1.8,1,.5,.9,'#4fae4c');
   for(const s of[-1,1]){const w=grp(K,s*1.2,0,0);w.rotation.y=s*.3;const h=s<0?14.5:16;B(w,0,2.8+h/2,0,2.6,h,2.4,GR[0]);B(w,s*.55,2.8+h/2,.02,.9,h,2.42,GR[1]);for(let y=3.7;y<2.6+h;y+=1.15){B(w,0,y,.12,2.75,.24,2.65,WH)}B(w,s*1.32,2.8+h/2,-.1,.22,h,2.3,WH);B(w,0,3+h,0,2.9,.4,2.7,WH);B(w,s*.3,3.6+h,-.1,1.7,.9,1.6,s<0?'#dfe7e6':GR[0]);if(s>0)B(w,.3,4.2+h,-.1,2,.3,1.9,WH)}fuse(K)}
  /* Waihonua: slimmer and a little taller, blue glass between white piers that run the full height, with balconies at the corners */
- {const K=grp(o,10.4,0,11.4),h=18,BL='#4f86ad',WH='#f7f6f2';B(K,0,1.6,.2,4,1.6,3.8,'#d9d2c4');B(K,0,1.5,2.12,3,.9,.1,'#3d6584');B(K,0,2.5,.2,4.2,.25,4,WH);B(K,0,2.6+h/2,0,2.8,h,2.6,BL);
+ {const K=grp(o,9.9,0,11.4),h=18,BL='#4f86ad',WH='#f7f6f2';B(K,0,1.6,.2,3.4,1.6,3.8,'#d9d2c4');B(K,0,1.5,2.12,3,.9,.1,'#3d6584');B(K,0,2.5,.2,3.6,.25,4,WH);B(K,0,2.6+h/2,0,2.8,h,2.6,BL);
   for(const x of[-.62,.62])for(const z of[-1.36,1.36])B(K,x,2.6+h/2,z,.3,h+.6,.24,WH);for(const x of[-1.46,1.46])B(K,x,2.6+h/2,0,.24,h+.6,.7,WH);
   for(let y=3.6;y<2.4+h;y+=1.15)for(const x of[-1.2,1.2])for(const z of[-1.1,1.1]){B(K,x,y,z,.95,.24,.95,WH);B(K,x*1.32,y+.35,z*1.32,.1,.4,.1,'#cfe3ee')}B(K,0,2.8+h,0,3.3,.4,3.1,WH);B(K,0,3.5+h,0,1.9,1,1.7,'#dfe3e6');B(K,0,4.1+h,0,2.2,.25,2,WH);fuse(K)}
- /* a house on the ridge above town: a blue-grey gabled room out on tall braced posts, racing canoes stored underneath, and a low wing on a lava-rock wall with a hibiscus in front */
- {const K=grp(o,15.6,5.4,10.4),W='#8fa3ad',WD='#7d919c',TR='#eef1ee',PO='#a9adb8',RK=['#5a4a45','#6b5550','#4d423f','#77655c'];K.rotation.y=.12;
+ /* a house on the ridge above town: a blue-grey gabled room out on tall braced posts, a black Audi parked underneath, a low wing on a lava-rock wall, and a dog that runs the concrete ramp */
+ {const K=grp(o,16.7,5.4,10.4),W='#8fa3ad',WD='#7d919c',TR='#eef1ee',PO='#a9adb8',RK=['#5a4a45','#6b5550','#4d423f','#77655c'];K.rotation.y=.12;
   /* the rock wall, and the wing on top */
-  B(K,-2.4,-.4,-.7,3.8,6.6,3,RK[0]);for(let q=0;q<7;q++)for(let i=0;i<6;i++)B(K,-3.95+i*.62+(q&1)*.1,-2.9+q*.85,.84,.56,.74,.1,RK[(i*3+q*5)%4]);B(K,-2.4,2.98,-.6,3.9,.2,3.1,'#cfd3d0');
+  B(K,-2.4,-.4,-.7,3.8,6.6,3,RK[0]);for(let q=0;q<9;q++)for(let i=0;i<7;i++){const g=q===5,e=H(i,q,71);B(K,-4.05+i*.55+(q&1)*.12,-2.6+q*.64,.8+e*.1,.44+H(i,q,72)*.2,g?.36:.62,.12+e*.22,g?pick(['#8d8c88','#9b9993','#7d7c79'],i,q,3):pick(['#4a403d','#5e4641','#3f3937','#6b5049','#54484a'],i,q,3))}B(K,-2.4,2.98,-.6,3.9,.2,3.1,'#cfd3d0');
   B(K,-2.4,4,-.7,3.8,1.9,2.9,W);B(K,-2.4,5.05,-.6,4.2,.24,3.6,WD);B(K,-2.4,5.2,-.6,4.2,.1,3.6,TR);B(K,-1.5,4.35,.78,1.5,.55,.08,TR);for(const x of[-1.84,-1.16])B(K,x,4.35,.83,.58,.36,.06,'#1f2a38');B(K,-3.4,4.2,.78,.7,.8,.08,'#2a3646');
   /* the gabled room */
   B(K,1.7,-.4,-1.5,4.2,6.6,1.4,RK[0]);B(K,1.7,3.3,.5,4.6,.3,4.2,'#5d6068');for(let i=0;i<7;i++)B(K,-.4+i*.7,3.62,2.66,.14,.3,.5,WD);
@@ -564,14 +566,27 @@ fadeOut.forEach(([x,parts],i)=>{const g=grp(sc,-69.5+x,0,-18.5),mats={};for(cons
   for(let i=0;i<4;i++)B(K,1.7,6.15+i*.2,.45,4.6-i*1.15,.22,4,i&1?WD:W);
   for(const s of[-1,1]){const r=B(K,1.7+s*1.55,6.62,.7,3.35,.2,5.3,'#5b6670');r.rotation.z=-s*.24;const e=B(K,1.7+s*1.55,6.68,3.34,3.35,.26,.12,TR);e.rotation.z=-s*.24}
   /* posts and their cross braces */
-  for(const z of[2.3])for(const x of[-.4,1,2.4,3.8])B(K,x,.6,z,.2,5.4,.2,PO);B(K,1.7,2.5,2.3,4.4,.12,.12,PO);for(let i=0;i<3;i++)for(const s of[-1,1]){const b=B(K,.3+i*1.4,1.1,2.3,.07,3.1,.07,PO);b.rotation.z=s*.46}
-  /* the canoes: one white, one grey with orange and black stripes, one white and red */
-  const boat=(x,y,z,l,c)=>{B(K,x,y,z,l,.34,.5,c);for(const s of[-1,1]){B(K,x+s*(l/2+.3),y+.08,z,.6,.24,.34,c);B(K,x+s*(l/2+.75),y+.16,z,.4,.14,.2,c)}};boat(1.8,2.05,1.5,4,'#fbfaf5');boat(1.6,.95,1.6,4.6,'#aab6c4');for(let i=0;i<11;i++)B(K,-.7+i*.46,.86,1.88,.23,.16,.06,i&1?'#20222a':'#ff7a1e');boat(2,.3,1.7,4,'#fbfaf5');B(K,2,.22,1.97,4,.12,.06,'#d8352a');
-  /* a blue bin, the hibiscus and a yucca */
-  B(K,1.5,-.9,2.9,.8,1.2,.7,'#2456d8');B(K,1.5,-.25,2.9,.95,.16,.85,'#1c46b4');
-  B(K,-3.2,-.6,2.2,.3,4.6,.3,'#9a8a78');for(const[x,y,z,w]of[[-3.2,2.1,2.2,2.2],[-3.9,1.5,2.4,1.3],[-2.5,1.7,2.4,1.3],[-3.2,2.9,2.1,1.3]])B(K,x,y,z,w,1,w*.85,y>2?'#3f7d3c':'#356e35');for(const[x,y,z]of[[-3.8,2.3,3.2],[-2.6,2.5,3.2],[-3.2,1.8,3.2],[-4,1.6,3],[-2.4,1.4,3],[-3,3.2,2.75]])B(K,x,y,z,.26,.26,.16,'#ff4a2e');
-  B(K,3.6,-.2,3.1,.24,1.8,.24,'#7a5a3c');for(let i=0;i<8;i++){const l=B(K,3.6+Math.cos(i*.785)*.5,.9,3.1+Math.sin(i*.785)*.5,.16,1.3,.16,'#5f9a4a');l.rotation.set(Math.sin(i*.785)*.9,0,-Math.cos(i*.785)*.9)}
-  fuse(K)}
+  for(const z of[2.3])for(const x of[-.4,1,2.4,3.8])B(K,x,.6,z,.2,5.4,.2,PO);B(K,1.7,2.5,2.3,4.4,.12,.12,PO);for(let i=0;i<3;i++)for(const s of[-1,1]){const b=B(K,.3+i*1.4,2.85,2.3,.07,1.5,.07,PO);b.rotation.z=s*1.15}
+  /* the parking pad, and the ramp up to it from the left */
+  B(K,1.7,-.3,.8,4.9,.5,3.6,'#c4c3bd');B(K,1.7,-1.4,.8,4.7,1.8,3.4,RK[0]);{const m=B(K,-2.45,-.93,1.75,3.95,.26,1.7,'#cfcec8');m.rotation.z=.405;for(let i=0;i<6;i++){const l=B(K,-3.9+i*.58,-1.29+i*.249,1.75,.05,.03,1.6,'#a9a8a2');l.rotation.z=.405}}
+  /* the lava-rock wall that holds the ramp up, its top sloping with it, under a concrete curb */
+  const rt=x=>Math.min(-.05,-1.47+(x+4.2)*.4286);for(let i=0;i<17;i++){const x=-3.98+i*.5,h=rt(x)+3.4;B(K,x,-3.4+h/2,2.7,.5,h,.34,'#4b4a48');for(let q=0;q*.46<h-.12;q++){const e=H(i,q,73),t=Math.min(.4,h-q*.46);B(K,x+(q&1?.12:-.06),-3.4+q*.46+t/2,2.86,.34+H(i,q,74)*.16,t-.02,.1+e*.14,pick(['#77756f','#5f5e5b','#8a8579','#6e5f55','#84705f','#55585a'],i,q,5))}}
+  {const m=B(K,-2.45,-.68,2.7,3.95,.16,.44,'#d4d2cb');m.rotation.z=.405;B(K,1.75,.03,2.7,4.95,.16,.44,'#d4d2cb')}
+  /* the hibiscus leaning over the foot of the ramp, and the mailbox */
+  for(const[y,x,r]of[[-1.6,-4.6,.12],[-.3,-4.55,-.2],[.9,-4.5,.16]]){const m=B(K,x,y,3.1,.24,1.5,.24,'#a39a8c');m.rotation.z=r}for(const[x,y,z,w]of[[-4.5,2,3,1.9],[-4.5,2.75,2.9,1.2],[-3.8,1.7,3.1,.9]])B(K,x,y,z,w,.85,w*.8,y>2.5?'#3f7d3c':'#356e35');for(const[x,y,z]of[[-5.1,2.1,3.8],[-4.4,1.8,3.8],[-3.8,1.75,3.5],[-4.6,2.8,3.4],[-3.5,2.1,3]])B(K,x,y,z,.24,.24,.16,'#ff4a2e');
+  B(K,-3.3,-1.9,3.6,.13,1.2,.13,'#8a8f96');B(K,-3.3,-1.2,3.6,.75,.4,.42,'#fbfaf5');B(K,-3.12,-1.2,3.82,.3,.1,.04,'#c0563a');for(const[x,w]of[[-4.3,.9],[-2.5,.7],[.2,1],[2.9,.8]])B(K,x,-2.25,3.45,w,.5,.6,'#4f9a4a');
+  fuse(K);
+  /* the Audi, backed in with its nose to the ramp: black, silver trim, a red bar across the back and the four rings */
+  const Q=grp(o,16.7,5.4,10.4);Q.rotation.y=.12;const c=grp(Q,1.75,-.05,.75),BK='#15171b',SV='#d5dade',GS='#5d7484';c.rotation.y=-Math.PI/2;
+  B(c,0,.62,0,1.8,.5,4.2,BK);B(c,0,.9,-.1,1.74,.2,3.9,'#1d2026');B(c,0,1.18,-.25,1.5,.42,2.2,GS);B(c,0,1.43,-.3,1.46,.12,1.7,BK);for(const s of[-1,1]){B(c,s*.77,1.18,-.25,.06,.42,.1,BK);B(c,s*.77,1.18,-1.2,.06,.42,.2,BK);B(c,s*.88,.98,-.25,.05,.05,2.5,SV);B(c,s*.92,.5,0,.05,.06,2.4,SV);B(c,s*.62,.78,2.1,.5,.13,.08,'#fffdf0');for(const z of[-1.3,1.3]){B(c,s*.86,.4,z,.16,.8,.8,'#0c0d10');B(c,s*.95,.4,z,.05,.46,.46,SV);B(c,s*.98,.4,z,.05,.16,.16,BK)}}
+  B(c,0,.62,2.12,.9,.42,.06,'#2b2f36');B(c,0,.8,-2.12,1.6,.12,.06,'#ff2f2f');B(c,0,.5,-2.12,.5,.18,.05,'#f4f4f0');fuse(c);
+  {const tg=new T.TorusGeometry(.1,.022,6,16),im=new T.InstancedMesh(tg,M(SV),8),m4=new T.Matrix4();for(let i=0;i<8;i++)im.setMatrixAt(i,m4.makeTranslation((i%4-1.5)*.15,i<4?.68:.68,i<4?2.17:-2.17));c.add(im)}
+  /* the dog: tan, corgi legs, shepherd ears, a darker back and a white chest */
+  const d=grp(Q,-3,0,1.75),b=grp(d),TN='#d19a5b',DT='#a8703a',CR='#fbf1df';B(b,0,.56,0,.44,.42,1.05,TN);B(b,0,.74,-.1,.4,.12,.75,DT);B(b,0,.5,.5,.38,.36,.12,CR);B(b,0,.86,.62,.42,.4,.4,TN);B(b,0,.78,.9,.22,.2,.24,CR);B(b,0,.84,1.03,.1,.09,.06,'#17171b');for(const s of[-1,1]){B(b,s*.13,1.16,.56,.13,.28,.09,DT);B(b,s*.13,.92,.83,.07,.08,.03,'#17171b')}B(b,0,.68,.42,.47,.1,.14,'#d8352a');fuse(b);
+  const tl=grp(d,0,.7,-.5);B(tl,0,.14,-.16,.15,.17,.42,TN);B(tl,0,.24,-.36,.13,.15,.14,CR);fuse(tl);const lg=[[-.14,.36],[.14,.36],[-.14,-.36],[.14,-.36]].map(([x,z])=>{const g=grp(d,x,.4,z);B(g,0,-.14,0,.13,.28,.15,TN);B(g,0,-.33,.02,.14,.12,.18,CR);return fuse(g)});
+  /* up the ramp to the car, a moment's wait, and back down */
+  const run=t=>{const u=t%6.4,e=k=>k*k*(3-2*k);return u<2.4?[e(u/2.4),1]:u<3.2?[1,0]:u<5.6?[1-e((u-3.2)/2.4),-1]:[0,0]};let fc=1;tick(t=>{const[k,v]=run(t),x=-3.95+k*3.6,y=Math.min(-.03,-1.47+(x+4.2)*.4286);if(v)fc=v;else if(t%6.4>2.9&&t%6.4<3.2)fc=-1;else if(t%6.4>6.1)fc=1;
+   d.position.set(x,y+(v?Math.abs(Math.sin(t*13))*.12:0),1.75);d.rotation.y=turn(d.rotation.y,fc*Math.PI/2,.2);b.rotation.x=v&&x<-.7?-fc*.3:0;lg.forEach((g,i)=>g.rotation.x=v?Math.sin(t*13+(i>1?2.2:0)+(i&1)*.5)*.85:0);tl.rotation.y=Math.sin(t*(v?9:15))*.5})}
  /* parasols, boards in a rack, tiki torches */
  for(const[x,z,c]of[[-11.5,6.4,'#ff5a4e'],[-7,8.3,'#ffc928'],[-3.6,7.4,'#ffffff']]){B(D,x,2,z,.13,2.2,.13,'#b98d56');B(D,x,3,z,2.2,.25,2.2,c);B(D,x,3.2,z,1.2,.2,1.2,'#ffffff')}for(let i=0;i<4;i++)B(D,-.8+i*.55,2.1,7.6,.42,2.4,.14,['#ffc928','#ff5a8a','#19b38a','#ffffff'][i]);for(const x of[-9.4,-5]){B(D,x,2,9.2,.16,2.2,.16,'#6d4527');const f=B(g,x,3.4,9.2,.34,.6,.34,'#ffb02e',1);tick(t=>{f.scale.y=.6+Math.sin(t*11+x)*.16})}fuse(D);
  idle(g,-8.4,1,9,{top:'#ff5a8a',skin:SK[2],hair:HR[1],long:1,leg:'#4fae4c',wave:1},.2);idle(g,-6.4,1,9.3,{top:'#ffc928',skin:SK[2],hair:HR[1],leg:SK[2],wave:1},.2);
