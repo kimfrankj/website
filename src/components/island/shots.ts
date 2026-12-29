@@ -28,7 +28,7 @@ export const placeShots = {
   yale: { p: [25.6, 4.6, -19.2], l: [31.2, 10.4, -37], f: 68, keep: 0.62 },
   stanford: { p: [-21.5, 7.8, 4.4], l: [-46, 7.4, 10], f: 70, keep: 0.62 },
   underwater: { p: [2, -3.4, 16], l: [-5, -1.2, 0], f: 55, keep: 0.62, follow: "submarine" },
-  academy: { p: [54.4, 7.2, 30.6], l: [46.4, 9.6, 12], f: 58, keep: 0.6 },
+  academy: { p: [54.4, 4.6, 30.6], l: [46.4, 8.4, 12], f: 58, keep: 0.6 },
   houston: { p: [-4.5, 4.4, 67], l: [-17.4, 8.4, 47], f: 55, keep: 0.6 },
 } satisfies Record<string, Shot>;
 export type Place = keyof typeof placeShots;
