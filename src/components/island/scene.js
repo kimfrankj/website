@@ -94,13 +94,12 @@ const tier=(x,z,w,d,y0,y1,st,gl,cap)=>{const a=w>>1,b=d>>1;for(let y=y0;y<=y1;y+
 /* the Empire State Building: broad base, setbacks, a tall shaft, the mooring mast and its antenna */
 {const x=10,z=-17,L=['#e6d9bd','#dfd0b1','#ecdfc6'],W='#66748a',C='#cbbb98';tier(x,z,11,11,1,5,L,W,C);tier(x,z,9,9,6,11,L,W,C);tier(x,z,9,7,12,15,L,W,C);tier(x,z,7,7,12,34,L,W,C);tier(x,z,5,5,35,38,L,W,C);fill(x-1,39,z-1,3,2,3,'#d9d0bd');fill(x,1,z+5,1,3,1,'#c9a24a');
  for(let y=41;y<46;y++){for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(y<45)set(x+a,y,z+b,y%2?'#dfe6ec':'#aeb9c4');set(x,y,z,'#eef4f8')}fill(x,46,z,1,6,1,(i,y)=>y%2?'#8d99a5':'#c5ccd3')}
-/* the Chrysler Building: white brick, steel eagles at the corners, and a stepped steel crown with lit windows */
-{const x=19,z=18,L=['#f1eee6','#e8e4da','#f7f4ec'],W='#59636f',S1='#dfe7ee',S2='#b3c0cc',Y1='#ffd75e';tier(x,z,9,9,1,5,L,W,'#c9ced4');tier(x,z,7,7,6,11,L,W,'#c9ced4');tier(x,z,5,5,12,24,L,W,'#3d444d');for(const a of[-3,3])for(const b of[-3,3])fill(x+a,11,z+b,1,2,1,S1);for(const a of[-1,1])for(const b of[-1,1]){set(x+a*3,24,z+b*3,S1);set(x+a*3,23,z+b*3,S2)}
- for(let y=25;y<34;y++)for(let i=-2;i<=2;i++)for(let k=-2;k<=2;k++){const a=Math.abs(i),b=Math.abs(k),m=Math.max(a,b),n=Math.min(a,b);if(!(y<27?1:y<29?m+n<4:y<31?m<2:y<33?m+n<2:!m))continue;const u=m===(y<29?2:1)?n:9;set(x+i,y,z+k,(y===25||y===27)&&u===1||(y===26||y===28||y===30)&&u===0?Y1:y%2?S1:S2)}fill(x,34,z,1,8,1,(i,y)=>y%2?S1:S2)}
+block(15,14,8,9,8,'#a94f3b','#dbe7f0','#e8d9bd');tank(17,10,16);
 /* One World Trade Center: a square that sheds its corners on the way up until it is a square set at 45 degrees */
 {const x=20,z=-18;tier(x,z,7,7,1,4,['#d6eaf4','#c9e1ee'],'#86bcd9');for(let y=5;y<39;y++){const q=6-3*(y-5)/33;for(let i=-3;i<=3;i++)for(let k=-3;k<=3;k++){const m=Math.abs(i)+Math.abs(k);if(m<=q+.01)set(x+i,y,z+k,Math.abs(i)<3&&Math.abs(k)<3||m>q-1&&m>3?(y%3?'#b4e4f8':'#93d0ee'):y%3?'#62abd9':'#5198c8')}}fill(x-1,39,z-1,3,1,3,'#e8eef5');fill(x,40,z,1,10,1,(i,y)=>y%3?'#e8eef5':'#aab4be')}
-/* the Flatiron: a thin wedge with its point toward the avenue */
-{const L=['#dccdb0','#d3c3a4','#e4d7bc'];for(let k=0;k<8;k++){const a=3-(k>>1);for(let i=-a;i<=a;i++)for(let y=1;y<19;y++){const c=y===18?'#efe3c8':y===4||y===14||y===17?'#c0ae8b':y===1||!((i+k)&1)||y%3===1?pick(L,i,y>>1,k):H(i,y,k)>.15?'#56616e':'#ffe08a';set(19+i,y,5+k,c)}}for(let k=0;k<7;k++){const a=2-(k>>1);if(a>=0)fill(19-a,19,5+k,a*2+1,1,1,'#c0ae8b')}}
+/* Two Manhattan West: a plain glass tower with rounded corners, standing on a stone core over an open lobby, a little slimmer near the top */
+{const x=19,z=8;fill(x-3,1,z-3,7,1,7,'#d8d2c6');for(let y=2;y<30;y++)for(let i=-3;i<=3;i++)for(let k=-3;k<=3;k++){const a=Math.abs(i),b=Math.abs(k),m=Math.max(a,b),n=Math.min(a,b);if(y<5){if(m<2)set(x+i,y,z+k,pick(['#e6dcc8','#ddd2bc'],i,y,k));else if(m===3&&n===2||m===3&&n===0)set(x+i,y,z+k,'#8794a3');continue}if(m===3&&(n===3||y>22&&n===2))continue;set(x+i,y,z+k,y===5||y===29?'#c3ced8':y%4===0?'#6f8ba0':n%2?(H(x+i,y>>1,z+k)>.1?'#3f6f91':'#ffe08a'):y%4===2?'#a9c0d0':'#9db6c8')}
+ fill(x-2,30,z-2,5,1,5,'#8794a3');fill(x-1,31,z-1,3,1,3,'#c3ced8')}
 /* a little cafe you can climb */
 fill(6,1,15,6,4,6,'#f1e3c8');fill(5,5,14,8,1,8,'#ff5a4e');fill(7,2,20,2,2,1,'#4cc3ff');fill(10,1,20,1,3,1,'#6d4527');fill(6,1,22,2,1,2,'#8b5a34');fill(8,1,22,2,2,2,'#a86c40');fill(10,1,22,2,3,2,'#8b5a34');
 /* park */
@@ -273,6 +272,17 @@ for(const x of[-5,5]){fill(x-1,11,-9,3,1,3,'#7f8895');fill(x,12,-8,1,1,1,'#5d667
 fill(-1,11,-13,3,6,3,'#f4f1ea');fill(-2,14,-14,5,2,5,(x,y,z)=>y===14?'#7fd3f7':'#f4f1ea');fill(-2,16,-14,5,1,5,'#1f3a68');
 /* quay: torpedoes on a rack, stores, bollards, lamps */
 for(let i=0;i<3;i++)fill(9,1,3+i*2,2,1,1,i&1?'#e8322b':'#2f8a57');fill(-10,1,3,2,2,2,'#a86c40');fill(-10,1,6,2,1,2,'#8b5a34');for(const x of[-1,1])for(const z of[2,7,12])fill(x,1,z,1,1,1,'#ffc928');lamp(-10,12);lamp(10,12);
+/* ---- the spa, to the right of the base: a hot tub, and a cedar sauna open at the front, on a deck looking over the reef ---- */
+dist(0,0);{const CE=(x,y,z)=>pick(['#b9763f','#ad6c38','#c48149'],0,y,(x+z)>>3),DK='#6b4326';fill(51,1,19,16,14,11,0);fill(51,0,20,15,1,10,(x)=>pick(['#c9955c','#bf8b53','#d1a068'],x,2));for(const x of[52,58,64])fill(x,-8,29,1,8,1,DK);
+fill(59,1,21,6,5,5,CE);fill(60,1,22,4,4,4,0);fill(60,1,22,4,4,1,(x,y,z)=>y===3?'#ffd98f':pick(['#e8b06c','#e0a660'],x,1));fill(60,1,23,4,1,1,'#d79a58');fill(60,1,25,1,1,1,CE);fill(60,5,25,4,1,1,DK);for(const x of[59,64])fill(x,1,25,1,5,1,DK);fill(63,1,24,1,2,1,'#4a4f58');set(63,3,24,'#ff7a2e');
+fill(58,6,20,8,1,7,'#3f6b4c');fill(59,7,21,6,1,5,'#4a7a57');fill(60,8,22,1,2,1,'#4a4f58');
+fill(52,1,22,6,2,6,(x,y,z)=>pick(['#a8683a','#b9763f'],x+z,1));fill(53,1,23,4,2,4,(x,y)=>y===1?'#2fa7b8':0);fill(52,2,22,6,1,6,(x,y,z)=>x>52&&x<57&&z>22&&z<27?0:'#e3b57c');fill(54,1,28,2,1,1,DK)}
+/* 500 Pearl Street, the federal courthouse beside the old one: a pale granite tower with bowed ends and a deep cornice, over a lower wing */
+{const x=-12,z=-29,L=['#dcdcd8','#d2d3d0','#e5e4df'],W='#55657a',C='#f3f1ea',in_=(i,k,a,b)=>(i/a)**2+(k/b)**2<=1;fill(-17,1,-33,10,32,9,0);
+ for(let i=-4;i<=4;i++)for(let k=-3;k<=3;k++){for(let y=1;y<8;y++){const e=Math.abs(i)===4,f=Math.abs(k)===3,n=e&&f?0:f?i+4:e?k+3:0;set(x+i,y,z+k,y===7?C:n%2&&y>2&&y%4?W:pick(L,x+i,y>>1,z+k))}
+  if(in_(i,k,4.6,3.5))for(let y=8;y<25;y++){const rim=!in_(i+1,k,4.6,3.5)||!in_(i-1,k,4.6,3.5)||!in_(i,k+1,4.6,3.5)||!in_(i,k-1,4.6,3.5);set(x+i,y,z+k,rim&&!(i&1)&&y%6!==1&&y<24?(H(x+i,y>>1,z+k)>.1?W:'#ffe08a'):pick(L,x+i,y>>1,z+k))}
+  if(in_(i,k,4.9,3.9))set(x+i,25,z+k,C);if(in_(i,k,3.3,2.4))fill(x+i,26,z+k,1,2,1,y=>'#b9bfc6')}
+ fill(x-1,1,z+3,3,3,1,'#2c3444');fill(x-2,4,z+4,5,1,1,C)}
 /* ---- mesh the blocks ---- */
 const ac=new AbortController(),on=(el,k,f)=>el.addEventListener(k,f,{signal:ac.signal});
 const cv=document.createElement('canvas'),re=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'}),sc=new T.Scene(),cam=new T.PerspectiveCamera(48,1,.5,900);
@@ -368,6 +378,13 @@ idle(hou,2,1,.6,{top:'#fff',wave:1},-.6);idle(hou,1.6,1,4.4,{hat:'#d9b27a',top:'
  tick(t=>{const a=-t*1.5,px=CX+Math.cos(a)*CR,py=CY+Math.sin(a)*CR,dx=px-VX,dy=py-VY,d=Math.hypot(dx,dy),e=Math.atan2(dy,dx)-Math.acos(Math.max(-1,Math.min(1,(AR*AR+d*d-LP*LP)/(2*AR*d)))),ex=VX+Math.cos(e)*AR,ey=VY+Math.sin(e)*AR,q=Math.atan2(-Math.sin(e),-Math.cos(e));
   bm.rotation.z=q;ck.rotation.z=a;for(const m of pt){m.position.set((px+ex)/2,(py+ey)/2,m.position.z);m.rotation.z=Math.atan2(ey-py,ex-px)-Math.PI/2}const hy=VY-1.9+Math.sin(q)*4,lo=3+Math.sin(q)*4;rod.scale.y=hy-.8;rod.position.y=(hy+.8)/2;bar.position.y=lo});
  const h={top:'#c0392f',leg:'#34507a',hat:'#7a4a2c'};for(const[x,z,r,o]of[[1.2,3.2,.2,{...h,wave:1}],[-3.6,3.4,-.2,{...h,top:'#e9dcc0'}]]){const p=idle(g,x,-1,z,o,r);B(p,0,2.5,0,1.7,.1,1.6,'#7a4a2c')}}
+/* spa life: four in the hot tub with the jets on, one in the sauna, and one with a towel on the way across */
+{const g=grp(sc,55,0,25),w=B(g,0,2.45,0,4,.3,4,'#4fd3e0',1),bath=(i,o)=>({skin:SK[i],hair:HR[i],top:SK[i],leg:o,long:i%2});w.keep=1;
+for(const[x,z,i,r]of[[-1.35,-1.3,0,.7],[1.35,-1.2,1,-.7],[-1.35,1,3,1.7],[1.35,1.1,2,-1.7]])add(g,x,1.2,z,bath(i,'#2f5fb3'),(p,t,n)=>{p.rotation.y=r+Math.sin(t*.5+n)*.25;p.A[0].rotation.x=p.A[1].rotation.x=-1.25+Math.sin(t*1.3+n)*.12});
+const bb=[];for(let i=0;i<22;i++)bb.push(B(g,0,0,0,.26,.16,.26,'#ffffff',1));tick(t=>bb.forEach((m,i)=>{const u=(t*(.7+H(i,91)*.6)+H(i,92))%1;m.position.set((H(i,93)-.5)*3.5,2.62,(H(i,94)-.5)*3.5);m.scale.setScalar(.08+Math.sin(u*Math.PI)*.24)}));
+const q=add(sc,61.6,2,23.6,bath(4,'#ffffff'),(p,t)=>{p.L[0].rotation.x=p.L[1].rotation.x=-1.45;p.position.y=1.35;p.rotation.y=Math.sin(t*.4)*.2});q.rotation.y=0;
+const tw=idle(sc,59.3,1,27.8,{...bath(0,'#ffffff'),wave:1},.3);B(tw,.55,1.42,0,.34,.14,.7,'#ffffff');
+tick((t,dt)=>{if(!dt||!smoke)return;if(Math.random()<dt*7)smoke(55+R0(1.7),2.9,25+R0(1.7),R0(.25),1.1,R0(.25),.35+Math.random()*.35,'#ffffff',2.4);if(Math.random()<dt*2.5)smoke(60.5,10.2,22.5,.3+R0(.2),1.3,R0(.2),.5,'#ffffff',2.6)})}
 /* Korea life: two in hanbok under the tree, jars by the wall, leaves coming down */
 {const g=grp(sc,-37,1,31);const hb=(x,z,a,b,ry,w)=>{const p=idle(g,x,0,z,{top:a,leg:'#ffffff',hair:'#1b1512',skin:SK[1],wave:w},ry);B(p,0,.62,0,1.15,.8,.95,b);B(p,0,.95,0,.95,.3,.75,b);B(p,.1,1.15,.26,.16,.5,.06,'#ffffff')};hb(-4.6,3.2,'#ffd84a','#d9366f',.1,1);hb(-2.6,3.7,'#7fc8b4','#2f5fb3',-.3,0);
 for(const[x,z,k]of[[1.5,3.6,1],[2.7,3.4,.8],[2.1,2.4,.7]]){const j=grp(g,x,0,z);B(j,0,.55*k,0,1.1*k,1.1*k,1.1*k,'#6d3a22');B(j,0,1.15*k,0,.8*k,.25*k,.8*k,'#54301c');fuse(j)}
@@ -433,8 +450,8 @@ walk(comp,RC(-9.5,1,9.5,3.6),{top:'#fff',leg:'#fff'});idle(comp,6.4,1,12.4,{top:
 /* courts life */
 {const j=person({skin:'#a8683f',hair:'#d8d2c8',robe:1,top:'#1d2230'});j.position.set(0,7,-9.6);cour.add(j);folk.push(j);j.hop=0;j.w=new T.Vector3(0,7,-51);const gv=grp(cour,1.3,10,-8.4);B(gv,0,.55,0,.12,1.1,.12,'#6d4527');B(gv,0,1.1,0,.35,.35,.8,'#6d4527');fuse(gv);tick(t=>{const u=(t*.8)%2;gv.rotation.z=u<.9?-.2:-Math.abs(Math.sin((u-.9)*8.6))*1.25;j.A[1].rotation.x=-1.4});
  for(let i=0;i<5;i++)idle(cour,-9.4,7,-10.4+i*1.2,{},1.57);for(const x of[-8,-6,5,7])idle(cour,x,6,-.9,{},Math.PI);idle(cour,-3.2,6,-6,{top:'#22304c',bag:1,wave:1},2.6);idle(cour,3.4,6,-6,{top:'#5b4a6b',bag:1},-2.6);
- const s=grp(cour,-11,1,11);B(s,0,.3,0,2.6,.6,1.8,'#d9a521');B(s,0,3.6,0,.45,6.4,.45,'#ffc928');fuse(s);const b=grp(s,0,6.8,0);B(b,0,0,0,7,.35,.35,'#ffc928');B(b,0,.4,0,.8,.8,.8,'#ffc928');fuse(b);const pn=[-3.3,3.3].map((x,i)=>{const p=grp(b,x,0,0);for(const k of[-.7,.7])B(p,k,-1.3,0,.08,2.6,.08,'#d9a521');B(p,0,-2.6,0,2.2,.25,1.8,'#ffc928');B(p,0,-2.1,0,.9,.8,.9,i?'#ff5a4e':'#2f7dff');return fuse(p)});tick(t=>{const a=Math.sin(t*.9)*.2;b.rotation.z=a;pn.forEach(p=>p.rotation.z=-a)})}
-walk(cour,RC(-15,10,14,16),{top:'#22304c',bag:1});walk(cour,RC(-15,10,14,16),{top:'#5b4a6b',bag:1},1.5,40);idle(cour,8,1,12,{},-1);
+ const s=grp(cour,-2.6,1,10.6);B(s,0,.3,0,2.6,.6,1.8,'#d9a521');B(s,0,3.6,0,.45,6.4,.45,'#ffc928');fuse(s);const b=grp(s,0,6.8,0);B(b,0,0,0,7,.35,.35,'#ffc928');B(b,0,.4,0,.8,.8,.8,'#ffc928');fuse(b);const pn=[-3.3,3.3].map((x,i)=>{const p=grp(b,x,0,0);for(const k of[-.7,.7])B(p,k,-1.3,0,.08,2.6,.08,'#d9a521');B(p,0,-2.6,0,2.2,.25,1.8,'#ffc928');B(p,0,-2.1,0,.9,.8,.9,i?'#ff5a4e':'#2f7dff');return fuse(p)});tick(t=>{const a=Math.sin(t*.9)*.2;b.rotation.z=a;pn.forEach(p=>p.rotation.z=-a)})}
+walk(cour,RC(-6,10,14,16),{top:'#22304c',bag:1});walk(cour,RC(-6,10,14,16),{top:'#5b4a6b',bag:1},1.5,40);idle(cour,8,1,12,{},-1);
 /* yale life */
 walk(yale,RC(-13,3.2,13,5),{top:'#1f4e9e',bag:1});walk(yale,RC(-13,3.2,13,5),{top:'#1f4e9e'},1.5,34);walk(yale,RC(-13,3.2,13,5),{},1.9,55);idle(yale,-2,1,3,{top:'#1f4e9e',wave:1},.6);idle(yale,-7.5,1,1.4,{top:'#1f4e9e'},0);idle(yale,8.5,1,1.4,{},0);idle(yale,11.4,1,2,{robe:1},-1.6);
 /* the rave: a crowd of 72, a DJ, a wall of light, beams, confetti */
@@ -638,7 +655,7 @@ live.push({id:'submarine',o:sub,at:[-7,-3,1,5],r:2.6});
 /* signs: only places Frank has lived in or been at */
 const tags=[['bld',()=>[14.5,16,31]],['hou',()=>[-17,24,30]],['nav',()=>[49,19,11]],['yale',()=>[33.5,29,-39]],['stan',()=>[-45,15,4]]].map(([q,f])=>({q,e:labels[q],f,v:new T.Vector3()}));
 /* things that can be hovered: each one's whole area, grounds included, as boxes of blocks [id, x0, y0, z0, x1, y1, z1] looked up in order, and where its label stands */
-const spots=[['ibiza',-104,-2,25,-57,30,76],['korea',-58,0,23,-33,30,38],['hou',-52,0,38,-4,14,49],['hou',-34,0,49,-4,14,60],['hou',-34,0,22,-5,24,38],['bld',4,0,24,26,34,60],['wtc',16,1,-22,24,60,-13],['court',-18,0,-62,18,30,-24],['yale',17,0,-48,50,30,-18],['nav',41,0,6,58,28,22],['stan',-71,0,-13,-31,48,24],['empire',-20,0,-30,26,60,24],['base',26,-16,20,52,22,55],['gate',-126,-1,-27,-68,34,-11],['newport',82,0,-7,140,20,21],['diver',46,-10,20,90,0,62],['oahu',-64,-1,78,-6,26,132]],
+const spots=[['ibiza',-104,-2,25,-57,30,76],['korea',-58,0,23,-33,30,38],['hou',-52,0,38,-4,14,49],['hou',-34,0,49,-4,14,60],['hou',-34,0,22,-5,24,38],['bld',4,0,24,26,34,60],['wtc',16,1,-22,24,60,-13],['court',-18,0,-62,18,30,-24],['yale',17,0,-48,50,30,-18],['nav',41,0,6,58,28,22],['stan',-71,0,-13,-31,48,24],['empire',-20,0,-30,26,60,24],['base',26,-16,20,51,22,55],['gate',-126,-1,-27,-68,34,-11],['newport',82,0,-7,140,20,21],['diver',46,-10,20,90,0,62],['oahu',-64,-1,78,-6,26,132]],
  stand={ibiza:[-79,15,42],korea:[-41,19,31],hou:[-13,9,47],empire:[10.5,53,-16.5],wtc:[20.5,51,-17.5],court:[0,24,-46],nav:[49,21,11],yale:[33.5,27,-37],stan:[-45,9,4],base:[38,13,30],gate:[-97,30,-19],newport:[97,10,4],diver:[68,8,38],oahu:[-36,14,102]},_v=new T.Vector3(),ray=new T.Raycaster(),ndc=new T.Vector2();
 /* follow the line of sight through the blocks to the first one it meets; animals and boats on the way count too */
 const look=(px,py)=>{ray.setFromCamera(ndc.set(px/W*2-1,1-py/Hh*2),cam);const{origin:o,direction:d}=ray.ray;let far=700,hit=null;for(let t=Math.max(0,(o.y-(Y-OY))/-d.y);t<700;t+=.4){const x=Math.floor(o.x+d.x*t),y=Math.floor(o.y+d.y*t),z=Math.floor(o.z+d.z*t);if(y<-OY)break;if(get(x,y,z)){far=t;hit=[x,y,z];break}}
