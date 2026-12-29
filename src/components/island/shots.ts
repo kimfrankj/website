@@ -8,7 +8,7 @@ export type Shot = {
   f?: number;
   /** On tall screens, which part of the wide picture stays in view: 0 is its left edge, 1 its right. */
   keep?: number;
-  /** p and l are measured from the submarine as it moves along the shore: sideways, up, and out to sea. */
+  /** p and l are measured from the submarine and turn with it: ahead, up, and to its right. */
   follow?: "submarine";
 };
 
