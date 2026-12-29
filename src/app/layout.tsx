@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Rubik } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/site";
 import { Island } from "@/components/island/Island";
 import { IslandLinks } from "@/components/island/IslandLinks";
+import { Contact } from "@/components/Contact";
 import { ScrollPages } from "@/components/ScrollPages";
 import "./globals.css";
 
@@ -51,7 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Island />
         <main id="main" className="relative z-[1] flex flex-1 flex-col">{children}
 <IslandLinks /></main>
-        <ScrollPages />
+        <Contact />
+        <Suspense fallback={null}><ScrollPages /></Suspense>
         <Analytics />
       </body>
     </html>

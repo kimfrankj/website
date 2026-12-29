@@ -128,9 +128,9 @@ body {
 main:has(> .home) { pointer-events: none; }
 .home .masthead { position: absolute; inset: 0 0 auto; pointer-events: none; }
 .home .masthead a { pointer-events: auto; }
-/* Email and LinkedIn, in the bottom right corner */
-.contact { position: absolute; z-index: 1; right: max(2.6vw, 20px); bottom: max(2.6vw, 20px, env(safe-area-inset-bottom)); display: flex; gap: 10px; font-size: 16px; font-weight: 900; }
-.contact a { display: block; padding: 9px 14px 10px; background: var(--sheet); pointer-events: auto; transition: background-color 0.15s, color 0.15s; }
+/* Email and LinkedIn, fixed in the bottom right corner of every page */
+.contact { position: fixed; z-index: 2; right: max(2.6vw, 20px); bottom: max(2.6vw, 20px, env(safe-area-inset-bottom)); display: flex; gap: 10px; font-size: 16px; font-weight: 900; }
+.contact a { display: block; padding: 9px 14px 10px; background: var(--sheet); transition: background-color 0.15s, color 0.15s; }
 .contact a:is(:hover, :focus-visible) { background: var(--ink); color: var(--sheet); }
 
 /* ---------- Every other page (see Page) ---------- */
@@ -202,8 +202,7 @@ a.sign-now:hover { background: #ffd95e; }
 .unlock button:focus-visible { outline-color: var(--ink); }
 .unlock p { margin-top: 10px; font-weight: 500; color: #b3261e; }
 
-.footer { display: flex; flex-wrap: wrap; gap: 4px 24px; width: fit-content; margin: 0 0 20px max(4vw, 20px); padding: 8px 14px; background: var(--sheet); font-size: 14px; font-weight: 500; }
-.footer ul { display: flex; gap: 16px; }
+.footer { width: fit-content; margin: 0 0 20px max(4vw, 20px); padding: 8px 14px; background: var(--sheet); font-size: 14px; font-weight: 500; }
 
 @media (prefers-reduced-motion: reduce) {
   .page-body, .backdrop img { animation: none !important; }
