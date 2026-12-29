@@ -85,10 +85,15 @@ const block=(x,z,w,h,d,c,win,cap)=>{fill(x,1,z,w,h,d,BRK(c,win));fill(x,h,z,w,1,
 block(16,-12,7,8,5,'#a94f3b','#dbe7f0','#e8d9bd');tank(18,9,-11);block(6,-10,8,8,5,'#8a4a3a','#dbe7f0','#cbb692');fill(6,4,-5,8,1,1,i=>i%2?'#1f7a4d':'#ffffff');
 /* billboards block, brownstones, prewar flats */
 fill(6,1,6,8,14,6,(x,y,z)=>(x+z)&1?'#59657a':'#78869c');fill(6,15,6,8,1,6,'#3b4556');
-block(-14,6,8,12,7,'#e0cfae','#8fa6b8','#f4ead6');fill(-13,13,7,6,4,5,BRK('#e0cfae','#8fa6b8'));fill(-13,17,7,6,1,5,'#f4ead6');tank(-12,18,8);
-block(-23,6,7,10,7,'#a94f3b','#dbe7f0','#cbb692');tank(-22,11,7);
-['#7d4a36','#965a40','#6e4032','#8a5140'].forEach((c,i)=>{const x=-23+i*4;fill(x,1,17,4,6+(i%2),5,(a,y,z)=>(a-x)%2&&y%3!==1&&y>1?'#f0e2b6':c);fill(x,7+(i%2),17,4,1,5,dark(c,.75));fill(x+2,1,22,1,2,1,'#c9b896');set(x+2,1,23,'#c9b896')});
-for(const y of[4,7,10])fill(-23,y,13,7,1,1,'#2b2f3a');
+/* across from the rocket, not part of New York: a coffee and matcha study shop, open at the front, with a reading patio and two giant cups on the roof */
+{const WD=(x,y,z)=>pick(['#d9b184','#d2a878','#dfba90'],x,z>>2),CR=(x,y,z)=>pick(['#f6eedd','#f1e7d2'],x>>1,y,z>>1),OAK='#8a5a35',MT='#8fb65a',MD='#6f9a45';
+ fill(-23,0,6,17,1,17,WD);fill(-22,1,6,15,6,8,(x,y,z)=>z===6||x===-22||x===-8?(y>1&&y<5&&(z===6?(x+22)%4>1:z>7&&z<12)?'#a9d4d8':CR(x,y,z)):0);
+ fill(-21,1,7,13,4,1,(x,y)=>(x+21)%4===3?OAK:y===4&&H(x,y,1)>.6?0:pick(['#c8553d','#e0a43a','#3f7f8c','#f0e2c4','#6f9a45','#7a4a6a'],x,y,3));fill(-21,5,7,13,1,1,OAK);
+ fill(-14,1,10,5,2,1,OAK);fill(-14,2,10,5,1,1,'#f3ead8');fill(-13,3,10,2,1,1,'#c9d0d6');set(-10,3,10,MT);for(const x of[-22,-15,-8])fill(x,1,13,1,5,1,OAK);
+ fill(-22,6,6,15,1,8,OAK);fill(-23,7,5,17,1,10,MD);fill(-22,8,6,15,1,8,'#a3c76c');for(let x=-23;x<-6;x++)fill(x,6,14,1,1,2,x&1?'#ffffff':MT);
+ for(const x of[-23,-7])for(const z of[15,19]){fill(x,1,z,1,1,3,'#b5734a');fill(x,2,z,1,1,3,(a,y,b)=>pick(['#4f9a4a','#64b356','#f2a7b5'],a,b,4))}
+ /* a mug of coffee and a glass of iced matcha */
+ fill(-20,9,8,4,4,4,'#fbf6ea');fill(-19,12,9,2,1,2,'#5b3420');fill(-16,9,9,1,3,2,'#fbf6ea');fill(-16,10,9,1,1,2,0);fill(-13,9,8,4,2,4,'#7fae4a');fill(-13,11,8,4,2,4,'#a9cf74');fill(-13,13,8,4,1,4,'#f4f7ea');fill(-11,14,10,1,3,1,'#ffffff')}
 /* one storey-stack of a tower, centred on (x,z) and an odd number of blocks wide: stone piers with windows between them */
 const tier=(x,z,w,d,y0,y1,st,gl,cap)=>{const a=w>>1,b=d>>1;for(let y=y0;y<=y1;y++)for(let i=-a;i<=a;i++)for(let k=-b;k<=b;k++){const e=Math.abs(i)===a,f=Math.abs(k)===b,n=e&&f?0:f?i+a:e?k+b:0;set(x+i,y,z+k,cap&&y===y1?cap:n%2&&y>y0&&y%5?(H(x+i,y>>1,z+k)>.13?gl:'#ffe08a'):pick(st,x+i,y>>1,z+k))}};
 /* the Empire State Building: broad base, setbacks, a tall shaft, the mooring mast and its antenna */
@@ -335,7 +340,7 @@ walk(port,RC(-19,57,-5,58),{hat:'#ffc928',top:'#ff8a3d'});walk(port,RC(4.7,42,24
 {const s=grp(sc,-37,-1,69);s.rotation.y=Math.PI/2;B(s,0,-.3,0,8,3.4,27,'#c0392f');B(s,0,2.4,0,8.4,2.2,28,'#22304c');B(s,0,7,10.5,7,8,5,'#fff');B(s,0,9,7.9,6,1.6,.3,'#4cc3ff');B(s,0,12,11,2,3,2,'#ff7a2e');for(let i=0;i<3;i++)for(let k=0;k<2+i%2;k++)B(s,0,4.8+k*2.7,-9.5+i*5.6,6.4,2.6,5,CC[(i*2+k)%6]);fuse(s);tick(t=>{s.position.y=-1+Math.sin(t*.9)*.2;s.rotation.z=Math.sin(t*.7)*.008});
  const g=grp(sc,-40,0,0),ca=B(g,0,8,0,.14,18,.14,'#2c3444'),bx=B(g,0,0,0,2.6,2.6,5,'#ff5a4e');B(g,0,18.9,0,4,.5,2.4,'#2c3444');const sm=v=>v*v*(3-2*v);tick(t=>{const u=(t*.09)%1,z=u<.4?55:u<.5?55+sm((u-.4)*10)*14:u<.9?69:69-sm((u-.9)*10)*14,lo=u<.2?1-u*5:u<.4?0:u<.5?0:u<.7?(u-.5)*5:u<.9?1-(u-.7)*5:0,y=15-sm(Math.max(0,lo))*(z>62?5:12.5);g.position.z=z;bx.position.y=y;bx.visible=u<.7;ca.scale.y=17.5-y;ca.position.y=y+(17.5-y)/2+1})}
 /* lettering in little blocks: a line of text centred on x, standing on y, facing +z */
-const GL={A:'.#.#.####.##.#',B:'##.#.###.#.###.',C:'.###..#..#...##',D:'##.#.##.##.###.',E:'####..##.#..###',F:'####..##.#..#..',G:'.###..#.##.#.##',H:'#.##.####.##.#',L:'#..#..#..#..###',N:'#..###.##.###..##..#',O:'####.##.##.####',R:'##.#.###.#.##.#',S:'####..###..####',T:'###.#..#..#..#.',U:'#.##.##.##.####',W:'#...##...##.#.###.###...#',Y:'#.##.#.#..#..#.',B2:''};GL.A='.#.#.#####.##.#';GL.H='#.##.#####.##.#';
+const GL={A:'.#.#.####.##.#',B:'##.#.###.#.###.',C:'.###..#..#...##',D:'##.#.##.##.###.',E:'####..##.#..###',F:'####..##.#..#..',G:'.###..#.##.#.##',H:'#.##.####.##.#',L:'#..#..#..#..###',M:'#...###.###.#.##...##...#',N:'#..###.##.###..##..#',O:'####.##.##.####',R:'##.#.###.#.##.#',S:'####..###..####',T:'###.#..#..#..#.',U:'#.##.##.##.####',W:'#...##...##.#.###.###...#',Y:'#.##.#.#..#..#.',B2:''};GL.A='.#.#.#####.##.#';GL.H='#.##.#####.##.#';
 const word=(g,text,x,y,z,q,c,d=.16)=>{const L=[...text].map(k=>GL[k]||''),W1=L.map(k=>k?k.length/5:1.5),tot=W1.reduce((a,b)=>a+b+1,-1);let u=x-tot*q/2;L.forEach((k,i)=>{const w=W1[i];for(let j=0;j<k.length;j++)if(k[j]==='#')B(g,u+(j%w+.5)*q,y+(4.5-Math.floor(j/w))*q,z,q*1.02,q*1.02,d,c);u+=(w+1)*q})};
 {const g=grp(stan);word(g,'STANFORD GSB',5,1.13,11.06,.15,'#8c1515',.12);fuse(g)}
 {const g=grp(yale),BLU='#1f4e9e';/* the blue Yale sign on the lawn, and a bench */const sg=grp(yale,3.6,1,6.6);sg.rotation.y=-.6;sg.scale.setScalar(.75);for(const x of[-2.2,2.2])B(sg,x,1.7,0,.22,3.4,.22,'#2c3444');B(sg,0,2.35,0,5.2,2.5,.22,'#00356b');word(sg,'YALE',0,2.35,.14,.19,'#ffffff',.08);word(sg,'LAW SCHOOL',0,1.45,.14,.105,'#ffffff',.08);fuse(sg);
@@ -379,6 +384,15 @@ idle(hou,2,1,.6,{top:'#fff',wave:1},-.6);idle(hou,1.6,1,4.4,{hat:'#d9b27a',top:'
  tick(t=>{const a=-t*1.5,px=CX+Math.cos(a)*CR,py=CY+Math.sin(a)*CR,dx=px-VX,dy=py-VY,d=Math.hypot(dx,dy),e=Math.atan2(dy,dx)-Math.acos(Math.max(-1,Math.min(1,(AR*AR+d*d-LP*LP)/(2*AR*d)))),ex=VX+Math.cos(e)*AR,ey=VY+Math.sin(e)*AR,q=Math.atan2(-Math.sin(e),-Math.cos(e));
   bm.rotation.z=q;ck.rotation.z=a;for(const m of pt){m.position.set((px+ex)/2,(py+ey)/2,m.position.z);m.rotation.z=Math.atan2(ey-py,ex-px)-Math.PI/2}const hy=VY-1.9+Math.sin(q)*4,lo=3+Math.sin(q)*4;rod.scale.y=hy-.8;rod.position.y=(hy+.8)/2;bar.position.y=lo});
  const h={top:'#c0392f',leg:'#34507a',hat:'#7a4a2c'};for(const[x,z,r,o]of[[1.2,3.2,.2,{...h,wave:1}],[-3.6,3.4,-.2,{...h,top:'#e9dcc0'}]]){const p=idle(g,x,-1,z,o,r);B(p,0,2.5,0,1.7,.1,1.6,'#7a4a2c')}}
+/* the study shop: a barista, people at laptops and books, and steam off the coffee */
+{const g=grp(sc,-14.5,1,0);B(g,0,5.55,15.98,11,1.5,.2,'#3f5f2f');word(g,'MATCHA',-2.75,5.13,16.12,.165,'#fff6df');word(g,'COFFEE',2.8,5.13,16.12,.165,'#fff6df');
+for(const x of[-7.6,0,7.6])B(g,x,2.4,22.4,.2,4.8,.2,'#8a5a35');for(let i=0;i<13;i++)B(g,-7.2+i*1.2,4.5-Math.sin((i%6.5)/6.5*Math.PI)*.5,22.4,.26,.3,.26,'#ffe08a',1);
+const study=(x,z,i,pr)=>{const t=grp(g,x,0,z);B(t,0,.95,0,2.6,.18,1.4,'#c98f57');B(t,0,.45,0,.25,.9,.25,'#6b4326');for(const s of[-.7,.7])B(t,s,.35,-1.35,.8,.7,.7,'#8a5a35');B(t,-.7,1.08,.05,.8,.08,.55,'#c9d0d6');const l=B(t,-.7,1.35,.36,.8,.55,.07,'#aeb7c0');l.rotation.x=.25;B(t,.65,1.07,0,.75,.08,.5,'#ffffff');B(t,0,1.2,.2,.24,.32,.24,i&1?'#8fb65a':'#fbf6ea');
+if(pr){B(t,0,2.3,.5,.14,3,.14,'#e8dcc4');B(t,0,3.75,.5,3.6,.25,2.6,pr);B(t,0,4,.5,2.2,.25,1.5,pr)}fuse(t);
+[-.7,.7].forEach((s,k)=>add(t,s,0,-1.3,{skin:SK[(i+k)%5],hair:HR[(i*2+k)%5],long:(i+k)%2,top:['#e8dcc4','#5f7f9a','#c8553d','#8fb65a','#3f4a5c','#e0a43a'][(i*2+k)%6]},(p,u,n)=>{p.L[0].rotation.x=p.L[1].rotation.x=-1.45;p.position.y=-.02;p.A[0].rotation.x=p.A[1].rotation.x=-1.05+(k?Math.sin(u*.6+n)*.05:Math.sin(u*9+n)*.07);p.rotation.y=Math.sin(u*.3+n)*.12}))};
+study(-5,20.2,0,'#fff6df');study(0,18.6,1);study(5,20.2,2,'#a3c76c');study(-4.6,12.2,3);
+add(g,2,0,9.4,{top:'#fbf6ea',leg:'#3f5f2f',hat:'#3f5f2f',skin:SK[1]},(p,t)=>{p.A[1].rotation.x=-1.1+Math.sin(t*2.4)*.35;p.rotation.y=Math.sin(t*.5)*.3});
+tick((t,dt)=>{if(dt&&smoke&&Math.random()<dt*3)smoke(-18+R0(.8),13.4,10+R0(.8),R0(.2),1.2,R0(.2),.45,'#ffffff',2.4)})}
 /* spa life: four in the hot tub with the jets on, one in the sauna, and one with a towel on the way across */
 {const g=grp(sc,66,0,28),w=B(g,0,2.45,0,4,.3,4,'#4fd3e0',1),bath=(i,o)=>({skin:SK[i],hair:HR[i],top:SK[i],leg:o,long:i%2});w.keep=1;
 for(const[x,z,i,r]of[[-1.35,-1.3,0,.7],[1.35,-1.2,1,-.7],[-1.35,1,3,1.7],[1.35,1.1,2,-1.7]])add(g,x,1.2,z,bath(i,'#2f5fb3'),(p,t,n)=>{p.rotation.y=r+Math.sin(t*.5+n)*.25;p.A[0].rotation.x=p.A[1].rotation.x=-1.25+Math.sin(t*1.3+n)*.12});
