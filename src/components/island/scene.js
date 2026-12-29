@@ -115,8 +115,10 @@ flat(5,-13,19,9,(x,y,z)=>(x+z)&1?'#a9acb0':'#b5b8bb');for(const x of[7,13,23])tr
  tank(12,15,7);for(const[x,z,h]of[[6,6,11],[18,6,11],[23,16,8],[19,22,11],[23,6,11]])fill(x,h+1,z,1,2,1,'#8a4a3a');fill(20,12,8,3,1,3,(x,y,z)=>pick(IV,x,y,z));set(21,13,9,'#f2a7b5');
  /* street trees, window boxes, iron lamps */
  tree(16,20,5,['#6db84f','#7cc65c','#5aa845'],2);fill(6,1,21,6,1,1,'#7a4e2d');for(let x=6;x<12;x++)set(x,2,21,pick([...IV,'#f2a7b5'],x,2,21));}
-/* park */
-flat(-24,-22,19,17,(x,y,z)=>Math.abs(x+14.5)<1.5||Math.abs(z+13.5)<1.5?'#e7cf9f':pick(G,x,z));fill(-17,1,-16,6,1,6,'#d3cec3');fill(-16,1,-15,4,1,4,'#4cc3ff');fill(-14,1,-13,1,3,1,'#fff');[[-22,-20],[-20,-8],[-8,-20],[-8,-8],[-22,-14]].forEach(([x,z],i)=>tree(x,z,4,G,2));fill(-19,1,-10,3,1,1,'#b8743c');fill(-11,1,-19,3,1,1,'#b8743c');
+/* the Dish, in the foothills above Stanford: dry golden hills, a paved loop round them, a few oaks. The telescope itself goes on with the moving parts, below */
+const DISH=[-14.5,-13.5];for(let x=-24;x<-5;x++)for(let z=-22;z<-5;z++){const q=Math.hypot((x+.5-DISH[0])/9.5,(z+.5-DISH[1])/8.5),n=(H(x>>1,z>>1,71)-.5)*.14,road=Math.abs(q-.7)<.085,h=road?1:q<.7?Math.min(4,1+Math.round((.72-q-n)*6.4)):q+n<.98?1:0;
+ for(let y=0;y<=h;y++)set(x,y,z,road&&y===h?pick(['#b9b4aa','#c3beb4'],x,z):pick(['#e6c56e','#dcb95f','#edd084','#d3ae55',y===h&&H(x,z,72)>.8?'#b9b25a':'#e2bf66'],x,y,z))}
+for(const[x,z,h,q]of[[-23,-20,3,2],[-7,-21,3,2],[-23,-7,3,2],[-24,-14,2,1],[-7,-7,1,1],[-18,-17,1,1]])tree(x,z,h,['#5f7a35','#6d8a3e','#54702f'],q,(()=>{let y=6;while(y>0&&!get(x,y,z))y--;return y})());
 [[-4,-20],[3,-14],[-4,12],[3,20],[-4,28],[3,34],[12,-4],[24,3],[-12,3],[-26,-4],[34,-4]].forEach(p=>lamp(...p));
 /* ---- port ---- */
 const port=dist(0,0);
@@ -338,6 +340,16 @@ const walk=(D,pts,o,sp=1.7,off=0)=>{const r=route(pts);return add(D,0,1,0,o,(g,t
 const idle=(D,x,y,z,o,ry=0)=>add(D,x,y,z,o,(g,t,i)=>{g.rotation.y=ry+Math.sin(t*.8+i)*.2;g.A[1].rotation.x=-Math.max(0,Math.sin(t*2+i*2))*(o&&o.wave?2.7:.5)});
 const RC=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
 /* city lights: billboards that change */
+/* the big white radio telescope on its hill, turning slowly to track the sky, and people out walking and running the loop */
+{const g=grp(city,DISH[0],5,DISH[1]),W='#f7f8fa',W2='#e6eaef',ST='#c3cad3',up=new T.Vector3(0,1,0),bar=(P,a,b,w,c)=>{const p=new T.Vector3(...a),q=new T.Vector3(...b),d=q.clone().sub(p),m=B(P,0,0,0,w,d.length(),w,c);m.position.copy(p).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(up,d.normalize());return m};
+ B(g,0,.12,0,4.6,.3,4.6,'#a9adb3');for(let i=0;i<4;i++){const c=(k,R)=>[Math.cos(Math.PI/4+k*Math.PI/2)*R,Math.sin(Math.PI/4+k*Math.PI/2)*R],[a,b]=c(i,2.6),[d,e]=c(i+1,2.6),[u,v]=c(i,1.3),[m,n]=c(i+1,1.3);bar(g,[a,.2,b],[u,3.6,v],.26,ST);bar(g,[a,.3,b],[m,3.5,n],.12,ST);bar(g,[d,.3,e],[u,3.5,v],.12,ST)}B(g,0,3.7,0,2.7,.35,2.7,W2);fuse(g);
+ const az=grp(g,0,3.9,0);for(const s of[-1,1]){bar(az,[s*1.1,0,.7],[s*1.1,2.1,0],.24,ST);bar(az,[s*1.1,0,-.7],[s*1.1,2.1,0],.24,ST)}B(az,0,2.1,0,2.5,.34,.34,'#8d96a3');fuse(az);
+ const el=grp(az,0,2.1,0),R=5.4,N=24,K=5,y=q=>.5+q*q*.055;for(let k=0;k<K;k++)for(let i=0;i<N;i++){const a=(i+.5)/N*Math.PI*2,q0=k*R/K,q1=(k+1)*R/K,q=(q0+q1)/2,m=B(el,Math.cos(a)*q,y(q),Math.sin(a)*q,Math.hypot(q1-q0,y(q1)-y(q0))+.03,.1,2*Math.PI*q1/N+.02,(i>>1)+k&1?W:W2);m.rotation.order='YXZ';m.rotation.y=-a;m.rotation.z=Math.atan2(y(q1)-y(q0),q1-q0)}
+ for(let i=0;i<N;i++){const a=(i+.5)/N*Math.PI*2,m=B(el,Math.cos(a)*R,y(R)+.02,Math.sin(a)*R,.16,.24,2*Math.PI*R/N+.05,'#cfd6de');m.rotation.y=-a}
+ for(let i=0;i<8;i++){const a=i/8*Math.PI*2;bar(el,[0,-.7,0],[Math.cos(a)*4.3,y(4.3)-.1,Math.sin(a)*4.3],.13,ST)}B(el,0,-.3,0,1.7,1.1,1.7,ST);
+ for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;bar(el,[Math.cos(a)*3.6,y(3.6),Math.sin(a)*3.6],[0,5.2,0],.13,'#aab3bf')}B(el,0,5.1,0,.8,.7,.8,W);B(el,0,4.7,0,.45,.4,.45,'#ff5a4e');fuse(el);
+ el.rotation.x=.72;tick(t=>{az.rotation.y=.42+Math.sin(t*.09)*.5;el.rotation.x=.72+Math.sin(t*.13)*.12});
+ for(const[i,v,o]of[[0,1.5,{}],[1,1.4,{long:1}],[2,3.4,{hat:'#ff5a4e'}],[3,-1.6,{hat:'#ffffff'}],[4,-3.1,{long:1}]])add(city,0,2,0,o,(p,t)=>{const u=i*1.27+t*v/6.3,s=Math.sign(v);p.position.x=DISH[0]+Math.cos(u)*6.65;p.position.z=DISH[1]+Math.sin(u)*5.95;p.rotation.y=Math.atan2(-Math.sin(u)*6.65*s,Math.cos(u)*5.95*s);pose(p,t*4.4*Math.min(2,Math.abs(v))+i,Math.abs(v)>2?.95:.6)})}
 /* 500 Pearl Street: grey granite, a bowed front between two square corner towers, a white colonnade under a dark curved cornice, and a heavy entrance with three tall slit windows */
 {const g=grp(city,10.5,1,-17),A='#b7b1a5',A2='#aca698',A3='#c4beb2',DK='#5b635a',WH='#f3f1ea',win=(i,k,q)=>{const h=H(i,k,q);return h>.93?'#ffe3a0':h>.6?'#a9c8dc':h>.25?'#6d95b8':'#47668a'};
  B(g,0,12.8,-.6,10,25.6,7.2,A);B(g,0,26.4,-1.2,8.6,2.2,5,A2);for(let i=0;i<6;i++)B(g,-2.5+i,26.6,1.35,.42,1,.08,win(i,9,61));
@@ -374,7 +386,7 @@ const RC=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
 for(const[x,z,i]of[[7.6,15.6,0],[11.6,16.4,1]]){const t=grp(city,x,1,z);B(t,0,1,0,1.3,.15,1.3,'#f3ead8');B(t,0,.5,0,.2,1,.2,'#2c3038');B(t,.2,1.2,.1,.22,.3,.22,'#c0392f');for(const s of[-1.3,1.3])B(t,s,.35,0,.7,.7,.7,'#7a4e2d');fuse(t);for(const s of[-1.3,1.3])add(t,s,.05,0,{top:['#2f7dff','#e0a43a','#5f7f9a','#c8553d'][i*2+(s>0)],skin:SK[(i*2+(s>0)+1)%5],long:s>0},(p,q)=>{p.rotation.y=-s/1.3*Math.PI/2;p.L[0].rotation.x=p.L[1].rotation.x=-1.45;p.A[1].rotation.x=-.5-Math.max(0,Math.sin(q*1.3+i*2+s))*.9})}
 for(let i=0;i<9;i++)B(city,7.4+i*.95,5.4-Math.sin(i/8*Math.PI)*.9,20.5,.26,.3,.26,'#ffe08a',1);
 /* city life */
-for(let i=0;i<5;i++){walk(city,RC(4,-23,24.5,-4),{bag:i%3===0,hat:i%4===0?pick(TP,i):0},1.3+H(i),i*17);walk(city,RC(4,4,24.5,23.6),{bag:i%2},1.3+H(i,2),i*16);walk(city,RC(-25,4,-4,24),{},1.3+H(i,3),i*15)}for(let i=0;i<4;i++)walk(city,RC(-20,-19,-9,-7),{},1.2+H(i,5),i*11);idle(city,-17.5,1.5,-9.2,{long:1});idle(city,-9.5,1.5,-18.4,{});idle(city,5.2,1,-6,{wave:1},.6);
+for(let i=0;i<5;i++){walk(city,RC(4,-23,24.5,-4),{bag:i%3===0,hat:i%4===0?pick(TP,i):0},1.3+H(i),i*17);walk(city,RC(4,4,24.5,23.6),{bag:i%2},1.3+H(i,2),i*16);walk(city,RC(-25,4,-4,24),{},1.3+H(i,3),i*15)}idle(city,5.2,1,-6,{wave:1},.6);
 const wheels=(g,xs,z=1)=>xs.forEach(x=>[-z,z].forEach(k=>B(g,k,.45,x,.3,.9,.9,'#1b1f2a')));
 const cars=[];const car=(pts,sp,off,mk)=>{const g=grp(sc),r=route(pts);mk(g);fuse(g);cars.push(g);tick(t=>{const[x,z,a]=r(t*sp+off);g.position.set(x,1+Math.abs(Math.sin(t*9+off))*.04,z);g.rotation.y=turn(g.rotation.y,a,.12)})};
 const cab=c=>g=>{B(g,0,1.1,0,2,1,4.2,c);B(g,0,1.95,-.2,1.8,.8,2.2,c);B(g,0,1.95,.92,1.6,.55,.04,'#bfe6ff');B(g,0,1.95,-1.32,1.6,.55,.04,'#bfe6ff');for(const s of[-.92,.92])B(g,s,1.95,-.2,.04,.55,1.8,'#bfe6ff');B(g,.6,1.15,2.12,.4,.3,.04,'#fff3c4');B(g,-.6,1.15,2.12,.4,.3,.04,'#fff3c4');wheels(g,[-1.3,1.3],.95)},bus=(c,w)=>g=>{B(g,0,2.1,0,2.4,2.8,8,c);for(let i=-3;i<4;i++)for(const s of[-1.22,1.22])B(g,s,2.6,i*1.1,.04,.95,.8,w);B(g,0,2.5,4.02,2,1.2,.04,w);wheels(g,[-2.6,2.7],1.1)};
@@ -763,14 +775,14 @@ walk(bld,[[-8,5],[5.6,5],[5.6,-5],[5.6,5]],{hat:'#ffffff',top:'#ffc928'});walk(b
 const PN=480,pool=new T.InstancedMesh(cube,new T.MeshBasicMaterial(),PN),ps=[],po=new T.Object3D(),pc=new T.Color();pool.frustumCulled=false;sc.add(pool);for(let i=0;i<PN;i++){ps.push({l:0});pool.setColorAt(i,pc.set('#fff'))}let pn=0;
 const puff=(x,y,z,vx,vy,vz,s,c,l)=>{Object.assign(ps[pn],{x,y,z,vx,vy,vz,s,l});pool.setColorAt(pn,pc.set(c));pool.instanceColor.needsUpdate=true;pn=(pn+1)%PN},R=(a=1)=>(Math.random()-.5)*2*a;
 smoke=puff;
-live.push({id:'diver',o:grp(sc,DVX+13,1,DVZ+2.6),at:[-6,0,6],r:5},{id:'oahu',o:grp(sc,-29,6,111),at:[-4,1,6],r:5},{id:'newport',o:grp(sc,NX,1,NZ),at:[-9,-3,2,8,14,20,26,32,38].map(x=>[x,1,2]),r:4.5});
+live.push({id:'stan',o:grp(sc,DISH[0],11.5,DISH[1]),at:[0,0,0],r:4.6},{id:'diver',o:grp(sc,DVX+13,1,DVZ+2.6),at:[-6,0,6],r:5},{id:'oahu',o:grp(sc,-29,6,111),at:[-4,1,6],r:5},{id:'newport',o:grp(sc,NX,1,NZ),at:[-9,-3,2,8,14,20,26,32,38].map(x=>[x,1,2]),r:4.5});
 /* and the parts of an area you can see through or that aren't blocks */
 live.push({id:'gate',o:grp(sc,-70,0,-18.5),at:[-2,-9,-16,-23,-30,-37,-44,-50].map(x=>[x,x<-46||x>-6?9:14,0]),r:8},{id:'hou',o:grp(sc,-28,0,32),at:[4,8].map(y=>[0,y,0]),r:4});
 live.push({id:'submarine',o:sub,at:[-7,-3,1,5],r:2.6});
 /* signs: only places Frank has lived in or been at */
 const tags=[['bld',()=>[14.5,16,31]],['hou',()=>[-17,24,30]],['nav',()=>[49,19,11]],['yale',()=>[33.5,29,-39]],['stan',()=>[-45,15,4]]].map(([q,f])=>({q,e:labels[q],f,v:new T.Vector3()}));
 /* things that can be hovered: each one's whole area, grounds included, as boxes of blocks [id, x0, y0, z0, x1, y1, z1] looked up in order, and where its label stands */
-const spots=[['ibiza',-104,-2,25,-57,30,76],['korea',-58,0,23,-33,30,38],['hou',-52,0,38,-4,14,49],['hou',-34,0,49,-4,14,60],['hou',-34,0,22,-5,24,38],['bld',4,0,24,26,34,60],['court',4,0,-23,16,34,-11,[10.5,32,-16.5]],['empire',-18,0,-34,-6,60,-23],['wtc',3,0,-23,26,60,-3,[20.5,43,-17.5]],['wtc',3,0,3,26,30,24,[15,17,13]],['court',-18,0,-62,18,30,-24],['yale',17,0,-48,50,30,-18],['nav',41,0,6,58,28,22],['stan',-71,0,-13,-31,58,24],['empire',-26,0,-24,-3,60,-4,[-14.5,8,-13.5]],['base',26,-16,20,52,22,55],['gate',-126,-1,-27,-68,34,-11],['newport',82,0,-7,140,20,21],['diver',46,-10,20,90,0,62],['oahu',-64,-1,78,-6,26,132]],
+const spots=[['ibiza',-104,-2,25,-57,30,76],['korea',-58,0,23,-33,30,38],['hou',-52,0,38,-4,14,49],['hou',-34,0,49,-4,14,60],['hou',-34,0,22,-5,24,38],['bld',4,0,24,26,34,60],['court',4,0,-23,16,34,-11,[10.5,32,-16.5]],['empire',-18,0,-34,-6,60,-23],['wtc',3,0,-23,26,60,-3,[20.5,43,-17.5]],['wtc',3,0,3,26,30,24,[15,17,13]],['court',-18,0,-62,18,30,-24],['yale',17,0,-48,50,30,-18],['nav',41,0,6,58,28,22],['stan',-71,0,-13,-31,58,24],['stan',-25,0,-23,-5,18,-5,[-14.5,19,-13.5]],['base',26,-16,20,52,22,55],['gate',-126,-1,-27,-68,34,-11],['newport',82,0,-7,140,20,21],['diver',46,-10,20,90,0,62],['oahu',-64,-1,78,-6,26,132]],
  stand={ibiza:[-79,15,42],korea:[-41,19,31],hou:[-13,9,47],empire:[-11.5,53,-28.5],wtc:[20.5,43,-17.5],court:[0,24,-46],nav:[49,21,11],yale:[33.5,27,-37],stan:[-45,9,4],base:[38,13,30],gate:[-97,30,-19],newport:[97,10,4],diver:[68,8,38],oahu:[-36,14,102]},_v=new T.Vector3(),ray=new T.Raycaster(),ndc=new T.Vector2();
 /* follow the line of sight through the blocks to the first one it meets; animals and boats on the way count too */
 const look=(px,py)=>{ray.setFromCamera(ndc.set(px/W*2-1,1-py/Hh*2),cam);const{origin:o,direction:d}=ray.ray;let far=700,hit=null;for(let t=Math.max(0,(o.y-(Y-OY))/-d.y);t<700;t+=.4){const x=Math.floor(o.x+d.x*t),y=Math.floor(o.y+d.y*t),z=Math.floor(o.z+d.z*t);if(y<-OY)break;if(get(x,y,z)){far=t;hit=[x,y,z];break}}
