@@ -41,10 +41,19 @@ const lump=(x,z,q,k)=>{const a=Math.floor(x/q),b=Math.floor(z/q),e=v=>v*v*(3-2*v
 const calm=(x,z)=>x>14&&x<58&&z>18||x>-53&&x<-20&&z>56&&z<80||Math.abs(x)<7&&z>54||x>-65&&x<-46&&z>18&&z<68;
 const EC=new Float32Array(N*N).fill(NaN),rough=(x,z)=>{const n=lump(x,z,10,31)*4.6+lump(x,z,4.5,32)*2.4+(H(x>>1,z>>1,33)-.5)*1.7+1.3,o=oahu(x,z)<16;return o?Math.max(-.7,Math.min(1.5,n*.4)):Math.max(-2.2,Math.min(calm(x,z)?.6:6,n))};
 const edge=(x,z)=>{x=Math.floor(x);z=Math.floor(z);const i=(x+O)*N+z+O,ok=x>=-O&&x<O&&z>=-O&&z<O;if(ok&&EC[i]===EC[i])return EC[i];const d=shore(x,z),v=d>-9&&d<13?d-rough(x,z)*Math.min(1,(13-d)/6,(d+9)/4):d;if(ok)EC[i]=v;return v};
-const top=(x,z)=>{const d=edge(x,z);if(d>0)return Math.max(-13,Math.floor(-d*.62)+(d>20?Math.floor(Math.sin(x*.23)*1.4+Math.cos(z*.19)*1.4):0));const pm=pct(x,z);if(pm>0)return pm;const hl=hills(x,z);if(hl>0)return hl;const m=Math.hypot(x-MX,z-MZ),b=Math.sin(x*.5)*1.1+Math.cos(z*.45)*1.1;return m<26?Math.max(0,Math.min(30,Math.floor((26-m)*1.24+b*Math.min(1,m/6)))):0};
-/* the submarine's patrol: a racetrack in open water, two straight legs joined by half circles; coral is kept off it */
-const SUB={a:16,b:62,z:88,r:12,T:70},inLane=(x,z)=>Math.abs(Math.hypot(x-Math.max(SUB.a,Math.min(SUB.b,x)),z-SUB.z)-SUB.r)<5;
-for(let x=-O;x<O;x++)for(let z=-O;z<O;z++){const h=top(x,z),d=edge(x,z);for(let y=Math.max(-OY,h-6);y<=h;y++)set(x,y,z,oahu(x,z)<0&&h>0?(dhead(x-OX,z-OZ)===h?pick(y<4?['#7f9a4e','#8aa556']:['#b39a68','#a68c5c','#9a9a58'],x,y,z):pick((x*7+3)%5<2?['#2f7d3f','#2a7239']:['#4fae4c','#46a045','#5aba55'],x,y>>1,z)):oahu(x,z)<-1.7?pick(['#7cb955','#74b04e','#86c45e'],x,y,z):d>-2.6+lump(x,z,7,41)*2.8||lobe(x,z)<2||npt(x,z)<0||oahu(x,z)<0?pick(SAND,x,y,z):h>0&&pct(x,z)===h?(h>21+H(x>>1,z>>1,4)*3?pick(['#ffffff','#f3f8fc'],x,y,z):y===h&&(h<5||H(x>>1,z>>1,9)>.35+h*.035)?pick(['#5fa648','#6db551','#7a9a52'],x,y,z):pick(['#a9a49a','#9b968d','#b8b2a6','#8f8b86'],x,y>>1,z)):h>1+H(x>>1,z>>1,4)*3?(h<20&&y<h&&H(x>>1,y,z>>1)>.8?pick(ROCK,x,y,z):pick(['#ffffff','#f6fafd','#eef5fb'],x,y,z)):h>2&&H(x,z,6)>.7?'#ffffff':y===h?pick(G,x,z):'#a8703f');
+/* the ski mountain: a horn, shoulders and rocky ribs [x, z, height from its middle] over a low skirt. The groomed run, the lift line, the powder line and the deck keep the even slope they were built on. */
+const CRAG=[[[10,-3,40],[13,-7,32],[14,-11,34],[17,-14,14],[19,-17,5]],[[10,-3,40],[15,1,25],[19,4,20],[23,6,6]],[[10,-3,40],[5,-2,33],[0,-1,30]],[[-3,-10,28],[-8,-10,31],[-12,-10,35],[-16,-9,22],[-20,-5,17],[-22,1,6]],[[-12,-10,35],[-11,-17,18],[-12,-23,4]],[[-16,-9,22],[-18,-15,12]],[[14,8,17],[21,11,4]]];
+const MC=new Int16Array(N*N).fill(-1),mtn=(x,z)=>{const a=x-MX,b=z-MZ,m=Math.hypot(a,b);if(m>=28)return 0;const id=(x+O)*N+z+O;if(Number.isInteger(id)&&MC[id]>=0)return MC[id];
+ const cone=Math.max(0,Math.min(30,(26-m)*1.24+(Math.sin(x*.5)*1.1+Math.cos(z*.45)*1.1)*Math.min(1,m/6)));let v=(23-m)*.8;
+ for(const L of CRAG)for(let i=1;i<L.length;i++){const[p,q,h]=L[i-1],[c,d,g]=L[i],k=Math.max(0,Math.min(1,((a-p)*(c-p)+(b-q)*(d-q))/((c-p)**2+(d-q)**2)));v=Math.max(v,h+(g-h)*k-(Math.hypot(a-p-(c-p)*k,b-q-(d-q)*k,1.6)-1.2)*2.4)}
+ v=Math.min(v+(H(x>>1,z>>1,77)-.5)*3.4+Math.sin(x*.9+z*.4)*.8,(28-m)*3.3);
+ const e=q=>{q=Math.max(0,Math.min(1,q));return q*q*(3-2*q)},lane=(u,w,q)=>a*u+b*w>-1?e(1-(Math.abs(a*w-b*u)-q)/3.5):0,k=Math.max(lane(.15,.989,6),lane(.42,-.908,3.5),b>-8?e(1-(Math.abs(a+6.5)-6.5)/2.5):0,e(1-(Math.hypot(a-17,b-16)-7)/4));
+ return MC[id]=Math.max(0,Math.floor(v+(cone-v)*k))};
+const cliff=(x,z)=>Math.hypot(x-MX,z-MZ)<28?top(x,z)-Math.min(top(x+1,z),top(x-1,z),top(x,z+1),top(x,z-1)):0;
+const top=(x,z)=>{const d=edge(x,z);if(d>0)return Math.max(-13,Math.floor(-d*.62)+(d>20?Math.floor(Math.sin(x*.23)*1.4+Math.cos(z*.19)*1.4):0));const pm=pct(x,z);if(pm>0)return pm;const hl=hills(x,z);if(hl>0)return hl;return mtn(x,z)};
+/* the submarine's patrol: a racetrack from (x,z) heading c,n for L blocks, two straight legs r either side joined by half circles. It lies along the water that stays on screen on the home page, with the seabed dredged and coral kept off it */
+const SUB={x:10,z:84,c:.921,n:-.391,L:24,r:7.5,T:48},off=(x,z)=>{const u=x-SUB.x,v=z-SUB.z,a=u*SUB.c+v*SUB.n;return Math.hypot(a-Math.max(0,Math.min(SUB.L,a)),v*SUB.c-u*SUB.n)-SUB.r},inLane=(x,z)=>off(x,z)<6;
+for(let x=-O;x<O;x++)for(let z=-O;z<O;z++){const d=edge(x,z),h=d>4?Math.min(top(x,z),Math.max(-12,Math.floor(-12+(off(x,z)-6)*2.5))):top(x,z);const cl=h>2?cliff(x,z):0;for(let y=Math.max(-OY,h-6-cl);y<=h;y++)set(x,y,z,oahu(x,z)<0&&h>0?(dhead(x-OX,z-OZ)===h?pick(y<4?['#7f9a4e','#8aa556']:['#b39a68','#a68c5c','#9a9a58'],x,y,z):pick((x*7+3)%5<2?['#2f7d3f','#2a7239']:['#4fae4c','#46a045','#5aba55'],x,y>>1,z)):oahu(x,z)<-1.7?pick(['#7cb955','#74b04e','#86c45e'],x,y,z):d>-2.6+lump(x,z,7,41)*2.8||lobe(x,z)<2||npt(x,z)<0||oahu(x,z)<0?pick(SAND,x,y,z):h>0&&pct(x,z)===h?(h>21+H(x>>1,z>>1,4)*3?pick(['#ffffff','#f3f8fc'],x,y,z):y===h&&(h<5||H(x>>1,z>>1,9)>.35+h*.035)?pick(['#5fa648','#6db551','#7a9a52'],x,y,z):pick(['#a9a49a','#9b968d','#b8b2a6','#8f8b86'],x,y>>1,z)):h>1+H(x>>1,z>>1,4)*3?(cl>2&&(y<h||cl>5)?pick(['#7d8494','#8a90a0','#747b8b','#959bab'],x,y>>1,z):h<20&&y<h&&H(x>>1,y,z>>1)>.8?pick(ROCK,x,y,z):pick(['#ffffff','#f6fafd','#eef5fb'],x,y,z)):h>2&&H(x,z,6)>.7?'#ffffff':y===h?pick(G,x,z):'#a8703f');
  if(d>14&&H(x,z,5)>.955&&!inLane(x,z)){const c=pick(['#ff6f61','#ff9fb2','#7ee0a1','#b18cff'],x,z),q=1+Math.floor(H(z,x)*4);for(let k=0;k<q;k++)set(x+(k>2?1:0),h+1+k,z,c)}}
 const flat=(x,z,w,d,c)=>fill(x,0,z,w,1,d,c);
 flat(-3,-33,6,91,ROAD);flat(-36,-3,74,6,ROAD);for(let z=-32;z<56;z+=4)if(Math.abs(z)>4)flat(0,z,1,2,'#ffd23f');for(let x=-34;x<36;x+=4)if(Math.abs(x)>4)flat(x,0,2,1,'#ffd23f');
@@ -160,13 +169,8 @@ for(let x=-2;x<3;x++)for(let y=5;y<13-Math.abs(x);y++)set(x,y,-10,x===0||y===8?'
 /* ---- houston ---- */
 const hou=dist(-14,31);flat(-8,-6,16,13,(x,y,z)=>pick(['#cfccc4','#c6c3ba'],x>>1,z>>1));flat(-7,-5,8,8,'#5a606c');fill(-6,1,-4,6,1,6,'#8f95a1');fill(-5,1,-3,4,1,4,'#3a4050');
 for(const z of[-3,0])for(const x of[-8,-7])fill(x,1,z,1,21,1,'#e2492f');for(let y=3;y<22;y+=3)fill(-8,y,-3,2,1,4,'#e2492f');fill(-6,14,-2,1,1,2,'#e2492f');fill(-6,8,-2,1,1,2,'#e2492f');fill(3,1,-5,5,4,4,'#f4f1ea');fill(3,5,-5,5,1,4,'#2f5fb3');fill(4,2,-1,3,2,1,'#7fb4d8');
-/* the oil rig behind the rocket, the old Western kind: a tapered timber derrick with cross-braces, a plank floor, an engine shed and barrels */
-dist(-28,27);fill(-5,1,-4,11,40,14,0);flat(-5,-4,11,14,(x,y,z)=>H(x>>1,z>>1,3)>.8?'#5b4a3a':pick(['#c9a26b','#bf9760','#d3ad77'],x>>1,z>>1));{const W=['#9c6a3e','#8a5a33','#a87646'],DW='#6b4326',wd=(x,y,z)=>pick(W,x,y,z);
-fill(-4,1,-4,9,1,9,(x,y,z)=>pick(W,x,1,0));const lv=[[2,8,4],[8,13,3],[13,17,2]];
-for(const[lo,hi,h]of lv)for(let y=lo;y<hi;y++){for(const i of[-h,h])for(const k of[-h,h])set(i,y,k,DW);for(const e of[-h,h]){if(y===lo&&lo>2)for(let i=-h-1;i<=h+1;i++){fill(i,y,e,1,1,1,wd);fill(e,y,i,1,1,1,wd)}else if(h>1){const q=Math.round(((y-lo)/(hi-lo-1)*2-1)*h);for(const i of h>2?[-q,q]:[q])if(Math.abs(i)<h){fill(i,y,e,1,1,1,wd);fill(e,y,i,1,1,1,wd)}}}}
-fill(0,2,4,1,6,1,0);fill(0,1,0,1,16,1,'#4a4f58');fill(-2,17,-2,5,1,5,wd);fill(-1,18,0,3,1,1,DW);
-fill(2,1,5,4,3,4,(x,y,z)=>y===2&&x===5&&z===6?'#8fd0ee':pick(['#b04a32','#a5432d'],x,0,z));for(let k=0;k<2;k++)fill(2+k,4+k,5,4-2*k,1,4,'#6f7a88');fill(5,5,5,1,3,1,'#4a4f58');
-for(const[x,z]of[[-5,6],[-5,8],[-4,7]]){fill(x,1,z,1,2,1,'#7a4e2d');set(x,1,z,'#4a4f58')}}
+/* the oil rig beside the rocket: a West Texas pumpjack on a pad of red dirt; the machine itself is with the rig life below */
+dist(-28,27);fill(-5,1,-4,11,40,14,0);flat(-5,-4,11,14,(x,y,z)=>pick(['#b5613a','#a95732','#c06d44'],x,z));fill(-4,1,3,8,1,4,(x,y,z)=>pick(['#b9b2a6','#aea798'],x,z));
 /* the longhorn pasture, running round from the ranch, and north of it a walled garden from Korea */
 dist(0,0);const land=(x,z)=>top(x,z)===0&&shore(x,z)<-4.5,kor=(x,z)=>x>=-58&&x<-33&&z>=25&&z<=36&&land(x,z),past=(x,z)=>x>=-58&&x<-20&&z>=39&&z<=55&&land(x,z),nb=[[1,0],[-1,0],[0,1],[0,-1]];
 for(let x=-58;x<-20;x++)for(let z=25;z<57;z++){const K=kor(x,z);if(!K&&!past(x,z))continue;fill(x,1,z,1,14,1,0);if(K){const gate=z===36&&Math.abs(x+43)<2,leaf=Math.hypot(x+38,z-31)<4+H(x,z,5)*3;set(x,0,z,leaf&&H(x,z,9)>.35?pick(['#ffc928','#ffd84a','#f2b21e'],x,z):Math.abs(x+43)<2&&z>32?pick(['#b9bec6','#a9afb8'],x,z):pick(['#e9dcc0','#e2d3b4','#efe4cc'],x>>1,z>>1));if(nb.some(([a,b])=>!kor(x+a,z+b))&&!gate){set(x,1,z,z===25||x===-34?pick(['#c2b8a6','#b3a994','#cdc4b3'],x,z):'#667184');if(z===25||x===-34)set(x,2,z,'#667184')}}
@@ -249,10 +253,14 @@ const ten=dist(70,8);fill(-12,1,-8,25,30,16,0);fill(-12,0,-8,25,1,16,(x,y,z)=>{c
 for(const x of[-12,12])for(let z=-8;z<8;z++)fill(x,1,z,1,z%4===0||z===7?4:1,1,'#2b5a44');for(let x=-11;x<12;x++)fill(x,1,-8,1,x%4===0?4:1,1,'#2b5a44');for(const x of[-12,12])fill(x,4,-8,1,1,16,'#2b5a44');fill(-12,4,-8,25,1,1,'#2b5a44');
 fill(-8,1,7,5,1,1,'#b8743c');fill(4,1,7,5,1,1,'#b8743c');
 /* ---- Hoover Tower, behind the business school ---- */
-dist(-63,-5);{const HT=(x,y,z)=>pick(['#ecd9b4','#e5d0a8','#f1e0bf'],x,y>>1,z);fill(-6,1,-6,12,40,12,0);fill(-6,0,-6,12,1,12,'#e9dcc2');
-fill(-5,1,-5,10,5,10,HT);fill(-5,6,-5,10,1,10,'#d9c49c');fill(-4,7,-4,8,20,8,(x,y,z)=>{const c=x===-4||x===3?z:x;return(c===-2||c===1)&&y>8&&y<25?(y%4===0?'#cdb48a':'#5b6b86'):HT(x,y,z)});for(const c of[-1,0])fill(c,1,4,1,3,1,'#5a3a22');
-fill(-5,27,-5,10,1,10,'#d9c49c');fill(-3,28,-3,6,6,6,(x,y,z)=>{const c=x===-3||x===2?z:x;return(c===-1||c===0)&&y<32?'#4a5670':HT(x,y,z)});for(const a of[-4,3])for(const b of[-4,3])fill(a,28,b,1,2,1,'#f1e0bf');fill(-4,34,-4,8,1,8,'#d9c49c');
-for(let y=0;y<4;y++)for(let x=-4;x<4;x++)for(let z=-4;z<4;z++)if(Math.hypot(x+.5,z+.5)<3.9-y*.95)set(x,35+y,z,(x+z)&1?'#d8553c':'#c64a33');fill(-1,39,-1,1,3,1,'#f1e0bf')}
+/* a plain square shaft with recessed strips of windows, an arched belfry with corner finials, an eight-sided drum and a red-tiled dome under a small lantern */
+dist(-63,-5);{const HT=(x,y,z)=>pick(['#ecdab8','#e8d5b1','#efdfc0'],x,y>>1,z),TR='#d8c39a',GL='#46546f',ends=(f)=>{for(const s of[-1,1])for(let q=-2;q<3;q+=2){f(q,s,0);f(q,s,1)}};
+fill(-6,1,-6,12,50,12,0);fill(-6,0,-6,12,1,12,'#e9dcc2');
+fill(-5,1,-5,11,4,11,(x,y,z)=>{const e=Math.abs(x)===5?z:x;return y>1&&y<4&&Math.abs(e)<5&&e&1?GL:HT(x,y,z)});fill(-5,5,-5,11,1,11,'#c9583c');fill(-1,1,5,3,3,1,'#5a3a22');fill(-2,4,5,5,1,1,TR);
+fill(-3,6,-3,7,23,7,HT);ends((q,s,f)=>{for(let y=9;y<28;y++){const x=f?s*3:q,z=f?q:s*3;set(x,y,z,0);set(f?s*2:q,y,f?q:s*2,y%5===3?TR:GL)}});
+fill(-4,29,-4,9,1,9,TR);fill(-3,30,-3,7,4,7,HT);ends((q,s,f)=>{for(let y=30;y<33;y++){set(f?s*3:q,y,f?q:s*3,0);set(f?s*2:q,y,f?q:s*2,'#2f3a52')}});for(const a of[-4,4])for(const b of[-4,4]){fill(a,30,b,1,2,1,HT);set(a,32,b,'#c9583c')}
+fill(-3,34,-3,7,1,7,TR);for(let x=-3;x<4;x++)for(let z=-3;z<4;z++){const d=Math.hypot(x,z);for(let y=35;y<38;y++)if(d<2.9)set(x,y,z,d>1.9&&y<37&&(x===0||z===0)?'#2f3a52':HT(x,y,z));for(let y=0;y<3;y++)if(d<[3.2,2.3,1.5][y])set(x,38+y,z,(x+z)&1?'#d2553a':'#c04a32')}
+fill(0,41,0,1,2,1,'#f1e4c8');set(0,43,0,'#c9583c')}
 /* ---- the submarine base: two covered pens opening onto a basin ---- */
 const base=dist(38,38),CO=(x,y,z)=>pick(['#c3c8cf','#b7bdc6','#cdd2d8'],x,y,z),CD=(x,y,z)=>pick(['#98a0ac','#8f97a4'],x,y,z);
 fill(-10,1,-16,22,40,31,0);fill(-10,0,-16,22,1,16,CD);
@@ -343,17 +351,23 @@ walk(stan,RC(-8.6,-6,9.4,9.4),{bag:1,top:'#b3202c'});walk(stan,RC(-8.6,-6,9.4,9.
  const rd=grp(base,.5,17.2,-11.5);B(rd,0,.6,0,.3,1.2,.3,'#4b515c');B(rd,0,1.5,0,3.4,.9,.35,'#e8eef5');B(rd,0,1.5,.35,.3,.3,.6,'#e8322b');fuse(rd);tick(t=>rd.rotation.y=t*1.5);
  const fp=grp(base,-9.5,1,14.6);B(fp,0,4,0,.22,8,.22,'#ffffff');fuse(fp);const fg=B(fp,1.5,7,0,2.8,1.7,.14,'#1f3a68'),st=B(fp,1.5,7,0,2.82,.45,.18,'#ffc928');fg.keep=st.keep=1;tick(t=>{fg.rotation.y=st.rotation.y=Math.sin(t*3)*.16});
  walk(base,[[.5,1],[.5,13],[.5,13.1]],SA,1.6);walk(base,[[10,1],[10,14.5]],OF,1.5,6);idle(base,.5,1,9,{...OF,wave:1},1.2);idle(base,-9.4,1,9.5,SA,1.4);idle(base,9.8,1,9.6,SA,-1.4)}
-/* houston life: a rocket that lifts off, comes home and lands; an oil pump */
+/* houston life: a rocket that lifts off, comes home and lands */
 let smoke=null;{const k=grp(hou,-3,2,-1),w='#ffffff',b='#1d2230';for(const[y,h,q]of[[4,8,3],[10,4,2.6],[13.4,3,2]])B(k,0,y,0,q,h,q,w);B(k,0,8.2,0,3.06,.8,3.06,b);B(k,0,12.1,0,2.4,.5,2.4,b);B(k,0,15.4,0,1.3,1.2,1.3,w);B(k,0,16.8,0,.5,1.8,.5,'#e2492f');for(const[x,z]of[[1.9,0],[-1.9,0],[0,1.9],[0,-1.9]])B(k,x,1.4,z,x?1:.4,2.8,z?1:.4,'#e2492f');B(k,.76,4.4,1.52,1.2,3,.06,b);B(k,0,-.3,0,1.8,.7,1.8,'#4b515c');fuse(k);
  const fl=B(k,0,-2.2,0,1.5,3.4,1.5,'#ffc928',1),fr=B(k,0,-1.6,0,.8,2.2,.8,'#ffffff',1);
- tick((t,dt)=>{/* 14 s on the pad, then up, and back down to the same spot */const u=(t+3)%34,up=u<18?0:u<26?Math.pow((u-18)/8,2.4)*95:u<27?95:95*Math.pow((34-u)/7,2.2),on=u>16.4&&u<26||u>27,big=u>16.4&&u<26?1.35:1;k.position.y=2+up;k.visible=up<92;fl.visible=fr.visible=on;const f=.8+Math.sin(t*40)*.2;fl.scale.set(1.5*big,3.4*f*big,1.5*big);fl.position.y=-.6-1.7*f*big;if(on&&dt&&up<90&&smoke){const n=up<12?5:2;for(let i=0;i<n;i++)if(Math.random()<dt*32)smoke(-17+R0(1),Math.max(2,up-1),30+R0(1),R0(up<12?6:1),up<12?.8:-1,R0(up<12?6:1),1+Math.random()*1.2,'#ffffff',2.6)}});
- const o=grp(hou,4.6,1,3);B(o,0,.25,0,6,.5,1.8,'#4b515c');for(const x of[-.7,.7])B(o,x,2,0,.35,3.4,.8,'#2f5fb3');fuse(o);const a=grp(o,0,3.8,0);B(a,0,0,0,6,.55,.7,'#ffc928');B(a,-3,-.5,0,.8,1.8,.8,'#e2492f');B(a,2.6,-.5,0,1,1.3,1,'#4b515c');fuse(a);const rd=B(o,-3,1.7,0,.12,3,.12,'#2c3444');tick(t=>{const q=Math.sin(t*1.6)*.24;a.rotation.z=q;const y=2.9-Math.sin(q)*3;rd.scale.y=y;rd.position.y=y/2+.2})}
+ tick((t,dt)=>{/* 14 s on the pad, then up, and back down to the same spot */const u=(t+3)%34,up=u<18?0:u<26?Math.pow((u-18)/8,2.4)*95:u<27?95:95*Math.pow((34-u)/7,2.2),on=u>16.4&&u<26||u>27,big=u>16.4&&u<26?1.35:1;k.position.y=2+up;k.visible=up<92;fl.visible=fr.visible=on;const f=.8+Math.sin(t*40)*.2;fl.scale.set(1.5*big,3.4*f*big,1.5*big);fl.position.y=-.6-1.7*f*big;if(on&&dt&&up<90&&smoke){const n=up<12?5:2;for(let i=0;i<n;i++)if(Math.random()<dt*32)smoke(-17+R0(1),Math.max(2,up-1),30+R0(1),R0(up<12?6:1),up<12?.8:-1,R0(up<12?6:1),1+Math.random()*1.2,'#ffffff',2.6)}});}
 idle(hou,2,1,.6,{top:'#fff',wave:1},-.6);idle(hou,1.6,1,4.4,{hat:'#d9b27a',top:'#2f5fb3'},.8);
-/* rig life: the walking beam nods, the bull wheel turns, and she blows a gusher */
-{const g=grp(sc,-27.5,1,27.5),W='#8a5a33',I='#4a4f58';for(const x of[-.7,.7]){const m=B(g,x,2.2,5,.5,4.6,.6,W);m.rotation.z=x>0?.14:-.14}const bm=grp(g,0,4.7,5);B(bm,0,0,0,.8,.9,9.4,'#a87646');B(bm,0,-.1,-4.7,.9,1.5,.8,I);B(bm,0,0,0,1.8,.4,.4,I);
-const rod=B(g,0,2.6,.4,.18,4,.18,I),wh=grp(g,-1.6,2.2,8.4),pit=B(g,-.7,3.4,9,.25,3.4,.25,W);for(let i=0;i<8;i++){const a=i*Math.PI/4,m=B(wh,0,Math.cos(a)*1.75,Math.sin(a)*1.75,.6,1.55,.4,'#9c6a3e');m.rotation.x=a+Math.PI/2;if(i<4){const s=B(wh,0,0,0,.35,3.4,.28,'#6b4326');s.rotation.x=a}}B(wh,.5,0,0,1.4,.6,.6,I);
-const oil=[];for(let i=0;i<34;i++){const m=B(g,0,0,0,1,1,1,i%4?'#1b1a22':'#2f2c3a');oil.push(m)}tick(t=>{const a=t*1.7,q=Math.sin(a)*.17;bm.rotation.x=q;rod.position.y=2.6+Math.sin(q)*4.7;pit.position.y=3-Math.sin(q)*2.2;wh.rotation.x=a;oil.forEach((m,i)=>{const u=(t*.55+i/34)%1,d=i*2.4,r=u<.35?.15:(u-.35)*4.6;m.position.set(Math.cos(d)*r,17.5+.7*(u<.35?u*20:7+(u-.35)*7-Math.pow((u-.35)*5.2,2)),Math.sin(d)*r);m.scale.setScalar(u<.35?1.15:1.05-(u-.35)*1.1)})});
-const h={top:'#c0392f',leg:'#34507a',hat:'#7a4a2c'};for(const[x,z,r,o]of[[-2.6,3.4,.2,{...h,wave:1}],[1.9,3.6,-.2,{...h,top:'#e9dcc0'}]]){const p=idle(g,x,1,z,o,r);B(p,0,2.5,0,1.7,.1,1.6,'#7a4a2c')}}
+/* rig life: the pumpjack nods. The crank turns, a pitman arm on each side drives the back of the beam, and the horsehead lifts the rod out of the well */
+{const g=grp(sc,-28,2,32),K='#23262e',K2='#343842',RD='#8f2a1c',VX=.9,VY=6.9,AR=3.6,CX=-2.6,CY=2.5,CR=1,LP=4.35;
+ B(g,-.2,.2,0,7.4,.4,2.2,K2);for(const s of[-1,1])for(const e of[-1,1]){const m=B(g,VX+e*.8,3.5,s*.75,.42,6.9,.42,K);m.rotation.z=e*.2;m.rotation.x=-s*.08}
+ for(const y of[1.7,3.4,5])B(g,VX,y,0,2.5-y*.32,.24,1.7,K);for(let k=0;k<6;k++)B(g,VX-1.75+k*.17,.9+k*.95,0,.14,.14,.9,'#6f7784');for(const s of[-1,1]){const m=B(g,VX-1.32,3.4,s*.42,.14,6,.14,'#6f7784');m.rotation.z=-.18}
+ B(g,VX,VY,0,.9,.6,1.7,K2);B(g,CX,1.3,0,1.7,1.9,1.3,K);B(g,CX,2.5,0,1.1,.9,1,K2);B(g,CX-1.7,.95,0,1.2,1.1,1.1,'#4b515c');
+ for(const x of[-4.4,-2.9,-1.4])B(g,x,.2,2.4,.16,1.7,.16,'#d8a22a');B(g,-2.9,1,2.4,3.2,.14,.14,'#d8a22a');B(g,-2.9,.5,2.4,3.2,.14,.14,'#d8a22a');
+ B(g,5,-.5,0,1,1,1,'#4b515c');B(g,5,.4,0,.6,.9,.6,'#6f7784');B(g,5,.2,.9,.4,.4,1.6,'#6f7784');fuse(g);
+ const bm=grp(g,VX,VY,0);B(bm,-.4,.3,0,7.2,.8,.8,K);B(bm,-AR,-.05,0,.6,.5,2.5,K2);for(const[x,y,w,h]of[[3.35,1.35,.7,1],[3.55,.35,1.1,1.2],[3.6,-.8,1.2,1.2],[3.4,-1.8,.8,.9]])B(bm,x,y,0,w,h,.9,RD);fuse(bm);
+ const ck=grp(g,CX,CY,0);for(const s of[-1,1]){B(ck,-.35,0,s*.95,2.9,.75,.35,K);B(ck,-1.5,0,s*1,1.1,1.5,.5,RD)}fuse(ck);const pt=[-1,1].map(s=>B(g,0,0,s*1.25,.24,LP,.24,K2)),rod=B(g,5,3,0,.16,1,.16,'#c9d0d8'),bar=B(g,5,3,0,.6,.35,.8,K);
+ tick(t=>{const a=-t*1.5,px=CX+Math.cos(a)*CR,py=CY+Math.sin(a)*CR,dx=px-VX,dy=py-VY,d=Math.hypot(dx,dy),e=Math.atan2(dy,dx)-Math.acos(Math.max(-1,Math.min(1,(AR*AR+d*d-LP*LP)/(2*AR*d)))),ex=VX+Math.cos(e)*AR,ey=VY+Math.sin(e)*AR,q=Math.atan2(-Math.sin(e),-Math.cos(e));
+  bm.rotation.z=q;ck.rotation.z=a;for(const m of pt){m.position.set((px+ex)/2,(py+ey)/2,m.position.z);m.rotation.z=Math.atan2(ey-py,ex-px)-Math.PI/2}const hy=VY-1.9+Math.sin(q)*4,lo=3+Math.sin(q)*4;rod.scale.y=hy-.8;rod.position.y=(hy+.8)/2;bar.position.y=lo});
+ const h={top:'#c0392f',leg:'#34507a',hat:'#7a4a2c'};for(const[x,z,r,o]of[[1.2,3.2,.2,{...h,wave:1}],[-3.6,3.4,-.2,{...h,top:'#e9dcc0'}]]){const p=idle(g,x,-1,z,o,r);B(p,0,2.5,0,1.7,.1,1.6,'#7a4a2c')}}
 /* Korea life: two in hanbok under the tree, jars by the wall, leaves coming down */
 {const g=grp(sc,-37,1,31);const hb=(x,z,a,b,ry,w)=>{const p=idle(g,x,0,z,{top:a,leg:'#ffffff',hair:'#1b1512',skin:SK[1],wave:w},ry);B(p,0,.62,0,1.15,.8,.95,b);B(p,0,.95,0,.95,.3,.75,b);B(p,.1,1.15,.26,.16,.5,.06,'#ffffff')};hb(-4.6,3.2,'#ffd84a','#d9366f',.1,1);hb(-2.6,3.7,'#7fc8b4','#2f5fb3',-.3,0);
 for(const[x,z,k]of[[1.5,3.6,1],[2.7,3.4,.8],[2.1,2.4,.7]]){const j=grp(g,x,0,z);B(j,0,.55*k,0,1.1*k,1.1*k,1.1*k,'#6d3a22');B(j,0,1.15*k,0,.8*k,.25*k,.8*k,'#54301c');fuse(j)}
@@ -546,17 +560,28 @@ const scope=grp(sub,.35,0,0);{const ST='#c3ccd6',YE='#ffc928';B(scope,0,2.4,0,.3
  tick(t=>{scope.rotation.y=Math.sin(t*.4)*.75+Math.sin(t*.17)*.25;pose(p,t*4,Math.abs(Math.cos(t*.4))*.25);p.A[0].rotation.x=p.A[1].rotation.x=-1.35})}
 
 /* one lap: along the coast on the surface, dive, a deep run round to seaward, up to periscope depth to fire, then surface. Gives position, heading and the lap fraction u. */
-const patrol=t=>{const{a,b,z,r,T:P}=SUB,L=b-a,C=Math.PI*r,u=((t/P)%1+1)%1;let s=u*2*(L+C);if(s<L)return{x:a+s,z:z-r,h:0,u};s-=L;if(s<C){const k=s/r;return{x:b+Math.sin(k)*r,z:z-Math.cos(k)*r,h:-k,u}}s-=C;if(s<L)return{x:b-s,z:z+r,h:-Math.PI,u};s-=L;const k=s/r;return{x:a-Math.sin(k)*r,z:z+Math.cos(k)*r,h:-Math.PI-k,u}};
-const UP=.5,SCOPE=-5.1,DEEP_Y=-8,depth=u=>{u=((u%1)+1)%1;const K=[[0,UP],[.25,UP],[.36,DEEP_Y],[.52,DEEP_Y],[.6,SCOPE],[.84,SCOPE],[.95,UP],[1,UP]];let i=1;while(K[i][0]<u)i++;const[p,q]=[K[i-1],K[i]],k=(u-p[0])/(q[0]-p[0]||1);return p[1]+(q[1]-p[1])*k*k*(3-2*k)};
-/* from periscope depth it runs a torpedo at a practice raft dead ahead, once a lap */
-{const CY=SUB.T,FIRE=.655*CY,TX=0,TZ=101,HIT=4.4,at0=t=>{const q=patrol(t);return[q.x+Math.cos(q.h)*9,q.z-Math.sin(q.h)*9]};
- const raft=grp(sc,TX,0,TZ);B(raft,0,.2,0,6,.6,6,'#c98f57');for(const x of[-2.2,2.2])for(const z of[-2.2,2.2])B(raft,x,0,z,1.3,1,1.3,'#ff8a3d');B(raft,0,3.6,-.2,.4,6.4,.4,'#6d4527');for(const[q,h,d]of[[5,'#ffffff',.3],[3.7,'#e8322b',.42],[2.4,'#ffffff',.54],[1.1,'#e8322b',.66]])B(raft,0,4.6,0,q,q,d,h);fuse(raft);raft.rotation.y=.5;
+const patrol=t=>{const{L,r,c,n,T:P}=SUB,C=Math.PI*r,u=((t/P)%1+1)%1,at=(a,b,h)=>({x:SUB.x+c*a-n*b,z:SUB.z+n*a+c*b,h:h-Math.atan2(n,c),u});let s=u*2*(L+C);if(s<L)return at(s,-r,0);s-=L;if(s<C)return at(L+Math.sin(s/r)*r,-Math.cos(s/r)*r,-s/r);s-=C;if(s<L)return at(L-s,r,-Math.PI);s-=L;return at(-Math.sin(s/r)*r,Math.cos(s/r)*r,-Math.PI-s/r)};
+const UP=.5,SCOPE=-5.1,DEEP_Y=-7,depth=u=>{u=((u%1)+1)%1;const K=[[0,UP],[.25,UP],[.36,DEEP_Y],[.52,DEEP_Y],[.6,SCOPE],[.84,SCOPE],[.95,UP],[1,UP]];let i=1;while(K[i][0]<u)i++;const[p,q]=[K[i-1],K[i]],k=(u-p[0])/(q[0]-p[0]||1);return p[1]+(q[1]-p[1])*k*k*(3-2*k)};
+/* from periscope depth it runs a torpedo at a small warship, once a lap; she goes down by the stern, and later the next one steams in */
+{const CY=SUB.T,FIRE=.655*CY,TX=-17,TZ=82.5,HIT=4.8,at0=t=>{const q=patrol(t);return[q.x+Math.cos(q.h)*9,q.z-Math.sin(q.h)*9,Math.cos(q.h),-Math.sin(q.h)]};
+ const war=grp(sc),W1='#8f9bab',W2='#a9b4c2',W3='#6c7889',DK='#3b4454';war.rotation.order='YXZ';
+ B(war,-.6,.35,0,12,1.5,3,W1);B(war,5.9,.5,0,1.4,1.3,2,W1);B(war,6.9,.65,0,.9,1,1,W1);B(war,-.6,-.5,0,11.8,.5,2.8,'#a8322b');B(war,-.4,1.15,0,12.4,.14,2.7,DK);
+ B(war,1.2,2,0,3,1.6,2.1,W2);B(war,1.5,3.2,0,1.9,.9,1.7,W2);B(war,2.48,3.25,0,.08,.4,1.4,'#1d2736');B(war,.9,4.8,0,.22,2.6,.22,DK);B(war,.9,5.1,0,.18,.18,1.7,DK);
+ B(war,-1.6,2.1,0,1.4,1.9,1.2,W3);B(war,-1.6,3.15,0,1.45,.3,1.25,DK);B(war,-3.6,1.75,0,1.9,1.1,1.8,W2);
+ for(const[x,s]of[[4.1,1],[-5.3,-1]]){B(war,x,1.6,0,1.4,.9,1.3,W3);for(const z of[-.28,.28])B(war,x+s*1.25,1.75,z,1.5,.2,.2,DK)}
+ B(war,-6.4,2,0,.12,1.8,.12,DK);B(war,-6.95,2.55,0,1,.65,.08,'#e2492f');fuse(war);const rad=grp(war,.9,6.2,0);B(rad,0,0,0,.2,.7,1.7,W3);
+ /* in from the open sea, between Oahu and the container ship, to her station */
+ const IN=[[-112,106],[-68,80],[-50,77.4],[-28,78.4],[TX,TZ]],leg=IN.slice(1).map((q,i)=>Math.hypot(q[0]-IN[i][0],q[1]-IN[i][1])),all=leg.reduce((a,b)=>a+b),course=d=>{d=Math.max(0,Math.min(all-.01,d));let i=0;while(d>leg[i])d-=leg[i++];const k=d/leg[i];return[IN[i][0]+(IN[i+1][0]-IN[i][0])*k,IN[i][1]+(IN[i+1][1]-IN[i][1])*k]};
  const tp=grp(sc);B(tp,0,0,0,.95,.95,5,'#2f8a57');B(tp,0,0,2.8,.8,.8,.8,'#ffc928');B(tp,0,0,-2.4,1.9,.18,.8,'#1d2230');B(tp,0,0,-2.4,.18,1.9,.8,'#1d2230');fuse(tp);
- const bits=[];for(let i=0;i<14;i++){const m=B(sc,0,-50,0,.7+H(i,91)*1.2,.4,.7+H(i,92)*1.4,['#c98f57','#ffffff','#e8322b','#ff8a3d'][i%4]);bits.push(m)}
+ const bits=[];for(let i=0;i<14;i++){const m=B(sc,0,-50,0,.7+H(i,91)*1.2,.4,.7+H(i,92)*1.4,['#8f9bab','#a9b4c2','#6c7889','#ff8a3d'][i%4]);bits.push(m)}
  const col=[];for(let i=0;i<9;i++){const m=B(sc,0,-50,0,1,1,1,i%3?'#ffffff':'#dff4ff',1);col.push(m)}
  tick((t,dt)=>{const u=((t-FIRE)%CY+CY)%CY,t0=t-u,go=dt&&smoke;
-  tp.visible=u<HIT;if(tp.visible){const[x0,z0]=at0(t0),P=k=>{const a=(1-k)*(1-k),b=2*k*(1-k),c=k*k;return[a*x0+b*(x0+TX)/2+c*TX,a*z0+b*(z0+TZ)/2+c*TZ]},k=Math.pow(u/HIT,1.35),[x,z]=P(k),[x2,z2]=P(Math.min(1.02,k+.02));tp.position.set(x,SCOPE+(-.3-SCOPE)*Math.min(1,k*2.2),z);tp.rotation.y=Math.atan2(x2-x,z2-z);if(go&&k>.18)for(let i=0;i<2;i++)if(Math.random()<dt*42)smoke(x+R0(.7),.25,z+R0(.7),R0(.7),.25,R0(.7),.55+Math.random()*.4,'#ffffff',1.7)}
-  const v=u-HIT;raft.visible=v<0||v>9;raft.position.y=(v>9?Math.min(0,(v-9)*1.6-4):0)+Math.sin(t*1.2)*.15;raft.rotation.z=Math.sin(t*.9)*.05;
+  tp.visible=u<HIT;if(tp.visible){const[x0,z0,dx,dz]=at0(t0),P=k=>{const a=(1-k)*(1-k),b=2*k*(1-k),c=k*k;return[a*x0+b*(x0+dx*13)+c*TX,a*z0+b*(z0+dz*13)+c*TZ]},k=Math.pow(u/HIT,1.35),[x,z]=P(k),[x2,z2]=P(Math.min(1.02,k+.02));tp.position.set(x,SCOPE+(-.3-SCOPE)*Math.min(1,k*2.2),z);tp.rotation.y=Math.atan2(x2-x,z2-z);if(go&&k>.18)for(let i=0;i<2;i++)if(Math.random()<dt*42)smoke(x+R0(.7),.25,z+R0(.7),R0(.7),.25,R0(.7),.55+Math.random()*.4,'#ffffff',1.7)}
+  const v=u-HIT,GO=8,ARR=30,sail=v>GO,k=Math.min(1,(v-GO)/(ARR-GO)),d=sail?all*(1-Math.pow(1-k,1.6)):all,[wx,wz]=course(d),[bx,bz]=course(Math.min(all-.5,d-3)),[fx,fz]=course(d+3),sink=v>0&&!sail?v:0;
+  war.visible=v<6||sail;rad.rotation.y=t*2;war.scale.setScalar(sail?Math.max(.01,Math.min(1,(v-GO)/1.5)):1);
+  war.position.set(wx,.45+Math.sin(t*1.2)*.12-Math.pow(Math.max(0,sink-.6),1.7)*.62,wz);war.rotation.set(Math.sin(t*.9)*.03+sink*.06,Math.atan2(-(fz-bz),fx-bx),Math.min(.95,Math.max(0,sink-.3)*.24));
+  if(go&&sail&&k<.96&&Math.random()<dt*16){const l=Math.hypot(fx-bx,fz-bz)||1;smoke(wx-(fx-bx)/l*7+R0(1),.3,wz-(fz-bz)/l*7+R0(1),R0(.7),.25,R0(.7),.45+Math.random()*.45,'#ffffff',2.4)}
+  if(go&&sink>.2&&sink<5&&Math.random()<dt*14)smoke(TX+R0(3),1.5,TZ+R0(1.5),R0(.6)+.4,2.4,R0(.6),.7+Math.random()*.7,pick(['#4b515c','#6f7784'],pn),2.2);
   bits.forEach((m,i)=>{const a=i*2.4,s=4+H(i,93)*8,y=(13+H(i,94)*11)*v-14*v*v;m.visible=v>0&&y>-1.5;m.position.set(TX+Math.cos(a)*s*v,y,TZ+Math.sin(a)*s*v);m.rotation.set(v*5+i,v*4,i)});
   col.forEach((m,i)=>{const w=v-(i?.05:0),a=i*.785,q=i?2.2:0,h=w>0&&w<1.7?Math.sin(Math.min(1,w/1.7)*Math.PI)*(i?7+H(i,95)*6:17):0;m.visible=h>.05;m.scale.set(i?2:3,Math.max(.1,h),i?2:3);m.position.set(TX+Math.cos(a)*q*(1+w*.8),h/2-.2,TZ+Math.sin(a)*q*(1+w*.8))});
   if(go&&v>0&&v<.5)for(let i=0;i<3;i++)smoke(TX+R0(3),1,TZ+R0(3),R0(9),5+Math.random()*8,R0(9),.7+Math.random()*.7,pick(['#ffffff','#dff4ff','#ffb02e'],pn),1.2);})}
@@ -608,12 +633,12 @@ const puff=(x,y,z,vx,vy,vz,s,c,l)=>{Object.assign(ps[pn],{x,y,z,vx,vy,vz,s,l});p
 smoke=puff;
 live.push({id:'diver',o:grp(sc,DVX,1,DVZ),at:[-6,0,6],r:6},{id:'oahu',o:grp(sc,-29,6,111),at:[-4,1,6],r:5},{id:'newport',o:grp(sc,NX,1,NZ),at:[-9,-3,2,8,14,20,26,32,38].map(x=>[x,1,2]),r:4.5});
 /* and the parts of an area you can see through or that aren't blocks */
-live.push({id:'gate',o:grp(sc,-70,0,-18.5),at:[-2,-9,-16,-23,-30,-37,-44,-50].map(x=>[x,x<-46||x>-6?9:14,0]),r:8},{id:'hou',o:grp(sc,-27.5,0,27.5),at:[5,10,15].map(y=>[0,y,0]),r:4});
+live.push({id:'gate',o:grp(sc,-70,0,-18.5),at:[-2,-9,-16,-23,-30,-37,-44,-50].map(x=>[x,x<-46||x>-6?9:14,0]),r:8},{id:'hou',o:grp(sc,-28,0,32),at:[4,8].map(y=>[0,y,0]),r:4});
 live.push({id:'submarine',o:sub,at:[-7,-3,1,5],r:2.6});
 /* signs: only places Frank has lived in or been at */
 const tags=[['bld',()=>[14.5,16,31]],['hou',()=>[-17,24,30]],['nav',()=>[49,19,11]],['yale',()=>[33.5,29,-39]],['stan',()=>[-45,15,4]]].map(([q,f])=>({q,e:labels[q],f,v:new T.Vector3()}));
 /* things that can be hovered: each one's whole area, grounds included, as boxes of blocks [id, x0, y0, z0, x1, y1, z1] looked up in order, and where its label stands */
-const spots=[['ibiza',-104,-2,25,-57,30,76],['korea',-58,0,23,-33,30,38],['hou',-52,0,38,-4,14,49],['hou',-34,0,49,-4,14,60],['hou',-34,0,22,-5,40,38],['bld',4,0,24,26,34,60],['wtc',16,1,-22,24,60,-13],['court',-18,0,-62,18,30,-24],['yale',17,0,-48,50,30,-18],['nav',41,0,6,58,28,22],['stan',-71,0,-13,-31,46,24],['empire',-20,0,-30,26,60,24],['base',26,-16,20,52,22,55],['gate',-126,-1,-27,-68,34,-11],['newport',82,0,-7,140,20,21],['diver',46,-10,20,90,0,62],['oahu',-64,-1,78,-6,26,132]],
+const spots=[['ibiza',-104,-2,25,-57,30,76],['korea',-58,0,23,-33,30,38],['hou',-52,0,38,-4,14,49],['hou',-34,0,49,-4,14,60],['hou',-34,0,22,-5,24,38],['bld',4,0,24,26,34,60],['wtc',16,1,-22,24,60,-13],['court',-18,0,-62,18,30,-24],['yale',17,0,-48,50,30,-18],['nav',41,0,6,58,28,22],['stan',-71,0,-13,-31,48,24],['empire',-20,0,-30,26,60,24],['base',26,-16,20,52,22,55],['gate',-126,-1,-27,-68,34,-11],['newport',82,0,-7,140,20,21],['diver',46,-10,20,90,0,62],['oahu',-64,-1,78,-6,26,132]],
  stand={ibiza:[-79,15,42],korea:[-41,19,31],hou:[-13,9,47],empire:[10.5,53,-16.5],wtc:[20.5,51,-17.5],court:[0,24,-46],nav:[49,21,11],yale:[33.5,27,-37],stan:[-45,9,4],base:[38,13,30],gate:[-97,30,-19],newport:[97,10,4],diver:[68,8,38],oahu:[-36,14,102]},_v=new T.Vector3(),ray=new T.Raycaster(),ndc=new T.Vector2();
 /* follow the line of sight through the blocks to the first one it meets; animals and boats on the way count too */
 const look=(px,py)=>{ray.setFromCamera(ndc.set(px/W*2-1,1-py/Hh*2),cam);const{origin:o,direction:d}=ray.ray;let far=700,hit=null;for(let t=Math.max(0,(o.y-(Y-OY))/-d.y);t<700;t+=.4){const x=Math.floor(o.x+d.x*t),y=Math.floor(o.y+d.y*t),z=Math.floor(o.z+d.z*t);if(y<-OY)break;if(get(x,y,z)){far=t;hit=[x,y,z];break}}
@@ -637,7 +662,7 @@ const light=()=>{const h=focus??(open?null:hot),a=h&&links[h.id]?.href&&!(tags.s
 on(cv,'pointerdown',e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});on(cv,'pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/Hh-.5}if(drag!==null){turnV=(drag-e.clientX)*.004;turnBy+=turnV;drag=e.clientX;if(still)draw(0)}});for(const k of['pointerup','pointercancel'])on(cv,k,()=>drag=null);
 const lerp=(a,b,k)=>a+(b-a)*k;
 function draw(dt){time+=dt;const t=still?14:time;
- const at=patrol(t),{x,z}=at,want=shot?.follow?1:0;held+=(want-held)*(dt?Math.min(1,dt*1.5):1);const y0=depth(at.u),climb=(depth(at.u+.006)-depth(at.u-.006))/(.012*2*(SUB.b-SUB.a+Math.PI*SUB.r)),afloat=Math.max(0,1-(UP-y0)/2)*(1-held),y1=y0+(-1.8-y0)*held;
+ const at=patrol(t),{x,z}=at,want=shot?.follow?1:0;held+=(want-held)*(dt?Math.min(1,dt*1.5):1);const y0=depth(at.u),climb=(depth(at.u+.006)-depth(at.u-.006))/(.012*2*(SUB.L+Math.PI*SUB.r)),afloat=Math.max(0,1-(UP-y0)/2)*(1-held),y1=y0+(-1.8-y0)*held;
  sub.position.set(x,y1+Math.sin(t*1.1)*(.05+.15*afloat),z);sub.rotation.y=at.h;sub.rotation.z=Math.atan(climb)*.6*(1-held)+Math.sin(t*.8)*.015*afloat;sub.rotation.x=(at.u>.275&&at.u<.5||at.u>.775?.07:0);prop.rotation.x+=dt*9;core.scale.y=1.8+Math.sin(t*5)*.12;crew.forEach((c,i)=>{c.rotation.y=(i?1.2:-.8)+Math.sin(t+i)*.3;c.A[0].rotation.x=c.A[1].rotation.x=-1.1+Math.sin(t*3+i)*.25});
  for(const f of ticks)f(t,dt);
  if(dt){const c=Math.cos(at.h),n=-Math.sin(at.h),spray=(a,b,y,vy,sz,l)=>puff(x+c*a-n*b,y,z+n*a+c*b,R(.8)-n*Math.sign(b)*.9,vy,R(.8)+c*Math.sign(b)*.9,sz,'#f2fbff',l),often=q=>Math.random()<dt*q;

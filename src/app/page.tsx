@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <section className="home">
       <SetView view="home" />
-      <Masthead title="Welcome to my world" current="/" />
+      <Masthead title="Welcome to Frank’s world" current="/" />
     </section>
   );
 }
