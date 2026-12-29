@@ -548,13 +548,25 @@ fadeOut.forEach(([x,parts],i)=>{const g=grp(sc,-69.5+x,0,-18.5),mats={};for(cons
  surf(NX+3,NZ+23,-.25,-1,11,.1,{top:'#22304c',skin:SK[0],hair:HR[2],board:'#ffffff'});surf(NX+12,NZ+22,-.35,-1,11,.6,{top:'#ff5a8a',skin:SK[1],hair:HR[0],long:1,board:'#ff8a3d'})}
 /* ---- Oahu: two Kakaako condo towers and a house up on the ridge, the Koolau range behind, a canoe and a rainbow ---- */
 {const o=grp(sc,OX,0,OZ),g=grp(o,13.2,0,6),D=grp(g);
- /* Hokua: a broad slab of sea-green glass bent slightly in the middle, white balcony lines on every floor, and a crown that rises to one end */
- {const K=grp(o,5.5,0,10.3),GR=['#6fb7b4','#63aaa9'],WH='#fbf8f0';B(K,-.2,1.7,.3,5.4,1.8,4.2,'#e9dcc4');B(K,0,1.7,2.42,5.2,1,.1,'#4f8f96');B(K,-.2,2.7,.3,5.6,.3,4.5,WH);for(const x of[-2.4,2.4])B(K,x,3.1,1.8,1,.5,.9,'#4fae4c');
-  for(const s of[-1,1]){const w=grp(K,s*1.2,0,0);w.rotation.y=s*.3;const h=s<0?14.5:16;B(w,0,2.8+h/2,0,2.6,h,2.4,GR[0]);B(w,s*.55,2.8+h/2,.02,.9,h,2.42,GR[1]);for(let y=3.7;y<2.6+h;y+=1.15){B(w,0,y,.12,2.75,.24,2.65,WH)}B(w,s*1.32,2.8+h/2,-.1,.22,h,2.3,WH);B(w,0,3+h,0,2.9,.4,2.7,WH);B(w,s*.3,3.6+h,-.1,1.7,.9,1.6,s<0?'#dfe7e6':GR[0]);if(s>0)B(w,.3,4.2+h,-.1,2,.3,1.9,WH)}fuse(K)}
- /* Waihonua: slimmer and a little taller, blue glass between white piers that run the full height, with balconies at the corners */
- {const K=grp(o,9.9,0,11.4),h=18,BL='#4f86ad',WH='#f7f6f2';B(K,0,1.6,.2,3.4,1.6,3.8,'#d9d2c4');B(K,0,1.5,2.12,3,.9,.1,'#3d6584');B(K,0,2.5,.2,3.6,.25,4,WH);B(K,0,2.6+h/2,0,2.8,h,2.6,BL);
-  for(const x of[-.62,.62])for(const z of[-1.36,1.36])B(K,x,2.6+h/2,z,.3,h+.6,.24,WH);for(const x of[-1.46,1.46])B(K,x,2.6+h/2,0,.24,h+.6,.7,WH);
-  for(let y=3.6;y<2.4+h;y+=1.15)for(const x of[-1.2,1.2])for(const z of[-1.1,1.1]){B(K,x,y,z,.95,.24,.95,WH);B(K,x*1.32,y+.35,z*1.32,.1,.4,.1,'#cfe3ee')}B(K,0,2.8+h,0,3.3,.4,3.1,WH);B(K,0,3.5+h,0,1.9,1,1.7,'#dfe3e6');B(K,0,4.1+h,0,2.2,.25,2,WH);fuse(K)}
+ /* a wall of glass panes that catch the light differently; f=0 faces the front, 1 and -1 the sides */
+ const panes=(g,f,x0,y0,w,h,at,nx,ny,cs,q)=>{for(let i=0;i<nx;i++)for(let k=0;k<ny;k++){const u=x0+(i+.5)*w/nx,y=y0+(k+.5)*h/ny,c=cs[Math.min(cs.length-1,Math.floor((H(i>>1,k>>1,q)*.6+H(i,k,q+1)*.4)*cs.length))];f?B(g,f*at,y,u,.06,h/ny-.05,w/nx-.04,c):B(g,u,y,at,w/nx-.04,h/ny-.05,.06,c)}};
+ /* Hokua: a broad, flat-topped sheet of sea-green glass, very slightly bent, with fine balcony lines up the middle, on a deck with a pool and palms */
+ {const K=grp(o,5.3,0,9.9),GR=['#1f8580','#2c9f97','#3fb5aa','#5fc9bd','#92dcd2','#c8f0ea'],WH='#eef4f0',h=17,y0=2.5;
+  B(K,.1,1.7,.9,5.8,1.7,5.2,'#d8cfbe');B(K,.1,2.55,.9,6,.14,5.4,'#efe8da');B(K,1.4,2.66,2.7,2.4,.1,1,'#38b6e8');B(K,1.4,2.62,2.7,2.7,.1,1.3,WH);B(K,-1.4,2.7,2.7,1.7,.16,.9,'#5cb552');
+  for(const[x,z]of[[-2.4,3.1],[-.3,3.1],[2.8,2]]){B(K,x,3.1,z,.14,1.1,.14,'#8a6a45');B(K,x,3.7,z,.9,.14,.3,'#3f9a4a');B(K,x,3.72,z,.3,.14,.9,'#4fae4c')}
+  for(const s of[-1,1]){const w=grp(K,s*1.32,0,.1);w.rotation.y=s*.1;B(w,0,y0+h/2,0,2.72,h,2.5,'#1b716d');panes(w,0,-1.33,y0+.6,2.66,h-1.4,1.27,5,16,GR,s+80);panes(w,s,-1.2,y0+.6,2.4,h-1.4,1.38,4,16,GR.slice(0,3),s+84);
+   for(let k=0;k<17;k++){B(w,-s*.75,y0+.6+k*.94,1.32,1.15,.07,.12,'#d5ebe5')}B(w,s*1.36,y0+h/2,1.24,.1,h,.1,'#8fcfc2');B(w,0,y0+h-.35,0,2.78,.7,2.56,'#1b5a57');B(w,0,y0+h+.03,0,2.84,.1,2.62,'#a9cfc8')}
+  B(K,0,y0+h+.3,-.1,3.2,.5,1.4,'#8fa8a4');fuse(K)}
+ /* Waihonua: dark blue glass, a white frame up one side and over the front, two stacks of white balconies, and a slanted white crown */
+ {const K=grp(o,9.9,0,11.2),h=18.6,y0=2.1,BL=['#17365f','#1e4a80','#2a62a0','#3d7dbb','#6fa8d6'],WH='#f7f7f4';
+  B(K,.1,1.5,.5,3.6,1.3,4.2,'#e2dccf');B(K,.1,2.15,.5,3.8,.12,4.4,WH);B(K,1,2.25,2.2,1.3,.1,.8,'#38b6e8');B(K,-.9,2.35,2.2,1.4,.3,.7,'#5cb552');
+  B(K,0,y0+h/2,0,3,h,2.7,'#142c4e');panes(K,0,-1.48,y0+.5,2.96,h-.9,1.37,6,17,BL,90);for(const f of[-1,1])panes(K,f,-1.3,y0+.5,2.6,h-.9,1.52,5,17,BL,f+93);
+  /* the frame */
+  B(K,-1.42,y0+h/2-.4,1.46,.22,h-.8,.2,WH);B(K,-.62,y0+h-.8,1.46,1.8,.24,.2,WH);for(const x of[.28,1.2])B(K,x,y0+h/2,1.5,.13,h,.26,WH);B(K,1.6,y0+h/2,.3,.24,h,.13,WH);
+  /* balconies: a stack on the front, one round the corner, and thin lines on the side */
+  for(let k=0;k<17;k++){const y=y0+.75+k*1.03;if(k<16)B(K,-.6,y,1.55,1.15,.13,.42,WH);B(K,.75,y,1.55,.8,.13,.4,WH);B(K,1.6,y,.85,.36,.13,.95,WH);B(K,1.57,y,-.6,.14,.07,1.4,'#dfe8ef')}
+  /* the crown: an open white frame leaning up to one side */
+  B(K,0,y0+h+.2,-.1,2.6,.4,2.2,'#24405f');const sl=.36;for(const z of[-.95,1.3]){const m=B(K,.35,y0+h+.95,z,2.7,.2,.2,WH);m.rotation.z=sl;B(K,1.5,y0+h+.65,z,.2,1.5,.2,WH)}for(let k=0;k<5;k++){const x=-.8+k*.55;B(K,x,y0+h+.95+(x-.35)*.376,.18,.12,.14,2.3,WH)}fuse(K)}
  /* a house on the ridge above town: a blue-grey gabled room out on tall braced posts, a black Audi parked underneath, a low wing on a lava-rock wall, and a dog that runs the concrete ramp */
  {const K=grp(o,16.7,5.4,10.4),W='#8fa3ad',WD='#7d919c',TR='#eef1ee',PO='#a9adb8',RK=['#5a4a45','#6b5550','#4d423f','#77655c'];K.rotation.y=.12;
   /* the rock wall, and the wing on top */
