@@ -118,6 +118,9 @@ body {
 .masthead ul { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 18px; font-size: 19px; font-weight: 700; }
 .masthead a { text-decoration: underline 2px transparent; text-underline-offset: 5px; transition: text-decoration-color 0.15s; }
 .masthead a:hover { text-decoration-color: currentColor; }
+.masthead .masthead-contact { gap: 10px; margin-top: 16px; font-size: 16px; font-weight: 900; }
+.masthead-contact a { display: block; padding: 9px 14px 10px; background: var(--sheet); text-decoration: none; transition: background-color 0.15s, color 0.15s; }
+.masthead-contact a:is(:hover, :focus-visible) { background: var(--ink); color: var(--sheet); }
 .masthead a[aria-current="page"] { text-decoration: underline 4px var(--now); }
 @media (max-aspect-ratio: 1/1) { .masthead ul { margin-top: 14px; gap: 6px 18px; font-size: 17px; } }
 
